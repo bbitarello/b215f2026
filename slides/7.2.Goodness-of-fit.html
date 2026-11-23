@@ -10,9 +10,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="author" content="Bárbara D. Bitarello">
-<meta name="dcterms.date" content="2026-11-16">
+<meta name="dcterms.date" content="2026-11-22">
 <meta name="keywords" content="Goodness-of-fit tests">
-<title>BIOL B215: Biostatistics with R – 7.2.Goodness-of-fit tests</title>
+<title>BIOL B215: Biostatistics with R – quarto-inputb531c0bcb13a6459</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -103,7 +103,7 @@
     code span.vs { color: #c2d94c; } /* VerbatimString */
     code span.wa { color: #f07178; } /* Warning */
   </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-707cdf7cb6609b4e9a0188b776b80763.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-aab325ae4dd90917ffe5aded8a39070a.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -197,14 +197,13 @@
       margin-right: 0; 
     }
   </style>
-<script src="../site_libs/kePrint-0.0.1/kePrint.js"></script><link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section class="quarto-title-block"><h1 class="title">7.2.Goodness-of-fit tests</h1>
-  <p class="subtitle">Using the Poisson Distribution to Test Randomness in Count Data</p>
+<section class="quarto-title-block"><h1 class="title"><div class="line-block">7.2. Using the Poisson Distribution to Test Randomness in Count Data</div></h1>
+  <p class="subtitle">ABD 3e Ch.8.4</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -214,27 +213,22 @@ Bárbara D. Bitarello
 </div>
 </div>
 
-  <p class="date">2026-11-16</p>
-</section><section class="slide level2" data-visibility="uncounted"><h2>Acknowledgments</h2>
-<p>Materials from the following sources were used for some of the slides and examples:</p>
-<ul>
-<li class="fragment"><p>Chris Merkord’s awesome course website <a href="https://chrismerkord.github.io/biol-275/" class="uri">https://chrismerkord.github.io/biol-275/</a></p></li>
-<li class="fragment"><p>Yaniv Brandvain’s course materials on github</p></li>
-<li class="fragment"><p>Some examples from ABD WS</p></li>
-</ul>
-<p>Thank you!</p>
-</section><section class="slide level2"><h2>Learning Goals</h2>
+  <p class="date">2026-11-22</p>
+</section><section class="slide level2" data-visibility="uncounted"><h2>Learning Goals</h2>
 <p>By the end of this lecture, you should be able to:</p>
-<pre><code>Identify when count data are appropriately modeled by a Poisson process.
-State the assumptions of the Poisson model.
-Explain how expected frequencies are generated under a Poisson null model.
-Conduct and interpret a chi-square goodness-of-fit test for count data.
-Use the variance-to-mean ratio to assess clumping or dispersion.</code></pre>
-</section><section class="slide level2"><h2>Recap: Goodness of Fit Tests</h2>
+<ul>
+<li>Identify when count data are appropriately modeled by a <span class="keyword">Poisson</span> process.</li>
+<li>State the assumptions of the <span class="keyword">Poisson</span> model.</li>
+<li>Explain how expected frequencies are generated under a <span class="keyword">Poisson</span> null model.</li>
+<li>Conduct and interpret a chi-square goodness-of-fit test for count data.</li>
+<li>Use the variance-to-mean ratio to assess clumping or dispersion.</li>
+</ul></section><section class="slide level2"><h2>Recap: Goodness of Fit Tests</h2>
 <div class="r-fit-text">
 <p><font size="7">Does <font color="#E69F00">data</font> come from a <font color="#56B4E9">given distribution</font> with specified <font color="#56B4E9">parameters</font>?</font></p>
 </div>
-</section><section class="slide level2"><h2>How These Tests Fit Together</h2>
+</section><section class="slide level2"><h2>Recap</h2>
+
+<img data-src="images/clipboard-288092924.png" class="r-stretch quarto-figure-center"><p class="caption">Credit: slide from Seba de Bona</p></section><section class="slide level2"><h2>How These Tests Fit Together</h2>
 <div style="font-size: 80%;">
 <table class="caption-top" style="width:100%;">
 <colgroup>
@@ -259,23 +253,25 @@ Use the variance-to-mean ratio to assess clumping or dispersion.</code></pre>
 <td>Is a single proportion equal to a hypothesized value (e.g., <span class="math inline">\(p = 0.3\)</span>)?</td>
 <td>One group, two outcomes</td>
 <td>Exact binomial</td>
-<td>Lecture 9</td>
+<td>Lecture 6.1 <br> Lab 9</td>
 <td><code><a href="https://rdrr.io/r/stats/binom.test.html">binom.test()</a></code></td>
 </tr>
 <tr class="even">
-<td><strong>Chi-squared test for proportions</strong></td>
+<td>
+<span class="math inline">\(\chi^2\)</span> test for proportions</td>
 <td>Is a proportion equal to a hypothesized value (large <span class="math inline">\(n\)</span>), or do two group proportions differ?</td>
 <td>One or two groups, two outcomes</td>
 <td>Chi-squared (approximation)</td>
-<td>Lecture 10</td>
+<td>Lecture 6.1 <br> Lab 9</td>
 <td><code><a href="https://rdrr.io/r/stats/prop.test.html">prop.test()</a></code></td>
 </tr>
 <tr class="odd">
-<td><strong>Chi-squared test of independence</strong></td>
+<td>
+<span class="math inline">\(\chi^2\)</span> test of independence</td>
 <td>Are two categorical variables associated?</td>
 <td>Two variables, <span class="math inline">\(r \times c\)</span> table</td>
 <td>Chi-squared</td>
-<td>Lecture 12</td>
+<td>Lecture 8.1 <br> Lab 10</td>
 <td><code><a href="https://rdrr.io/r/stats/chisq.test.html">chisq.test()</a></code></td>
 </tr>
 </tbody>
@@ -283,517 +279,731 @@ Use the variance-to-mean ratio to assess clumping or dispersion.</code></pre>
 </div>
 <p>Notes:</p>
 <ul>
-<li class="fragment">For a 2 × 2 table, <code><a href="https://rdrr.io/r/stats/prop.test.html">prop.test()</a></code> and the chi-squared test of independence are mathematically equivalent.</li>
-<li class="fragment">
+<li>For a 2 × 2 table, <code><a href="https://rdrr.io/r/stats/prop.test.html">prop.test()</a></code> and the chi-squared test of independence are mathematically equivalent.</li>
+<li>
 <code><a href="https://rdrr.io/r/stats/prop.test.html">prop.test()</a></code> can be used when sample size is large, making the chi-squared approximation appropriate and computationally efficient.</li>
-</ul></section><section class="slide level2 center"><h2>Using the <span class="math inline">\(\chi^2\)</span> statistic to test if data are Poisson distributed !</h2>
-<p><a href="images/clipboard-3845085915.png"></a></p>
-</section><section class="slide level2"><h2>Why Poisson? (1/2)</h2>
-<p>We often want to know if events independent in time/space. E.g.:</p>
-<ul>
-<li class="fragment">Are some people lucky?</li>
-<li class="fragment">Do baseball players go on streaks?</li>
-<li class="fragment">Do cats stick together, or avoid one another?</li>
-</ul>
-<p>Perhaps we can use real data and contrast it to expectations under a null model and test. What might that distribution look like?</p>
-</section><section class="slide level2"><h2>Why Poisson? (2/2)</h2>
-<div class="r-fit-text">
-<p>Assuming events are independent the Poisson distribution, the Poisson describes the expected probability of <span class="math inline">\(X\)</span> of events (successes) in a block of time or space.</p>
-</div>
-</section><section class="slide level2"><h2>Poisson experiments (1/3)</h2>
-<p>Random Events in Time or Space</p>
-<ul>
-<li class="fragment"><p>The number of successes in the experiment can be <em>counted</em> (discrete).</p></li>
-<li class="fragment"><p>The <em>mean number of events</em> (successes) that occurs during a specific interval of time (or space) is known.</p></li>
-<li class="fragment"><p>Each outcome is <strong>independent</strong>.</p></li>
-<li class="fragment"><p>The probability that a success will occur is <em>proportional to the size of the interval</em>.</p></li>
-</ul></section><section class="slide level2"><h2>Poisson experiments (2/3)</h2>
-<p>Random Events in Time or Space</p>
+</ul></section><section><section class="title-slide slide level1 center"><h1>Random Counts in Space and Time</h1>
+
+</section><section class="slide level2"><h2>Scenario</h2>
 <div class="goal">
-<p>Example: Number of births per hour in a given hospital</p>
+<p>On my morning walk by the peer, I like to look at the ducks in the water. My hypothesis is that ducks always like to hang out in clumps, but I would like to test this.</p>
 </div>
 <ul>
-<li class="fragment"><p>The number of successes in the experiment can be counted (discrete). <img data-src="images/clipboard-421996784.png" width="28"></p></li>
-<li class="fragment"><p>The mean number of successes that occurs during a specific interval of time (or space) is known. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
-<li class="fragment"><p>Each outcome is independent. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
-<li class="fragment"><p>The probability that a success will occur is proportional to the size of the interval. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
-</ul></section><section class="slide level2"><h2>The Poisson distribution (1/)</h2>
-<p>Formally: a mathematical description of the probability of <span class="math inline">\(X\)</span> successful outcomes when:</p>
+<li>One option is to divide space into equal intervals and count how many ducks are in each interval.</li>
+</ul></section><section class="slide level2"><h2>Ok</h2>
+<blockquote>
+<p>One option is to divide space into equal intervals and count how many ducks are in each interval.</p>
+</blockquote>
+<ul>
+<li><p>If <span class="math inline">\(X\)</span> ducks were to distribute themselves randomly across a given space, the following would be true:</p></li>
+<li><p>The probability that a duck lands anywhere on the continuous space is uniform (the same everywhere)</p></li>
+<li><p>Which does NOT mean every block will have the same number of ducks!</p></li>
+</ul>
+
+<img data-src="images/clipboard-3617890596.png" class="r-stretch quarto-figure-center"><p class="caption">Credit: Seba de Bona</p></section><section class="slide level2"><h2>Count data distributed this way follows a Poisson distribution!</h2>
 <ol type="1">
-<li class="fragment"><p>the number of attempts, <span class="math inline">\(n\)</span>, is high</p></li>
-<li class="fragment"><p>the probability of success for each attempt, <span class="math inline">\(p\)</span>, is low and determined through a random process</p></li>
-<li class="fragment"><p>the probability of each attempt, <span class="math inline">\(p\)</span>, is independent of prior success or failure</p></li>
+<li class="fragment">The probability that a duck lands anywhere on the continuous space is <strong>uniform</strong> (the same everywhere)</li>
+</ol>
+<ol start="2" type="1">
+<li class="fragment">Whether a duck lands on a spot or not is <strong>independent</strong> of the presence/absence of ducks elsewhere</li>
 </ol>
 
-<aside><div>
-<p>Remember: a discrete probability distribution (can only take values in the range 0,1,2,…</p>
-</div></aside></section><section class="slide level2"><h2>The Poisson distribution (2/)</h2>
-<p>The Poisson distribution describes the expected probability of <span class="math inline">\(X\)</span> independent events in time/space.</p>
-
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>The Poisson distribution (4/)</h2>
-<p>The Poisson distribution describes the expected probability of <span class="math inline">\(X\)</span> independent events in time/space.</p>
-
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>The Poisson Equation</h2>
-<p>Assuming events are random and independent, the probability of observing <span class="math inline">\(X\)</span> events in a block of time or space equals:</p>
-<p><span class="math display">\[\Huge{Pr[X] =\frac{e^{-\lambda} \lambda^{X}}{X!}}\]</span></p>
+<img data-src="images/poisson-notable.png" class="quarto-figure quarto-figure-center r-stretch" width="614"></section><section class="slide level2"><h2>The Poisson Distribution</h2>
 <ul>
-<li class="fragment"><p><span class="math inline">\(X\)</span>: Number of successes</p></li>
-<li class="fragment"><p><span class="math inline">\(P[X]\)</span>: probability of occurrence of <span class="math inline">\(X\)</span> successes in one trial</p></li>
-<li class="fragment"><p><span class="math inline">\(\lambda\)</span> (or <span class="math inline">\(\mu\)</span>): the expected (mean) number of events in a block.</p></li>
-<li class="fragment"><p><span class="math inline">\(e\)</span> is the base of <span class="math inline">\(ln()\)</span>, aka Euler’s number (a constant, <code>exp(1)</code> in R).</p></li>
-</ul>
+<li><p>Describes the <strong>number of successes in blocks of time or space</strong>, where successes happen <strong>independently</strong> of each other and with equal probabilities at every instant of time or point in space (<strong>uniformly</strong>)</p></li>
+<li><p>It’s a great source of null hypotheses, since life rarely behaves independently and uniformly in space and time.</p></li>
+</ul></section></section><section><section class="title-slide slide level1 center"><h1>Ok, not let’s get a bit formal</h1>
 
-<aside><div>
-<p>Note: Many people use <span class="math inline">\(\mu\)</span> in place of <span class="math inline">\(\lambda\)</span></p>
-</div></aside></section><section class="slide level2"><h2>Poisson: Fish Example (1/) 🐟</h2>
+</section><section class="slide level2"><h2>Random spatial counts produce a characteristic poisson shape</h2>
 <div class="columns">
-<div class="column" style="width:40%;">
-<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Alosa_sapidissima_%28line_art%29.jpg"></p>
-<p>Parasites are a major force in human health, as well as evolution, ecology, and agronomy, animal husbandry.<br></p>
-</div><div class="column" style="width:60%;">
-<p>Shaw et al.&nbsp;asked if the distribution of parasites or across individual Shad fish was random, or if some have an exceptional parasite burden? Here are their data:</p>
+<div class="column">
+<p>Assume points are distributed randomly</p>
+<p>Divide area into a grid</p>
+<p>Count points per square</p>
+<p>Frequency of counts would follow a Poisson probability distribution</p>
+</div><div class="column">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<table class="table caption-top" style="font-size: 16px; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_parasites</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_fish</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">103</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">72</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">44</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">14</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Poisson_pmf.svg/1920px-Poisson_pmf.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
 </div>
 </div>
 </div></div>
-
-<aside><div>
-<p>Shaw et al.&nbsp;1998. <a href="https://www.ncbi.nlm.nih.gov/pubmed/9881385">Parasitology 117: 567 - 610</a>.</p>
-</div></aside></section><section class="slide level2"><h2>Poisson: Fish Example (2/) 🐟</h2>
-<p><span class="math inline">\(H_0\)</span>: Parasites are placed randomly on fish in a population i.e.&nbsp;parasite numbers follow a Poisson Distribution.</p>
-
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/unnamed-chunk-3-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Poisson: Fish Example (3/) 🐟</h2>
-<p><span class="math inline">\(H_A\)</span>: Parasites are not placed randomly on fish in a population i.e.&nbsp;parasite numbers do <em><em>not</em></em> follow a Poisson Distribution.</p>
-
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Steps in Hypothesis Testing</h2>
+</section><section class="slide level2"><h2>The <span class="keyword">Poisson Distribution</span> models random counts in time or space</h2>
 <div class="columns">
 <div class="column" style="width:30%;">
 <ul>
-<li class="fragment"><p><del>State hypotheses</del></p></li>
-<li class="fragment"><p>Find expectations (via simulation or via model)</p></li>
+<li>The <span class="keyword">Poisson distribution</span> models the number of events that occur in <strong>fixed blocks of time or space</strong>
+</li>
 </ul>
 </div><div class="column" style="width:70%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="font-size: 16px; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_parasites</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_fish</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">103</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">72</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">44</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">14</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: right;">total_fish</th>
-<th style="text-align: right;">total_parasites</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-</tr></tbody>
-</table>
-</div>
-</div>
-</div></div>
-</section><section class="slide level2"><h2>Option 1: A Lousy Simulation (1/) 🐟</h2>
-<p>We can put 225 on 238 fish many times to generate a null.</p>
-<ol type="1">
-<li class="fragment">
-<p>Take 225 parasites and:</p>
-<p>randomly place one parasite in one of 238 fish</p>
-<p>repeat for each parasite</p>
-<p>the same fish can be the target more than once</p>
+<ul>
+<li>
+<p>If these assumptions hold, event counts follow a Poisson distribution:</p>
+<ul>
+<li>events occur <strong>independently</strong> of one another</li>
+<li>events occur at a constant average rate</li>
+<li>events are <strong>equally likely at any instant in time or point in space</strong>
 </li>
-</ol>
-<div class="fragment">
-<ol start="2" type="1">
-<li class="fragment">At the end, count the number of parasites in each fish</li>
-</ol>
-</div>
-<div class="fragment">
-<ol start="3" type="1">
-<li class="fragment">Repeat this many, many times</li>
-</ol>
-</div>
-</section><section class="slide level2"><h2>Option 1: A Lousy Simulation (2/) 🐟</h2>
+</ul>
+</li>
+</ul>
+</div></div>
 
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/option1-1.png" width="960" class="r-stretch quarto-figure-center"><p class="caption">Note: the observed data does not include X &gt; 6 but they are possible and are thus shown here.</p></section><section class="slide level2"><h2>Option 2: Derived by formula 🐟</h2>
-<p><span class="math inline">\(P[X]=\frac{e^{-\lambda}\lambda^X}{X!}\)</span></p>
-<p><span class="math inline">\(e=2.718282\)</span></p>
-<p><span class="math inline">\(\lambda = \frac{tot.paras}{tot.fish}=225/238\)</span></p>
-<p>Let’s try the first row:</p>
-<p><span class="math inline">\(X=0\)</span></p>
-<p><span class="math inline">\(P[0]=\frac{e^{-0.945}\times 0.945^0}{0!}\approx 0.388\)</span></p>
-<p><span class="math inline">\(\text{\# fish expected}=0.388\times 238=92.5\)</span></p>
-<p>Repeat for each row…</p>
-</section><section class="slide level2"><h2>Option 2: Derived by formula 🐟</h2>
+<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/pois-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1440"></section><section class="slide level2"><h2>The Poisson Probability Formula Defines Event Likelihood</h2>
 <div class="columns">
-<div class="column">
+<div class="column" style="width:50%;">
+<p>Suppose events are randomly distributed in space:</p>
+<ul>
+<li><p>Divide the area into equal grid cells</p></li>
+<li><p>Count events in each cell</p></li>
+<li><p>Tabulate the frequencies of counts</p></li>
+</ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<table class="table caption-top" style="margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_parasites</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_fish</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">expect</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">103</td>
-<td style="text-align: right;">92.471</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">72</td>
-<td style="text-align: right;">87.420</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">41.322</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">13.022</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3.078</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.582</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.092</td>
-</tr>
-</tbody>
-</table>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="7.2.Goodness-of-fit_files/figure-revealjs/mygrid-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
 </div>
 </div>
 </div><div class="column">
+<p>Once we assume a Poisson process, we can compute exact probabilities for observing different counts:</p>
+<p><span class="math display">\[
+\operatorname{Pr}[X \text{ successes}] = \frac{e^{-\mu}\mu^{X}}{X!}
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\mu\)</span> (or <span class="math inline">\(\lambda\)</span>) is the <strong>mean</strong> number of independent successes in space or time (expressed as a count per unit time or a count per unit space, making this is a <strong>rate</strong>)</p></li>
+<li><p><span class="math inline">\(e\)</span> is the base of <span class="math inline">\(ln()\)</span>, aka Euler’s number (a constant, <code>exp(1)</code> in R).</p></li>
+</ul>
+</div></div>
+</section><section class="slide level2"><h2>Clumped and dispersed patterns violate Poisson assumptions</h2>
+<ul>
+<li>The Poisson distribution represents a model of <strong>random spatial or temporal structure</strong>.</li>
+<li>If events are not independent or the rate is not constant, counts will not follow a Poisson distribution. Instead, events may appear:</li>
+</ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Dispersed</strong> (points are near each other less often than you would expect by random). Example: dispersal of territorial animals along an area</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: right;">total_fish</th>
-<th style="text-align: right;">total_parasites</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-</tr></tbody>
-</table>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="7.2.Goodness-of-fit_files/figure-revealjs/dispersed-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Clumped</strong> (distance between points within clumps is less than distance between points in different clumps). Example: contagious disease outbreaks</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="7.2.Goodness-of-fit_files/figure-revealjs/clumped-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
 </div>
 </div>
 </div></div>
-</section><section class="slide level2"><h2>Proceed with testing?</h2>
-<div class="columns">
-<div class="column">
+</section><section class="slide level2"><h2>Where the Poisson Fits in Our Probability Toolkit</h2>
+<p>Binomial distribution:</p>
 <ul>
-<li class="fragment">
-<font color="black">Find degrees of freedom</font><br>
-df = # categories - 1 - # params estimated</li>
-</ul>
-<p><font color="black">Do we meet <span class="math inline">\(\chi^2\)</span> assumptions?</font><br></p>
-<ul>
-<li class="fragment">No expected values <span class="math inline">\(&lt; 1\)</span> &amp;<br>
+<li>Fixed number of trials<br>
 </li>
-<li class="fragment">No more than 20% of expected values <span class="math inline">\(&lt; 5\)</span>.</li>
+<li>Probability of success per trial</li>
 </ul>
-<p>If yes, go on. If no, brainstorm.</p>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_parasites</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_fish</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">expect</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">103</td>
-<td style="text-align: right;">92.471</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">72</td>
-<td style="text-align: right;">87.420</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">41.322</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">13.022</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3.078</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.582</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.092</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: right;">total_fish</th>
-<th style="text-align: right;">total_parasites</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-</tr></tbody>
-</table>
-</div>
-</div>
-</div></div>
-</section><section class="slide level2"><h2>We do not meet assumptions, now what?</h2>
-<p>Options:</p>
+<p>Poisson distribution:</p>
 <ul>
-<li class="fragment"><p>Go on despite this: if test is robust to violations. (I don’t support this option!)</p></li>
-<li class="fragment"><p>Combine categories: if biologically sensible.</p></li>
-<li class="fragment"><p>Find a more appropriate test.</p></li>
-<li class="fragment"><p>Bypass traditional tests by using simulations (which we’ve done)</p></li>
-</ul></section><section class="slide level2"><h2>We can combine 4+ to meet assumptions</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">num_parasites</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">num_fish</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">tot.fish</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">tot.parasite</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">mu</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">expect</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">sq_dev</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">0</td>
-<td style="text-align: right;">103</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">92.47</td>
-<td style="text-align: right;">1.20</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">1</td>
-<td style="text-align: right;">72</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">87.42</td>
-<td style="text-align: right;">2.72</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">41.32</td>
-<td style="text-align: right;">0.17</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">3</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">13.02</td>
-<td style="text-align: right;">0.07</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">4+</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">225</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">3.77</td>
-<td style="text-align: right;">0.40</td>
-</tr>
-</tbody>
-</table>
+<li>Counting events in time or space<br>
+</li>
+<li>No fixed number of trials<br>
+</li>
+<li>Models rates rather than proportions</li>
+</ul></section><section class="slide level2 center"><h2>Using the <span class="math inline">\(\chi^2\)</span> statistic to test if data are Poisson distributed !</h2>
+<p><a href="images/clipboard-3845085915.png"></a></p>
+</section><section class="slide level2"><h2>Checking if something could be modelled as a Poisson experiment</h2>
+<p>Random Events in Time or Space:</p>
+<ul>
+<li><p>The number of successes in the experiment can be <u>counted (discrete)</u>.</p></li>
+<li><p>The <u>mean number of events (successes)</u> that occurs during a specific interval of time (or space) is <u>known</u>.</p></li>
+<li><p>Each outcome is <strong>independent</strong>.</p></li>
+<li><p>The probability that a success will occur is <u>proportional to the size of the interval</u>.</p></li>
+</ul></section><section class="slide level2"><h2>Example 1</h2>
+<div class="goal">
+<p>Number of births per hour in a given hospital</p>
 </div>
+<ul>
+<li><p>The number of successes in the experiment can be counted (discrete). <img data-src="images/clipboard-421996784.png" width="28"></p></li>
+<li><p>The mean number of successes that occurs during a specific interval of time (or space) is known. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
+<li><p>Each outcome is independent. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
+<li><p>The probability that a success will occur is proportional to the size of the interval. <img data-src="images/clipboard-421996784.png" width="28"></p></li>
+</ul></section><section class="slide level2"><h2>Example 2: Ducks</h2>
+<div class="goal">
+<p>Say I observed a bunch of ducks on a lake at a given instant and they were distributed as follows (each point is a duck).</p>
 </div>
-<p><span class="math inline">\(\chi^ 2= 1.20 + 2.72 + 0.17 + 0.07 + 0.40 =  4.56\)</span></p>
-</section><section class="slide level2"><h2>Hypothesis test</h2>
-<p>df = # categories - 1 - # params estimated = 5 - 1 - 1 = 3</p>
+
+<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/clumpedducks2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>Are they randomly scattered across this space? If not, are they more scattered than we might expect, or more clumped?</p>
+</section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Let’s test it!</h1>
+
+</section><section class="slide level2"><h2>Using the Poisson distribution to test for randomness</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>So far, we have described a model.<br><br>
+Now we use the Poisson distribution as a <strong>null hypothesis</strong>:</p>
+<ul>
+<li>
+<span class="math inline">\(H_0\)</span>: Events occur randomly in time or space; i.e., observed counts follow a Poisson distribution</li>
+</ul>
+<p>This is a <strong>Poisson Goodness-of-Fit Test</strong></p>
+</div><div class="column" style="width:60%;">
+<p>Workflow when testing whether counts follow a Poisson distribution:</p>
+<ol type="1">
+<li>State hypotheses</li>
+<li>Estimate the rate parameter (μ) from the data</li>
+<li>Compute expected probabilities under the Poisson model</li>
+<li>Convert probabilities to expected frequencies</li>
+<li>Check chi-square assumptions</li>
+<li>Compute chi-square statistic</li>
+<li>Determine degrees of freedom</li>
+<li>Make a statistical decision</li>
+<li>Interpret biologically</li>
+</ol>
+</div></div>
+</section><section class="slide level2"><h2>First, let’s divide the space into equally-sized area blocks</h2>
+<p><span class="math inline">\(H_0\)</span>: ducks per block follow a poisson distribution</p>
+<p><span class="math inline">\(H_A\)</span>: ducks per block do not a poisson distribution</p>
+
+<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/clumpedDucks-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Expected values</h2>
+<div class="columns">
+<div class="column">
+<p>First, we need to estimate the parameter <span class="math inline">\(\mu\)</span> form the data.</p>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>new.expect <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a aria-label="2"></a>    <span class="fu">summarise</span>(<span class="at">chi2 =</span> <span class="fu">sum</span>(sq_dev), <span class="at">p_value =</span> <span class="fu">pchisq</span>(<span class="at">q =</span> chi2, <span class="at">df =</span> <span class="dv">3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="do">## # A tibble: 1 × 2</span></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="do">##    chi2   p_value</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="do">##   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="do">## 1  4.56 0.2070005</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># observed values</span></span>
+<span id="cb1-2"><a aria-label="2"></a>ducks <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">nr.ducks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">nr.blocks =</span> <span class="fu">c</span>(<span class="dv">84</span>, <span class="dv">16</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb1-3"><a aria-label="3"></a></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="co"># get nr. ducks</span></span>
+<span id="cb1-5"><a aria-label="5"></a>nr.ducks.tot <span class="ot">&lt;-</span> <span class="fu">sum</span>(ducks <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="fu">mutate</span>(<span class="at">prod =</span> nr.ducks <span class="sc">*</span> nr.blocks) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a aria-label="7"></a>    <span class="fu">pull</span>(prod))</span>
+<span id="cb1-8"><a aria-label="8"></a></span>
+<span id="cb1-9"><a aria-label="9"></a><span class="co"># nr. blocks:</span></span>
+<span id="cb1-10"><a aria-label="10"></a>nr.blocks.tot <span class="ot">&lt;-</span> <span class="fu">sum</span>(ducks <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="fu">pull</span>(nr.blocks))</span>
+<span id="cb1-12"><a aria-label="12"></a></span>
+<span id="cb1-13"><a aria-label="13"></a><span class="co"># our estimate for mu is, then:</span></span>
+<span id="cb1-14"><a aria-label="14"></a>mu <span class="ot">&lt;-</span> nr.ducks.tot<span class="sc">/</span>nr.blocks.tot  <span class="co"># ducks per block</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section><section class="slide level2"><h2>Old fashioned moment</h2>
-<p><span class="math inline">\(df=3; \chi^2 = 4.56\)</span></p>
+</div><div class="column">
+<p>Now we can use the Poisson distribution formula. In R, this is <code><a href="https://rdrr.io/r/stats/Poisson.html">dpois()</a></code>.</p>
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="">
-<thead><tr class="header">
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">df | a</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">0.1</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">0.05</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-2</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-3</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-4</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-5</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-6</th>
-<th data-quarto-table-cell-role="th" style="text-align: right; color: lightgrey !important; background-color: black !important;">10^-7</th>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># remember our mu was given in 'ducks per block'. So the get the number of</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co"># ducks we need to multiply by the total nr of ducks (i.e, 24 ducks).</span></span>
+<span id="cb2-3"><a aria-label="3"></a>ducks <span class="ot">&lt;-</span> ducks <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="fu">rename</span>(<span class="at">obs.nr.blocks =</span> nr.blocks) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="fu">mutate</span>(<span class="at">exp.nr.blocks =</span> nr.ducks.tot <span class="sc">*</span> (<span class="fu">dpois</span>(<span class="at">x =</span> nr.ducks, <span class="at">lambda =</span> mu)))</span>
+<span id="cb2-6"><a aria-label="6"></a></span>
+<span id="cb2-7"><a aria-label="7"></a>ducks <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="fu">tab_options</span>(<span class="at">column_labels.background.color =</span> <span class="st">"#365C8DFF"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="hgubkumnce" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hgubkumnce table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hgubkumnce thead, #hgubkumnce tbody, #hgubkumnce tfoot, #hgubkumnce tr, #hgubkumnce td, #hgubkumnce th {
+  border-style: none;
+}
+
+#hgubkumnce p {
+  margin: 0;
+  padding: 0;
+}
+
+#hgubkumnce .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#hgubkumnce .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#hgubkumnce .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#hgubkumnce .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_col_heading {
+  color: #FFFFFF;
+  background-color: #365C8D;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#hgubkumnce .gt_column_spanner_outer {
+  color: #FFFFFF;
+  background-color: #365C8D;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#hgubkumnce .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#hgubkumnce .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#hgubkumnce .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#hgubkumnce .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#hgubkumnce .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#hgubkumnce .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#hgubkumnce .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#hgubkumnce .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#hgubkumnce .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#hgubkumnce .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hgubkumnce .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#hgubkumnce .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#hgubkumnce .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#hgubkumnce .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hgubkumnce .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#hgubkumnce .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hgubkumnce .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#hgubkumnce .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hgubkumnce .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hgubkumnce .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hgubkumnce .gt_left {
+  text-align: left;
+}
+
+#hgubkumnce .gt_center {
+  text-align: center;
+}
+
+#hgubkumnce .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#hgubkumnce .gt_font_normal {
+  font-weight: normal;
+}
+
+#hgubkumnce .gt_font_bold {
+  font-weight: bold;
+}
+
+#hgubkumnce .gt_font_italic {
+  font-style: italic;
+}
+
+#hgubkumnce .gt_super {
+  font-size: 65%;
+}
+
+#hgubkumnce .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#hgubkumnce .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#hgubkumnce .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#hgubkumnce .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#hgubkumnce .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#hgubkumnce .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#hgubkumnce .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#hgubkumnce .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#hgubkumnce div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="nr.ducks" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">nr.ducks</th>
+<th id="obs.nr.blocks" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">obs.nr.blocks</th>
+<th id="exp.nr.blocks" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">exp.nr.blocks</th>
 </tr></thead>
-<tbody>
+<tbody class="gt_table_body">
 <tr class="odd">
-<td style="text-align: right;">1</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">2.71</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">3.84</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">6.63</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">10.8</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">15.1</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">19.5</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">23.9</td>
-<td style="text-align: right;">28.4</td>
+<td class="gt_row gt_right" headers="nr.ducks">0</td>
+<td class="gt_row gt_right" headers="obs.nr.blocks">84</td>
+<td class="gt_row gt_right" headers="exp.nr.blocks">13.634300623</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">2</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">4.61</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">5.99</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">9.21</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">13.8</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">18.4</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">23.0</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">27.6</td>
-<td style="text-align: right;">32.2</td>
+<td class="gt_row gt_right" headers="nr.ducks">1</td>
+<td class="gt_row gt_right" headers="obs.nr.blocks">16</td>
+<td class="gt_row gt_right" headers="exp.nr.blocks">2.181488100</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">3</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">6.25</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">7.81</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">11.34</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">16.3</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">21.1</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">25.9</td>
-<td style="text-align: right; min-width: 10; max-width: 10;">30.7</td>
-<td style="text-align: right;">35.4</td>
+<td class="gt_row gt_right" headers="nr.ducks">2</td>
+<td class="gt_row gt_right" headers="obs.nr.blocks">0</td>
+<td class="gt_row gt_right" headers="exp.nr.blocks">0.174519048</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="nr.ducks">3</td>
+<td class="gt_row gt_right" headers="obs.nr.blocks">0</td>
+<td class="gt_row gt_right" headers="exp.nr.blocks">0.009307683</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Assuming <span class="math inline">\(\alpha=0.05\)</span>, we fail to reject the NULL hypothesis (<span class="math inline">\(P&gt;\alpha\)</span>). We cannot exclude the idea that parasites are distributed at random across fish.</p>
-</section><section><section class="title-slide slide level1 dark-theme center"><h1>Are counts over or underdispersed</h1>
-
-</section><section class="slide level2"><h2>Over or underdispersed</h2>
+</div>
+</div></div>
+</section><section class="slide level2"><h2>Key Points</h2>
+<p>• Proportional probability model: events fall in different categories in proportion to the number of opportunities.</p>
+<p>• The Poisson distribution model: describes the frequency distribution of successes in blocks of time or space when successes happen independently and with equal probability over time or space.</p>
+</section><section class="slide level2" data-visibility="uncounted"><h2>Acknowledgments</h2>
+<p>Materials from the following sources were used for some of the slides and examples:</p>
 <ul>
-<li class="fragment"><p>A particular feature of the Poisson distribution is that the variance equals the mean.</p></li>
-<li class="fragment"><p>Sample counts therefore vary more as the mean increases.</p></li>
+<li>
+<p>Chris Merkord’s awesome course website:</p>
+<p><a href="https://chrismerkord.github.io/biol-275/" class="uri">https://chrismerkord.github.io/biol-275/</a></p>
+</li>
+<li><p>Yaniv Brandvain’s course materials on github</p></li>
+<li><p>Some examples from ABD WS</p></li>
 </ul>
-<p>If the variance greatly exceeds the mean events are clumped</p>
-<p>If the variance is much less than the mean events are dispersed.</p>
-
-<img data-src="7.2.Goodness-of-fit_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Goodness of fit: Key points (1/)</h2>
-<ul>
-<li class="fragment">A test of <span class="math inline">\(\chi^2\)</span> goodness of fit compares the frequency distribution of a discrete or categorical variable with the frequencies expected from a probability model.</li>
-<li class="fragment">The test can be applied to many distributions</li>
-<li class="fragment">More general than the binomial test because it can handle more than two categories.</li>
-<li class="fragment">Goodness of fit is measured with the <span class="math inline">\(\chi^2\)</span> test statistic. Its theoretical distribution is continuous. Probability is measured by the area under the curve.</li>
-<li class="fragment">The <span class="math inline">\(\chi^2\)</span> distribution predicts the deviation of count data from expectations under <span class="math inline">\(H_0\)</span>.</li>
-</ul></section><section class="slide level2"><h2>Goodness of fit: Key points (2/)</h2>
-<p>• Proportional probability model: events fall in different categories in proportion to the number of opportunities. • The Poisson distribution model: describes the frequency distribution of successes in blocks of time or space when successes happen independently and with equal probability over time or space.</p>
+<p><font size="14">Thank you!</font></p>
 
 
 </section></section>
