@@ -213,6 +213,17 @@ Bárbara D. Bitarello
 </div>
 </div>
 
+</section><section class="slide level2" data-visibility="uncounted"><h2>Acknowledgments</h2>
+<p>Materials from the following sources were used for some of the slides and examples:</p>
+<ul>
+<li>
+<p>OR and RR: Chris Merkord’s awesome course materials:</p>
+<p><a href="https://chrismerkord.github.io/biol-275/" class="uri">https://chrismerkord.github.io/biol-275/</a></p>
+</li>
+<li><p>Chi-squared independence test: Yaniv Brandvain’s course materials on github</p></li>
+<li><p>Some examples from ABD WS 3rd edition</p></li>
+</ul>
+<p><font size="14">Thank you!</font></p>
 </section><section class="slide level2"><h2>Learning Goals</h2>
 <ul>
 <li>Construct and interpret contingency tables.</li>
@@ -222,9 +233,7 @@ Bárbara D. Bitarello
 <li>Calculate expected counts and the chi-square statistic.</li>
 <li>Make decisions using <span class="math inline">\(P\)</span>-values or critical values.</li>
 <li>Identify when alternative tests (e.g., Fisher’s exact test) are appropriate.</li>
-</ul></section><section><section class="title-slide slide level1 center"><h1>Categorical x Categorical</h1>
-
-</section><section class="slide level2"><h2>Contingency Analysis: Relationships Between Categorical Variables</h2>
+</ul></section><section class="slide level2"><h2>Contingency Analysis: Relationships Between Categorical Variables</h2>
 <ul>
 <li>We now move from <strong>one categorical variable</strong> to <strong>two categorical variables</strong>
 </li>
@@ -258,19 +267,523 @@ If no → <strong>independence</strong></p>
 <li><p>Fisher’s exact test (a permutation for small samples)</p></li>
 <li><p>G-test</p></li>
 </ul>
-<p>This evaluates <strong>evidence</strong> for association.</p>
+<p>These evaluate <strong>evidence</strong> for association.</p>
 <p>Applicable to any <span class="math inline">\(r ×  c\)</span> contingency table (two categorical variables with <u>two or more</u> categories each)</p>
 </div></div>
 </section><section class="slide level2"><h2>What is a Contingency Table?</h2>
+<ul>
+<li>A <span class="keyword">contingency table</span> summarizes the joint distribution of two categorical variables</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div id="fig-contingency-table" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="rocvehvsgw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rocvehvsgw table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#rocvehvsgw thead, #rocvehvsgw tbody, #rocvehvsgw tfoot, #rocvehvsgw tr, #rocvehvsgw td, #rocvehvsgw th {
+  border-style: none;
+}
+
+#rocvehvsgw p {
+  margin: 0;
+  padding: 0;
+}
+
+#rocvehvsgw .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#rocvehvsgw .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#rocvehvsgw .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#rocvehvsgw .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#rocvehvsgw .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#rocvehvsgw .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#rocvehvsgw .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#rocvehvsgw .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#rocvehvsgw .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#rocvehvsgw .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#rocvehvsgw .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#rocvehvsgw .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#rocvehvsgw .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#rocvehvsgw .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#rocvehvsgw .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rocvehvsgw .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#rocvehvsgw .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#rocvehvsgw .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#rocvehvsgw .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rocvehvsgw .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#rocvehvsgw .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rocvehvsgw .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#rocvehvsgw .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rocvehvsgw .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rocvehvsgw .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rocvehvsgw .gt_left {
+  text-align: left;
+}
+
+#rocvehvsgw .gt_center {
+  text-align: center;
+}
+
+#rocvehvsgw .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#rocvehvsgw .gt_font_normal {
+  font-weight: normal;
+}
+
+#rocvehvsgw .gt_font_bold {
+  font-weight: bold;
+}
+
+#rocvehvsgw .gt_font_italic {
+  font-style: italic;
+}
+
+#rocvehvsgw .gt_super {
+  font-size: 65%;
+}
+
+#rocvehvsgw .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#rocvehvsgw .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#rocvehvsgw .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#rocvehvsgw .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#rocvehvsgw .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#rocvehvsgw .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#rocvehvsgw .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#rocvehvsgw .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#rocvehvsgw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="a::stub" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #586028; color: #FFFFFF" scope="col">Response variable</th>
+<th colspan="3" id="Explanatory Variable" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" style="background-color: #365C8D; color: #FFFFFF" scope="colgroup"><div class="gt_column_spanner">
+Explanatory Variable
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Treatment" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Treatment</th>
+<th id="Control" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Control</th>
+<th id="Total" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Total</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<th id="stub_1_1" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Success (focal outcome)</th>
+<td class="gt_row gt_left" headers="stub_1_1 Treatment" style="font-style: italic">a</td>
+<td class="gt_row gt_left" headers="stub_1_1 Control" style="font-style: italic">b</td>
+<td class="gt_row gt_left" headers="stub_1_1 Total" style="font-style: italic">a+b</td>
+</tr>
+<tr class="even">
+<th id="stub_1_2" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Failure (alternative outcome)</th>
+<td class="gt_row gt_left" headers="stub_1_2 Treatment" style="font-style: italic">c</td>
+<td class="gt_row gt_left" headers="stub_1_2 Control" style="font-style: italic">d</td>
+<td class="gt_row gt_left" headers="stub_1_2 Total" style="font-style: italic">c+d</td>
+</tr>
+<tr class="odd">
+<th id="stub_1_3" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Total</th>
+<td class="gt_row gt_left" headers="stub_1_3 Treatment" style="font-style: italic">a+c</td>
+<td class="gt_row gt_left" headers="stub_1_3 Control" style="font-style: italic">b+d</td>
+<td class="gt_row gt_left" headers="stub_1_3 Total" style="font-style: italic">a+b+c+d</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: General layout of a 2x2 contingency table. Note: these tables are always for two categorical variables but each variable can have more than 2 categories.
+</figcaption></figure>
+</div>
+</div>
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>A <span class="keyword">contingency table</span> summarizes the joint distribution of two categorical variables</li>
-<li>Rows = categories of one variable</li>
-<li>Columns = categories of the second variable</li>
-<li>Each cell = a <strong>count (frequency)</strong>
-</li>
-<li>Margins show row and column totals</li>
+<li><p>Rows = categories of one variable</p></li>
+<li><p>Columns = categories of the second variable</p></li>
+<li><p>Each cell = a <strong>count (frequency)</strong></p></li>
+<li><p>Margins show row and column totals</p></li>
+</ul>
+</div><div class="column">
+<ul>
 <li>Allows us to:
 <ul>
 <li>Compare conditional proportions</li>
@@ -279,104 +792,15 @@ If no → <strong>independence</strong></p>
 </ul>
 </li>
 </ul>
-</div><div class="column" style="width:50%;">
-<div class="cell" data-layout-align="center">
-<div id="fig-contingency-table" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">moderate</th>
-<th style="text-align: right;">abstainer</th>
-<th style="text-align: right;">sum</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">yes</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">21</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">no</td>
-<td style="text-align: right;">192</td>
-<td style="text-align: right;">197</td>
-<td style="text-align: right;">389</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">sum</td>
-<td style="text-align: right;">201</td>
-<td style="text-align: right;">209</td>
-<td style="text-align: right;">410</td>
-</tr>
-</tbody>
-</table>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Contingency table summarizing the relationship between alcohol drinking (columns) and heart disease.
-</figcaption></figure>
-</div>
-</div>
 </div></div>
-</section><section class="slide level2"><h2>Quantifying Associations Between Categorical Variables {. .center}</h2>
-<ul>
-<li>Relative risk</li>
-<li>Odds ratio</li>
-</ul></section><section class="slide level2"><h2>Two kinds of chi-squared tests (1/2)</h2>
-<ol type="1">
-<li>Chi-square goodness-of-fit tests</li>
-</ol>
-<ul>
-<li>one variable (observed vs.&nbsp;expected)</li>
-<li>the chi-square distribution in tests where we compare observed frequencies for one variable in a sample to a theoretical expectation based on a distribution (e.g.&nbsp;the proportional model, the poisson model, etc</li>
-</ul></section><section class="slide level2"><h2>Two kinds of chi-squared tests (2/2)</h2>
-<p>Chi-square contingency (independence) tests (2x2)</p>
-<ul>
-<li>the chi-square statistic in tests that compare frequencies/counts for two categorical variables</li>
-<li>the <span class="math inline">\(\chi^2\)</span> contingency test is a special application of the more general goodness-of-fit test for which the probability model being tested is the independence of variables</li>
-</ul></section><section class="slide level2"><h2>Example</h2>
-<div class="columns">
-<div class="column">
-<blockquote>
-<p>A study<sup>1</sup> examined the relationship between moderate intake of alcohol and the risk of heart disease. In all, 410 men were observed over a period of 10 years, and the number experiencing cardiac arrest over this period was recorded and compared with drinking habits. All men were 40 years of age at the start of the study.</p>
-</blockquote>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/drink-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>Doll et al.&nbsp;(1994)</p></li></ol></aside></section><section class="slide level2"><h2>Conditional Probability (<span class="keyword">Risk</span>)</h2>
-<p>A <strong>risk</strong> is a conditional probability:</p>
+</section><section class="slide level2"><h2>Conditional Probability (<span class="keyword">Risk</span>)</h2>
+<p><strong>Risk</strong> is a conditional probability:</p>
 <p><span class="math display">\[
-\text{Risk} = \operatorname{Pr}(\text{HD} \mid \text{Group})
+\text{Risk} = \operatorname{Pr}(\text{Outcome of interest (undesired)} \mid \text{Group})
 \]</span></p>
 <p>We compute risk as a proportion by dividing:</p>
-<p><span class="math display">\[ p=\frac{\text{number with HD in group}}{\text{total in group}} \]</span></p>
-</section><section class="slide level2"><h2>Example: Risk of heart disease for each Group</h2>
-<div class="columns">
-<div class="column">
-<p>Risk of HD in the abstainer group:</p>
-<p><span class="math display">\[
-\operatorname{Pr}(\text{HD} \mid \text{Abstainer})
-\]</span></p>
-<p><span class="math display">\[
-\hat{p}_1=\frac{12}{12+197}=0.05741627
-\]</span></p>
-</div><div class="column">
-<p>Risk of HD in the treatment (moderate intake) group:</p>
-<p><span class="math display">\[
-\operatorname{Pr}(\text{HD} \mid \text{Moderate})
-\]</span></p>
-<p><span class="math display">\[
-\hat{p}_1=\frac{9}{9+192}=0.04477612
-\]</span></p>
-</div></div>
-</section><section class="slide level2"><h2>Relative Risk: Definition</h2>
+<p><span class="math display">\[ p=\frac{\text{number with outcome in group}}{\text{total in group}}\]</span></p>
+</section><section class="slide level2"><h2><span class="keyword">Relative Risk</span></h2>
 <div class="goal">
 <p>Relative risk is the probability of an undesired outcome in the treatment group divided by the probability of that outcome in the control group.</p>
 </div>
@@ -391,13 +815,124 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 <li>RR ranges from 0 to <span class="math inline">\(\infty\)</span>.</li>
 </ul>
 </div><div class="column">
-<p><span class="math inline">\(\hat {RR} &lt; 0\)</span>: Relative risk is lower in group 1</p>
-<p><span class="math inline">\(\hat {RR} &gt; 0\)</span>: Relative risk is higher in group 1</p>
+<ul>
+<li>
+<span class="math inline">\(RR = 1\)</span> → same risk in both groups</li>
+<li>
+<span class="math inline">\(RR &gt; 1\)</span> → higher risk in group 1</li>
+<li>
+<span class="math inline">\(RR &lt; 1\)</span> → lower risk in group 1</li>
+</ul>
 <p>Reduction in relative risk is also of interest: <span class="math inline">\(1- \hat {RR}\)</span></p>
 </div></div>
-</section><section class="slide level2"><h2>Using our example</h2>
-<p><span class="math display">\[ RR =  \frac{ \operatorname{Pr}(\text{HD} \mid \text{Moderate}) }{ \operatorname{Pr}(\text{HD} \mid \text{Abstainer}) } \]</span></p>
-<p><span class="math display">\[ \hat{RR}=\frac{\hat{p}_1}{\hat{p}_2}=\frac{ 0.04477612}{0.05741627}= 0.7798507\sim 0.78 \]</span></p>
+<p>Relative risk measures the magnitude of association between treatment and outcome.</p>
+</section><section class="slide level2"><h2>Example</h2>
+<p>A large randomized study investigated whether regular aspirin use reduces cancer risk.</p>
+<blockquote>
+<p>Does cancer risk differ between the aspirin and placebo groups?</p>
+</blockquote>
+<div class="columns">
+<div class="column">
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>aspirin2 <span class="ot">&lt;-</span> aspirin <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(aspirinTreatment, cancer) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="fu">tally</span>()</span>
+<span id="cb1-4"><a aria-label="4"></a><span class="fu">ggplot</span>(<span class="at">data =</span> aspirin2) <span class="sc">+</span> <span class="fu">geom_mosaic</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">product</span>(cancer), <span class="at">weight =</span> n, <span class="at">fill =</span> aspirinTreatment),</span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">lwd =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">name =</span> <span class="st">""</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="st">"white"</span>)) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Relative Frequency"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
+<span id="cb1-7"><a aria-label="7"></a>    <span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"n = 39,876"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/aspirin2-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Aspirin</th>
+<th style="text-align: right;">Placebo</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cancer</td>
+<td style="text-align: right;">1438</td>
+<td style="text-align: right;">1427</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No cancer</td>
+<td style="text-align: right;">18496</td>
+<td style="text-align: right;">18515</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+</section><section class="slide level2"><h2>Risk of cancer in each each Group</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top" style="width:64%;">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: center;">&nbsp;</th>
+<th style="text-align: center;">Aspirin</th>
+<th style="text-align: center;">Placebo</th>
+<th style="text-align: center;">sum</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Cancer</strong></td>
+<td style="text-align: center;">1438</td>
+<td style="text-align: center;">1427</td>
+<td style="text-align: center;">2865</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>No cancer</strong></td>
+<td style="text-align: center;">18496</td>
+<td style="text-align: center;">18515</td>
+<td style="text-align: center;">37011</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>sum</strong></td>
+<td style="text-align: center;">19934</td>
+<td style="text-align: center;">19942</td>
+<td style="text-align: center;">39876</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="columns">
+<div class="column">
+<p>Risk of cancer in the treatment (aspirin) group:</p>
+<p><span class="math display">\[
+\operatorname{Pr}(\text{cancer} \mid \text{aspirin})
+\]</span></p>
+<p><span class="math display">\[
+\hat{p}_1=\frac{1438}{19934}=0.0721
+\]</span></p>
+</div><div class="column">
+<p>Risk of cancer in the placebo:</p>
+<p><span class="math display">\[
+\operatorname{Pr}(\text{cancer} \mid \text{placebo})
+\]</span></p>
+<p><span class="math display">\[
+\hat{p}_2=\frac{1427}{19942}= 0.0716
+\]</span></p>
+</div></div>
+</section><section class="slide level2"><h2>Now the ratio</h2>
+<p><span class="math display">\[ RR =  \frac{ \operatorname{Pr}(\text{cancer} \mid \text{aspirin}) }{ \operatorname{Pr}(\text{cancer} \mid \text{placebo}) } \]</span></p>
+<p><span class="math display">\[ \widehat{RR}=\frac{\widehat{p}_1}{\widehat{p}_2}=\frac{ 0.0721}{0.0716}=   1.006983\sim 1.07\]</span> The risk of cancer is essentially the same in the aspirin and placebo groups.</p>
 </section><section class="slide level2"><h2>Odds: A Different Way to Express Probability</h2>
 <div class="columns">
 <div class="column">
@@ -407,53 +942,48 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 <li><p>Odds are not bounded between 0 and 1.</p></li>
 <li><p>When to use: 2 variables, each with 2 categories</p></li>
 </ul>
-</div><div class="column">
-<p>Risk (probability):</p>
-<p><span class="math display">\[
-\operatorname{Pr}(\text{HD})
-\]</span></p>
-<p>Odds:</p>
-<p><span class="math display">\[
-\frac{\operatorname{Pr}(\text{HD})}
-     {\operatorname{Pr}(\text{No HD})}
-\]</span></p>
-<p><span class="math display">\[
-=\frac{\operatorname{Pr}(\text{HD})}     {1 - \operatorname{Pr}(\text{HD})}
-\]</span></p>
-</div></div>
-</section><section class="slide level2"><h2>Odds: Definition (1/)</h2>
-<ul>
-<li>Probability of success divided by probability of failure “Success” refers to the focal outcome</li>
-<li>Note: Odds range from 0 to <span class="math inline">\(\infty\)</span>, unlike probabilities that range from 0 to 1.</li>
-</ul>
-<div class="columns">
-<div class="column">
 <p>Parameter: <font color="#006475"><span class="math inline">\(O=\frac{p}{1-p}\)</span></font></p>
-<p>Estimate: <font color="#C0532B"><span class="math inline">\(\hat {O}=\frac{\hat p}{1-\hat p}\)</span></font></p>
+<p>Estimate: <font color="#C0532B"><span class="math inline">\(\widehat {O}=\frac{\widehat p}{1-\hat p}\)</span></font></p>
 </div><div class="column">
-<p><span class="math inline">\(\hat{O}&gt;1\)</span> : Success more likely than failure</p>
-<p><span class="math inline">\(\hat{O}&lt;1\)</span> : Success less likely than failure</p>
-<p><span class="math inline">\(\hat{O}&gt;1\)</span> : Success and failure equally likely</p>
+<p>E.g.:</p>
+<p><span class="math display">\[
+O_1=\frac{\operatorname{Pr}(\text{cancer})}
+     {\operatorname{Pr}(\text{No cancer})}
+\]</span></p>
+<p><span class="math display">\[
+=\frac{\operatorname{Pr}(\text{cancer})}     {1 -\text{Pr(cancer)}}
+\]</span></p>
 </div></div>
-</section><section class="slide level2"><h2>Odds Ratio (OR) (1/)</h2>
-<p>Contingency table: Cells contain counts</p>
+<aside class="notes"><p>O&gt;1 : Success more likely than failure</p>
+<p>O&lt;1 : Success less likely than failure</p>
+<p>O=1 : Success and failure equally likely</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2"><h2>Odds Ratio (OR)</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<table class="caption-top">
-<caption>This is a two-way contingency table</caption>
+<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Treatment</th>
-<th style="text-align: left;">Control</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Control</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Success</td>
+<td style="text-align: left;">Success (focal outcome)</td>
 <td style="text-align: left;">a</td>
 <td style="text-align: left;">b</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Failure</td>
+<td style="text-align: left;">Failure (alternative outcome)</td>
 <td style="text-align: left;">c</td>
 <td style="text-align: left;">d</td>
 </tr>
@@ -461,432 +991,198 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 </table>
 </div>
 </div>
-<p>Success: the focal outcome</p>
-<p>Treatment/Control: The two categories identify the two groups whose probability of success is being compared.</p>
-</section><section class="slide level2"><h2>Odds Ratio (OR) (2/)</h2>
-<p>Contingency table: Cells contain counts</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>This is a two-way contingency table</caption>
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Treatment</th>
-<th style="text-align: left;">Control</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Success</td>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">b</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Failure</td>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">d</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="math inline">\(O_{1}=\frac{P(Success|Group_1)}{1-P(Success|Group_1)}\)</span></p>
-<p><span class="math inline">\(O_{2}=\frac{P(Success|Group_2)}{1-P(Success|Group_2)}\)</span></p>
+<p>treatment group: odds of success/Odds of failure <span class="math inline">\(O_{1}=\frac{P(Success|\text{treatment group})}{1-P(Success|\text{treatment group})}\)</span></p>
+<p>control group: odds of success/Odds of failure <span class="math inline">\(O_{2}=\frac{P(Success|\text{control group})}{1-P(Success|\text{control group)}}\)</span></p>
 <p><span class="math inline">\(OR=\frac{O_{1}}{O_{2}}\)</span></p>
-</section><section class="slide level2"><h2>Odds Ratio (OR) (3/)</h2>
-<p>Contingency table: Cells contain counts</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>This is a two-way contingency table</caption>
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Treatment</th>
-<th style="text-align: left;">Control</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Success</td>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">b</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Failure</td>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">d</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="math inline">\(OR=\frac{O_{1}}{O_{2}}\)</span></p>
-<p><span class="math inline">\(\hat{OR}=\frac{\hat{O_{1}}}{\hat{O_{2}}}\)</span> <span class="math inline">\(\hat{OR}=\frac{a/c}{b/d}=\frac{ad}{bc}\)</span></p>
-</section><section class="slide level2"><h2>Relative risk vs.&nbsp;Odds-ratio: Titanic example! {. .center}</h2>
-
-<img data-src="images/clipboard-705104102.png" alt="decorative figure of the titanic" class="r-stretch quarto-figure-center"><p class="caption">Wikipedia Commons</p></section><section class="slide level2"><h2>Surviving the Titanic: RR (1/)</h2>
+<p>Shortcut if table is laid out as above:</p>
+<p><span class="math display">\[\widehat{OR}=\frac{a/c}{b/d}=\frac{ad}{bc}\]</span></p>
+</section><section class="slide level2"><h2>Example</h2>
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
+<table class="caption-top">
+<caption>Aspirin example again</caption>
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Aspirin</th>
+<th style="text-align: right;">Placebo</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cancer</td>
+<td style="text-align: right;">1438</td>
+<td style="text-align: right;">1427</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No cancer</td>
+<td style="text-align: right;">18496</td>
+<td style="text-align: right;">18515</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div><div class="column">
+<p><span class="math display">\[\widehat{OR}=\frac{\text{Odds(cancer|aspirin)}}{\text{Odds(cancer|placebo)}}\]</span></p>
+<p><span class="math inline">\(=\frac{ad}{bc}\\=\frac{1438\times 18515}{1427\times18496}\\=1.008744\sim 1.009\)</span></p>
+</div></div>
+<p>The odds of cancer are essentially the same in the aspirin and placebo groups.</p>
+</section><section class="slide level2"><h2>Relative Risk vs.&nbsp;Odds Ratio</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Relative Risk (RR)</strong></p>
+<ul>
+<li>Requires estimating <strong>risk (probability)</strong>
+</li>
+<li>Risk requires a meaningful <strong>denominator</strong>:
+<ul>
+<li>number with outcome</li>
+<li>total number at risk</li>
+</ul>
+</li>
+</ul>
+<p>Best used when</p>
+<ul>
+<li>Cohort studies</li>
+<li>Randomized experiments</li>
+<li>The total population at risk is known</li>
+</ul>
+</div><div class="column">
+<p><strong>Odds Ratio (OR)</strong></p>
+<ul>
+<li>Does not require estimating population risk</li>
+<li>Can be computed even when totals at risk are unknown</li>
+</ul>
+<p>Best used when</p>
+<ul>
+<li>Case-control studies</li>
+<li>Logistic regression</li>
+</ul>
+<p>If the outcome is rare, <span class="math inline">\(OR \approx RR\)</span></p>
+</div></div>
+<aside class="notes"><p>The relative risk should only be calculated for data where the proportions a/(a+b) and c/(c+d) represent the incidence of Outcome A within the populations from which Groups 1 and 2 are sampled.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2"><h2><span class="keyword">Case-Control Study</span></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li><p>Investigates associations between an exposure and an outcome.</p></li>
+<li><p>Start with individuals who already have the outcome (<strong>cases</strong>)</p></li>
+<li><p>Select a comparison group without the outcome (<strong>controls</strong>)</p></li>
+<li><p>Look backward to determine prior exposure status</p></li>
+<li><p>The total population at risk is unknown, so risk cannot be estimated directly. Use <strong>odds ratio</strong> instead.</p></li>
+</ul>
+</div><div class="column" style="width:60%;">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" alt="Mosaic plot plotted in R showing on the x axis the SEX variable and on the y axis the SURVIVED variable; clearly shows proportion of women who died was less than 1/2 and for men it was > 3/4." width="384"></p>
-</figure>
+<figure><p><img data-src="images/clipboard-3885282623.png"></p>
+<figcaption><a href="https://deakin.libguides.com/quantitative-study-designs/case_control">deakin.libguides.com</a></figcaption></figure>
 </div>
-</div>
-<pre><code>## NULL</code></pre>
-</div>
-</div><div class="column">
-<ul>
-<li>What is being calculated?</li>
-<li>What is the focal outcome?</li>
-<li>What’s the treatment group?</li>
-<li>What’s the control group?</li>
-<li>How to interpret RR?</li>
-<li>How to interpret OR?</li>
-</ul>
 </div></div>
-</section><section class="slide level2"><h2>Surviving the Titanic: RR (2/)</h2>
-<ul>
-<li>Comparing the risk of death for women to men.</li>
-<li>Relative Risk: female as treatment, and male as control.</li>
-</ul>
+<aside class="notes"><p>ne advantage of the odds ratio is that it can be applied to data from case-control studies. A case- control study is a method of observational study in which a sample of individuals having a disease or other focal condition (the “cases”) is compared to a second sample of individuals who do not have the condition (the “controls”) but are otherwise similar in other characteristics that might also influence the results. The study allows investigators to examine whether the two samples differ in their exposure to one or more possible causal factors. In a case-control study, the total numbers of cases and controls in the samples are chosen by the experimenter rather than by sampling at random in the population, and thus the numbers of individuals with and without the disease or focal condition are not necessarily proportional to the frequency of the disease in the population. As a result, we cannot estimate risk.</p>
+<p>In a Case-Control Study, you start with disease status (50 Cases, 50 Controls). You do not know how many people in the population were actually exposed. Therefore, you cannot calculate Risk, only Odds. E.g. I collected 50 lung cancer patients and 50 healthy volunteers, then asked them if they smoked.” You know n=50 for each group by design, so you cannot calculate risk. Because the sampling is not random (it’s biased), we cannot accurately estimate the absolute probability that an smoker (or non-smoker) individual would develop lung cancer.</p>
+<p>When cases come from a random sample, the sample proportion of observations with a particular outcome should accurately estimate the population proportion, given that the sample size is large enough. When studying rare outcomes, however, moderate sized samples may contain few or none of the outcomes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2"><h2><span class="keyword">Cohort Study</span></h2>
 <div class="columns">
-<div class="column">
-<div class="cell" data-layout-align="center">
-<pre><code>## NULL</code></pre>
+<div class="column" style="width:50%;">
+<ul>
+<li>Follows individuals forward in time to assess whether an exposure is associated with an outcome.</li>
+<li>Begin with individuals classified by exposure status (Exposed, Unexposed)</li>
+<li>Follow both groups over time</li>
+<li>Record who develops the outcome</li>
+<li>The total number at risk in each group is known, so risk can be estimated directly.</li>
+<li>We can compute <strong>relative risk</strong>.</li>
+<li>Types: Prospective or Retrospective (see diagram)</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="images/ExplainingCaseControlSJW-en.svg.png" width="539"></p>
+<figcaption>A diagram explaining the differences between a case-control study, a prospective cohort study, and a retrospective cohort study. Jmarchn</figcaption></figure>
 </div>
-</div><div class="column">
-<p>Women’s relative risk of dying in the titanic compared to men:</p>
-<p><span class="math display">\[\hat {RR}=\frac{\hat{p}_{women}}{\hat{p}_{men}}\]</span> , where</p>
-<p><span class="math inline">\(\hat{p_{w}}=\frac{death}{\text{all women}}\)</span></p>
-<p><span class="math inline">\(\hat{p_{m}}=\frac{death}{\text{all men}}\)</span></p>
 </div></div>
-</section><section class="slide level2"><h2>Surviving the Titanic: RR (3/)</h2>
-<ul>
-<li>Comparing the risk of death for women to men.</li>
-<li>Relative Risk: female as treatment, and male as control.</li>
-</ul>
-<div class="columns">
-<div class="column">
-<div class="cell" data-layout-align="center">
-<pre><code>## NULL</code></pre>
-</div>
-</div><div class="column">
-<p><span class="math inline">\(\hat p_{w}=\frac{109}{(109+316)}\approx0.256\)</span></p>
-<p><span class="math inline">\(\hat p_{men}=\frac{1329}{(1329+109)}\approx0.924\)</span></p>
-<p>Women’s RR of dying compared to men:</p>
-<p><span class="math inline">\(\hat {RR}=\frac{0.256}{0.924}=0.277\)</span> (women’s RR of dying was less than 1/3that of men)</p>
-<p>Women’s <em>reduction</em> in relative risk of dying compared to men:</p>
-<p><span class="math inline">\(1-\hat {RR}=0.723\)</span></p>
-</div></div>
-</section><section class="slide level2"><h2>Relative Risk: Pros and Cons</h2>
-<p><img data-src="images/clipboard-3449922574.png" width="25" height="21">Good:</p>
-<ul>
-<li>Straightforward, intuitive interpretation</li>
-<li>Should be reported whenever probabilities (<span class="math inline">\(p_{1},p_{2}\)</span>) can be estimated without bias</li>
-</ul>
-<p><img data-src="images/clipboard-533154731.png" width="25" height="21">Bad:</p>
-<ul>
-<li>We often cannot study rare outcomes without some selection bias</li>
-<li>It has some non-desirable properties for statistical modeling.</li>
-<li>In those cases we might have to deal with the much less intuitive Odds Ratio (or log Odds Ratio)</li>
-</ul></section><section class="slide level2"><h2>Surviving the titanic: OR (1/)</h2>
-<ul>
-<li>“Success” refers to the focal outcome: dying in the titanic</li>
-</ul>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Women</th>
-<th style="text-align: right;">Men</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Death</td>
-<td style="text-align: right;">109</td>
-<td style="text-align: right;">1329</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Survival</td>
-<td style="text-align: right;">316</td>
-<td style="text-align: right;">109</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section><section class="slide level2"><h2>Surviving the titanic: OR (2/)</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Women</th>
-<th style="text-align: right;">Men</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Death</td>
-<td style="text-align: right;">109</td>
-<td style="text-align: right;">1329</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Survival</td>
-<td style="text-align: right;">316</td>
-<td style="text-align: right;">109</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="math inline">\(\hat{OR}=\frac{\hat{O}_{women}}{\hat{O}_{men}}\)</span>.</p>
-<p><span class="math inline">\(\hat {O}_{women}=\frac{\hat p}{1-\hat p}=\frac{0.256}{1-0.256}\approx 0.344\)</span>. We have <span class="math inline">\(\hat{p_{w}}\)</span> from before</p>
-<p><span class="math inline">\(\hat {O}_{men}=\frac{\hat p}{1-\hat p}=\frac{0.924}{1-0.924}\approx 12.2\)</span>. We have <span class="math inline">\(\hat{p_{w}}\)</span> from before</p>
-<p><span class="math display">\[\hat{OR}=\frac{\hat{O}_{women}}{\hat{O}_{men}}=\frac{0.344}{12.2}\approx 0.0282\]</span></p>
-</section><section class="slide level2"><h2>Surviving the titanic: OR (3/)</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Women</th>
-<th style="text-align: right;">Men</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Death</td>
-<td style="text-align: right;">109</td>
-<td style="text-align: right;">1329</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Survival</td>
-<td style="text-align: right;">316</td>
-<td style="text-align: right;">109</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Alternatively, even without <span class="math inline">\(\hat{p_{w}}\)</span> and <span class="math inline">\(\hat{p_{m}}\)</span>, we can use this table:</p>
-<p>$===0.0766782</p>
-</section><section class="slide level2"><h2>Odds Ratio: Pros and Cons</h2>
-<p><img data-src="images/clipboard-3449922574.png" width="25" height="21">Good:</p>
-<ul>
-<li>Not intuitive at all</li>
-<li>The odds ratio does not equal the relative risk.</li>
-</ul>
-<p><img data-src="images/clipboard-533154731.png" width="25" height="21">Bad:</p>
-<ul>
-<li>The denominator drops out of the top and bottom – meaning this will work even if we don’t have true absolute probabilities.</li>
-<li>This will be the case in studies of rare outcomes in which it makes sense to increase the number of these rare outcomes in our sample (as we do in case-control studies).</li>
-</ul></section><section class="slide level2"><h2>RR vs OR</h2>
-<ul>
-<li><p>Both <span class="math inline">\(RR\)</span> and <span class="math inline">\(OR\)</span> measure the association between two categorical variables when both have only 2 categories.</p></li>
-<li><p><span class="math inline">\(RR\)</span>: probability of an undesired outcome in the treatment group divided by the probability of the same outcome in a control group. Especially appropriate when comparing the probability (risk) of a <em>focal outcome</em> in a response variable between two treatments or groups of subjects</p></li>
-<li><p>The OR is the odds of “success” (focal outcome) in one group divided by the odds of success in a second group. The explanatory variable defines the groups being compared.</p></li>
-<li><p>E.g. death in the titanic for women x men. Focal outcome is death. “Treatment” group for RR is women</p></li>
-</ul></section><section class="slide level2"><h2>When to Calculate OR (1/2)?</h2>
-<p>We often cannot obtain an unbiased estimate of <span class="math inline">\(p_1\)</span> or <span class="math inline">\(p_2\)</span>.</p>
-<p>Odds ratios risk can be calculated even when we don’t have a random sample and we can’t obtain unbiased probabilities!</p>
-<p>Thus it is extremely useful for “case-control” studies, as they have a large sample of individuals with rare conditions.</p>
-<p><span class="math display">\[\widehat{OR} = \frac{\widehat{O_1}}{\widehat{O_2}} = \frac{a/c}{b/d} = \frac{ad}{bc}\]</span></p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Control</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Success (focal outcome)</td>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">b</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Failure (alternative outcome)</td>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">d</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<aside><div>
-<p>Case control studies: an <em>observational</em> study in which a sample of individuals with a focal condition (cases) is compared to a sample of subjects lacking the condition (controls).</p>
-</div></aside></section><section class="slide level2"><h2>Odds Ratio: Toxoplasma &amp; Car Wrecks</h2>
-<p><font size="6"> <font color="black">Toxoplasma</font> tricks mice into taking risks so it can find it’s way into cats. Could <em>Toxoplasma</em> be associated with risk taking in humans? <a href="https://www.ncbi.nlm.nih.gov/pubmed/16332418">Yereli et al.</a> asked this by comparing <em>Toxoplasma</em> prevalence in people who caused car crashes to those who hadn’t.</font></p>
-<div style="float:left;position: relative; top: 0px;">
-<p><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Toxoplasmosis_life_cycle_en.svg" width="45%"></p>
-</div>
-</section><section class="slide level2"><h2>
-<span class="math inline">\(\widehat{OR}\)</span>: Toxoplasma &amp; Car Wrecks. Try!</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Control</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Success (focal outcome)</td>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">b</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Failure (alternative outcome)</td>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">d</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="math display">\[\widehat{OR} = \frac{\widehat{O_\text{infected}}}{\widehat{O_\text{uninfected}}} = \frac{a/c}{b/d} = \frac{ad}{bc}  = ??? \]</span></p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">infected</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">uninfected</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">In accident</td>
-<td style="text-align: right;">61</td>
-<td style="text-align: right;">124</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Not in accident</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">169</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section><section class="slide level2"><h2>
-<span class="math inline">\(\widehat{OR}\)</span>: Toxoplasma &amp; Car Wrecks</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Control</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Success (focal outcome)</td>
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">b</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Failure (alternative outcome)</td>
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">d</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="math display">\[\widehat{OR} = \frac{\widehat{O_\text{infected}}}{\widehat{O_\text{uninfected}}}  = \frac{a/c}{b/d} = \frac{ad}{bc} =\frac{61 \times 169}{124 \times 16} = 5.2\]</span></p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">infected</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">uninfected</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">In accident</td>
-<td style="text-align: right;">61</td>
-<td style="text-align: right;">124</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Not in accident</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">169</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks. Summary</h2>
-<p>Without knowing the <span class="math inline">\(P(wreck \| toxoplasma)\)</span> and <span class="math inline">\(P(wreck \| w/out toxoplasma)\)</span> we can’t estimate RR</p>
-<p>Still, we learned that the odds of being in a car wreck is <font color="black">five times higher</font> if you have toxoplasma than if you do not!</p>
-
-<img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/unnamed-chunk-15-1.png" class="quarto-figure quarto-figure-center r-stretch" width="432"></section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks. Uncertainty</h2>
-<p>We estimate that the odds of being in a car wreck is 5.2 for those with, than those without <em>Toxoplasma</em>.</p>
-<p>We know that estimates are associated with uncertainty.</p>
-<p>We can quantify this!</p>
-</section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks: OR 95% CI [1/2]</h2>
-<p>1st know that that standard error for the odds ratio cannot be directly computed, but the standard error of the log odds can!</p>
-<p><span class="math display">\[SE[ln(\widehat{OR})] = \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}\]</span></p>
-<p>Then to find the 95% CI</p>
+</section><section class="slide level2"><h2>Standard Error for odds ratio</h2>
 <ol type="1">
-<li><p>Calculate <span class="math inline">\(SE[ln(\widehat{OR})]\)</span></p></li>
-<li><p>Find the confidence limits of the log-odds as <span class="math inline">\(SE[ln(\widehat{OR})] \pm 2 \times  SE[ln(\widehat{OR})]\)</span></p></li>
-<li><p>Exponentiate this result to get back to linear scale</p></li>
-</ol></section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks: OR 95% CI [2/2]</h2>
-<ol type="1">
-<li><p><span class="math inline">\(SE[ln(\widehat{OR})] =  \sqrt{\frac{1}{61} + \frac{1}{124} + \frac{1}{16} + \frac{1}{169}} = 0.305\)</span></p></li>
-<li><p>Find the 95% CI as <span class="math inline">\(ln(\widehat{OR}) \pm 2 \times  SE[ln(\widehat{OR})]\)</span><br><span class="math inline">\(= ln(5.2) \pm 2 \times 0.305\)</span><br><span class="math inline">\(= 1.65 \pm 0.61\)</span><br>
-95% CI of <span class="math inline">\(ln(\widehat{OR})\)</span> is between 1.04 and 2.26</p></li>
-<li><p>95% CI of <span class="math inline">\(\widehat{OR}\)</span> = <code>exp(c(1.04, 2.26))</code> = 2.8, 9.6</p></li>
+<li>The sampling distribution for the odds ratio is highly skewed, so we convert the odds ratio to its natural log, <span class="math inline">\(ln(OR)\)</span>
+</li>
 </ol>
-<p>CONCLUSION: <span class="math inline">\(2.8 &lt; OR &lt; 9.6\)</span> <br>The odds of getting in an accident are plausibly between 2.8 and 9.6 times higher for people with than without <em>Toxoplasma</em>. <br> - Because the 95% CI does not contain 1, we reject the null hypothesis and conclude that there is an association between <em>Toxoplasma</em> infection and car accidents.</p>
-</section><section class="slide level2"><h2>In R</h2>
+<p><span class="math display">\[SE[ln(\widehat{OR})] = \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}\]</span> this is the standard error of the log-odds ratio.</p>
+<p><span class="math inline">\(SE[ln(\widehat{OR})] = \sqrt{\frac{1}{1438} + \frac{1}{1427} + \frac{1}{18496} + \frac{1}{18515}}\\=\sqrt{ 0.001504257}= 0.03878475\sim 0.03878\)</span></p>
+</section><section class="slide level2"><h2>CI for OR</h2>
+<ol type="1">
+<li><p>Find the confidence limits of the log-odds as <span class="math inline">\(ln(OR^)±Z×SE[ln(OR^)]\)</span> , where <span class="math inline">\(Z=1.96\)</span> for a 95% CI and <span class="math inline">\(Z=2.58\)</span> for a 99% CI.</p></li>
+<li><p>To get the CI for the odds ratio itself, you have to take the antilog of the upper and lower bounds:</p></li>
+</ol>
+<p><span class="math display">\[e^x&lt;OR&lt;e^y\]</span></p>
+<p>Interpretation: - If OR=1 there is no association between exposure and outcome</p>
+<ul>
+<li>If 95% CI includes 1, results are not statistically significant</li>
+</ul></section><section class="slide level2"><h2>Example</h2>
+<p><span class="math inline">\(OR=1.008744\)</span> <span class="math inline">\(SE[ln(\widehat{OR})] = 0.03878475\)</span></p>
+<p>95% CI of <span class="math inline">\(ln(1.008744)\)</span> is between <span class="math inline">\(\pm 1.96\times SE[ln(\widehat{OR})]\)</span>, or</p>
+<p><span class="math inline">\(0.008705993\pm 1.96\times0.03878475\)</span></p>
+<p>lower bound (log scale): <span class="math inline">\(x=-0.06731212\)</span> upper bound (log scale): <span class="math inline">\(y=0.0847241\)</span></p>
+<p>95% CI of <span class="math inline">\(\widehat{OR}\)</span> = <code>exp(c(-0.06731212, 0.0847241))</code> = 0.935, 1.088</p>
+<p>At last! <span class="math inline">\(0.9349034&lt;OR&lt;1.0884167\)</span></p>
+<p>The odds of having cancer are plausibly between 0.934 and 1.088 times higher for people who take aspirin versus people who don’t. Because this overlaps 1, we cannot reject the null and conclude there is no association between aspirin and cancer.</p>
+</section><section class="slide level2"><h2>In R: Fisher’s test</h2>
 <p>The easiest way to calculate OR and CIs in R:</p>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>toxoplasma <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">61</span>, <span class="dv">16</span>, <span class="dv">124</span>, <span class="dv">169</span>), <span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="fu">colnames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"inf"</span>, <span class="st">"not-inf"</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="fu">rownames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"crash"</span>, <span class="st">"no_crash"</span>)</span>
-<span id="cb4-4"><a aria-label="4"></a>toxoplasma</span>
-<span id="cb4-5"><a aria-label="5"></a><span class="do">##          inf not-inf</span></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="do">## crash     61     124</span></span>
-<span id="cb4-7"><a aria-label="7"></a><span class="do">## no_crash  16     169</span></span>
-<span id="cb4-8"><a aria-label="8"></a><span class="fu">fisher.test</span>(toxoplasma, <span class="at">conf.int =</span> T)</span>
-<span id="cb4-9"><a aria-label="9"></a><span class="do">## </span></span>
-<span id="cb4-10"><a aria-label="10"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
-<span id="cb4-11"><a aria-label="11"></a><span class="do">## </span></span>
-<span id="cb4-12"><a aria-label="12"></a><span class="do">## data:  toxoplasma</span></span>
-<span id="cb4-13"><a aria-label="13"></a><span class="do">## p-value = 8e-09</span></span>
-<span id="cb4-14"><a aria-label="14"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
-<span id="cb4-15"><a aria-label="15"></a><span class="do">## 95 percent confidence interval:</span></span>
-<span id="cb4-16"><a aria-label="16"></a><span class="do">##   2.79 10.09</span></span>
-<span id="cb4-17"><a aria-label="17"></a><span class="do">## sample estimates:</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="do">## odds ratio </span></span>
-<span id="cb4-19"><a aria-label="19"></a><span class="do">##       5.17</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>example <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1438</span>, <span class="dv">18496</span>, <span class="dv">1427</span>, <span class="dv">18515</span>), <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="fu">colnames</span>(example) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"aspirin"</span>, <span class="st">"placebo"</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">rownames</span>(example) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"cancer"</span>, <span class="st">"no cancer"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>example</span>
+<span id="cb2-5"><a aria-label="5"></a><span class="do">##           aspirin placebo</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="do">## cancer       1438    1427</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="do">## no cancer   18496   18515</span></span>
+<span id="cb2-8"><a aria-label="8"></a></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="fu">fisher.test</span>(example, <span class="at">conf.int =</span> T)</span>
+<span id="cb2-10"><a aria-label="10"></a><span class="do">## </span></span>
+<span id="cb2-11"><a aria-label="11"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
+<span id="cb2-12"><a aria-label="12"></a><span class="do">## </span></span>
+<span id="cb2-13"><a aria-label="13"></a><span class="do">## data:  example</span></span>
+<span id="cb2-14"><a aria-label="14"></a><span class="do">## p-value = 0.8311</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
+<span id="cb2-16"><a aria-label="16"></a><span class="do">## 95 percent confidence interval:</span></span>
+<span id="cb2-17"><a aria-label="17"></a><span class="do">##  0.9342128 1.0892376</span></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="do">## sample estimates:</span></span>
+<span id="cb2-19"><a aria-label="19"></a><span class="do">## odds ratio </span></span>
+<span id="cb2-20"><a aria-label="20"></a><span class="do">##   1.008744</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <aside><div>
-<p>The CI above is a little different from the one before (Wald method) because this function uses a different method. You can find out more in the help(fisher.test) function. Lab10 also goes over this.</p>
+<p>The CI above is a little different from the one before (Wald method) because this function uses a different method. You can find out more in the <code><a href="https://rdrr.io/r/stats/fisher.test.html">help(fisher.test)</a></code> function.</p>
 </div></aside></section><section class="slide level2"><h2>RR 95% CI</h2>
 <p>The 95% CI for the RR is also not pretty. Based on the same assumptions as the one we showed for <span class="math inline">\(OR\)</span> (i.e., random samples):</p>
 <p><span class="math display">\[SE[ln(\widehat{RR})] = \sqrt{\frac{1}{a} + \frac{1}{b} - \frac{1}{a+c} - \frac{1}{b+d}}\]</span></p>
-<p><span class="math display">\[ln(\widehat{RR})-2\times SE[ln(\widehat{RR})]&lt;ln(RR) &lt; ln(RR)+2\times SE[ln(\widehat{RR})]\]</span></p>
+<p><span class="math display">\[ln(\widehat{RR})-1.96\times SE[ln(\widehat{RR})]&lt;ln(RR) &lt; ln(RR)+1.96\times SE[ln(\widehat{RR})]\]</span></p>
 <p>Note that for <span class="math inline">\(RR\)</span> and <span class="math inline">\(OR\)</span> there are several available methods and no consensus over which one is best.</p>
 <p>The two we showed here use a type of rule of thumb based on the normal distribution. I.e., these are approximations based on the Z distribution.</p>
-</section><section class="slide level2"><h2>95% CI in R with resampling (instead of this dreadful equation) <img data-src="images/clipboard-2220595448.png" width="43">
-</h2>
+</section><section><section class="title-slide slide level1 center"><h1>Testing Associations Between Categorical Variables</h1>
 <ul>
-<li><p>There is another way: we can bootstrap!</p></li>
-<li><p>By bootstrapping, we approximate the sampling distribution by resampling outcomes with replacement and summarizing variability in this resampling to describe uncertainty.</p></li>
-</ul></section><section class="slide level2"><h2>Testing Associations Between Categorical Variables {. .center}</h2>
-<p><span class="math inline">\(\chi^2\)</span> Contingency Tests and Fisher’s Exact Test</p>
-</section><section class="slide level2"><h2>
+<li><p><span class="math inline">\(\chi^2\)</span> Contingency Tests</p></li>
+<li><p>Fisher’s Exact Test</p></li>
+</ul></section><section class="slide level2"><h2>
 <span class="math inline">\(\chi^2\)</span> Contingency Test of Independence</h2>
-<p>Remember: The multiplication rule states that if two outcomes, A &amp; B are independent, <span class="math display">\[P[A \&amp; B] = P[A] \times P[B]\]</span></p>
+<p>Remember: The multiplication rule states that if two outcomes, A &amp; B are independent, <span class="math display">\[P[A \text{&amp;} B] = P[A] \times P[B]\]</span></p>
 <ul>
 <li><p>So, we have our expectation under the null hypothesis that A &amp; B are independent.</p></li>
 <li><p>We can test if our deviation from this expectation is unexpected under the null from the <span class="math inline">\(\chi^2\)</span> test!</p></li>
@@ -897,37 +1193,30 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 <ul>
 <li><p>The degrees of freedom specify the additional number of values we need to know all the outcomes in our study.</p></li>
 <li><p><span class="math inline">\(\text{Degrees of freedom for } \chi^2 \text{ contingency test}  =  (n_\text{rows} - 1) \times (n_\text{columns} - 1)\)</span></p></li>
-</ul></section><section class="slide level2"><h2>Bird Abandonment Issues [1/] <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
-<div style="float:left;position: relative; top: 0px; left: -20px;">
-<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Abandoned_Nest_%28150169677%29.jpeg/320px-Abandoned_Nest_%28150169677%29.jpeg"></p>
-</div>
-<p>What’s a bird to do when the rent is do and they can’t feed their chicks?</p>
-<p><a href="https://datadryad.org/resource/doi:10.5061/dryad.6k417tm">Kloskowski</a> tested the idea that birds in poor habitats abandon their final egg.</p>
-
-<aside><div>
-<p>Data for this example: Data for this example: https://doi.org/10.5061/dryad.6k417tm</p>
-</div></aside></section><section class="slide level2"><h2>Bird Abandonment Issues [2/] <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
+</ul></section><section class="slide level2"><h2>Bird Abandonment Issues [1/]</h2>
+<p>What’s a bird to do when the rent is due and they can’t feed their chicks? Kloskowski<a href="#/footnotes" class="footnote-ref" id="fnref1" role="doc-noteref" data-footnote-href="#/fn1" onclick=""><sup>1</sup></a> tested the idea that birds in poor habitats abandon their final egg.</p>
+<div class="columns">
+<div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>old <span class="ot">&lt;-</span> <span class="fu">update_theme</span>(<span class="at">palette.colour.discrete =</span> scales<span class="sc">::</span><span class="fu">pal_viridis</span>())</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a>birds2 <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="fu">rename</span>(<span class="at">Habitat =</span> <span class="st">`</span><span class="at">Habitat quality</span><span class="st">`</span>, <span class="at">LastEgg =</span> <span class="st">`</span><span class="at">Last egg</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">geom_mosaic</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">product</span>(LastEgg), <span class="at">weight =</span> n, <span class="at">fill =</span> Habitat),</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">lwd =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">name =</span> <span class="st">"Habitat quality"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#440154FF"</span>,</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="st">"#FDE725FF"</span>)) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Relative Frequency"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.title =</span> <span class="fu">element_text</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/birds-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section class="slide level2"><h2>Bird Abandonment Issues [3/] <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
-<p>Hypotheses:</p>
-<p><span class="math inline">\(H_0\)</span>: There is NO association between habitat quality &amp; the chance of abandoning the last egg</p>
-<p><span class="math inline">\(H_A\)</span>: There is AN association between habitat quality &amp; the chance of abandoning the last egg</p>
-</section><section class="slide level2"><h2>Bird Abandonment Issues [4/] <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
-<p>Observations (contingency table)</p>
+</div><div class="column" style="width:&quot;40%;">
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">table</span>(birds<span class="sc">$</span><span class="st">`</span><span class="at">Last egg</span><span class="st">`</span>, birds<span class="sc">$</span><span class="st">`</span><span class="at">Habitat quality</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a aria-label="2"></a>    <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">table</span>(birds<span class="sc">$</span><span class="st">`</span><span class="at">Last egg</span><span class="st">`</span>, birds<span class="sc">$</span><span class="st">`</span><span class="at">Habitat quality</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a>    <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top">
 <thead><tr class="header">
@@ -950,9 +1239,16 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 </table>
 </div>
 </div>
-</section><section class="slide level2"><h2>Bird Abandonment Issues [5/] <img data-src="images/clipboard-1972228280.png" width="62">
+</div></div>
+<aside></aside></section><section class="slide level2"><h2>Bird Abandonment Issues [2/] <img data-src="images/clipboard-1972228280.png" width="62">
 </h2>
-<p>Observations (contingency table)</p>
+<p>Hypotheses:</p>
+<p><span class="math inline">\(H_0\)</span>: There is NO association between habitat quality &amp; the chance of abandoning the last egg</p>
+<p><span class="math inline">\(H_A\)</span>: There is AN association between habitat quality &amp; the chance of abandoning the last egg</p>
+</section><section class="slide level2"><h2>Bird abandonment issues [3/]</h2>
+<div class="columns">
+<div class="column">
+<p>Observed</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -985,129 +1281,84 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 </table>
 </div>
 </div>
-<p>Find null expectations!!!!!!</p>
-<p><span class="math inline">\(n_{abandoned}=(1+19)=20\)</span></p>
-<p><span class="math inline">\(n_{\text{hatched}}=74\)</span></p>
-</section><section class="slide level2"><h2>Bird Abandonment Issues [6/] <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
-<p>Multiply proportions by each other and sample size to find null expectations. <span class="math display">\[E[n(A,B) | n]  = n \times P[A] \times P[B]\]</span></p>
+</div><div class="column">
+<p>Find expected values <em>assuming</em> the two variables are independent.</p>
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="font-size: 26px; width: auto !important; margin-left: auto; margin-right: auto;">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>p_high <span class="ot">&lt;-</span> <span class="dv">54</span><span class="sc">/</span><span class="dv">94</span></span>
+<span id="cb5-2"><a aria-label="2"></a>p_low <span class="ot">&lt;-</span> <span class="dv">40</span><span class="sc">/</span><span class="dv">94</span></span>
+<span id="cb5-3"><a aria-label="3"></a>p_ab <span class="ot">&lt;-</span> <span class="dv">20</span><span class="sc">/</span><span class="dv">94</span></span>
+<span id="cb5-4"><a aria-label="4"></a>p_hat <span class="ot">&lt;-</span> <span class="dv">74</span><span class="sc">/</span><span class="dv">84</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co"># Multiply proportions by each other assuming independence</span></span>
+<span id="cb5-6"><a aria-label="6"></a>exp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(p_high <span class="sc">*</span> p_ab, p_high <span class="sc">*</span> p_hat, p_low <span class="sc">*</span> p_ab, p_low <span class="sc">*</span> p_hat), <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a><span class="fu">rownames</span>(exp) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"abandoned"</span>, <span class="st">"hatched"</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a><span class="fu">colnames</span>(exp) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"High"</span>, <span class="st">"Low"</span>)</span>
+<span id="cb5-9"><a aria-label="9"></a><span class="co"># multiply by sample size to find null expectations.</span></span>
+<span id="cb5-10"><a aria-label="10"></a>exp <span class="ot">&lt;-</span> exp <span class="sc">*</span> <span class="dv">94</span></span>
+<span id="cb5-11"><a aria-label="11"></a>exp <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top">
 <thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Habitat quality</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Last egg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">observed</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">n.habitat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">n.egg</th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">High</th>
+<th style="text-align: right;">Low</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">High</td>
-<td style="text-align: left;">Abandoned</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">54</td>
-<td style="text-align: right;">20</td>
+<td style="text-align: left;">abandoned</td>
+<td style="text-align: right;">11.48936</td>
+<td style="text-align: right;">8.510638</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">High</td>
-<td style="text-align: left;">Hatched</td>
-<td style="text-align: right;">53</td>
-<td style="text-align: right;">54</td>
-<td style="text-align: right;">74</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Low</td>
-<td style="text-align: left;">Abandoned</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">20</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Low</td>
-<td style="text-align: left;">Hatched</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">74</td>
+<td style="text-align: left;">hatched</td>
+<td style="text-align: right;">47.57143</td>
+<td style="text-align: right;">35.238095</td>
 </tr>
 </tbody>
 </table>
+<p>Expected values</p>
 </div>
 </div>
-<p><span class="math inline">\(P_{habitat}=n_{habitat}/n_{total}\)</span></p>
-<p><span class="math inline">\(P_{egg}=n_{egg}/n_{total}\)</span></p>
-<p>E.g. Expected <span class="math inline">\(P(\text{high &amp; abandoned})=0.574\times 0.213\times 94\)</span></p>
-</section><section class="slide level2"><h2>Bird Abandonment Issues [7/] <img data-src="images/clipboard-1972228280.png" width="62">
+</div></div>
+</section><section class="slide level2"><h2>
+<span class="math inline">\(\chi^2\)</span> Assumptions? <img data-src="images/clipboard-1972228280.png" width="62">
 </h2>
-<p>Null expectations:</p>
-<p>Multiply proportions by each other and sample size to find null expectations. <span class="math display">\[E[n(A,B) | n]  = n \times P[A] \times P[B]\]</span></p>
-</section><section class="slide level2"><h2>Abandonment: <span class="math inline">\(\chi^2\)</span> Assumptions? <img data-src="images/clipboard-1972228280.png" width="62">
-</h2>
-<p><font size="7"> Remember assumptions</font></p>
 <ul>
 <li><p>No more than 20% of categories have Expected <span class="math inline">\(&lt; 5\)</span></p></li>
 <li><p>No category with Expected <span class="math inline">\(\leq 1\)</span></p></li>
+<li><p><u>We meet the assumptions</u></p></li>
 </ul>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="font-size: 22px; width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Habitat quality</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Last egg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">observed</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">p.habitat</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">p.egg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">expected</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">High</td>
-<td style="text-align: left;">Abandoned</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.574</td>
-<td style="text-align: right;">0.213</td>
-<td style="text-align: right;">11.49</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">High</td>
-<td style="text-align: left;">Hatched</td>
-<td style="text-align: right;">53</td>
-<td style="text-align: right;">0.574</td>
-<td style="text-align: right;">0.787</td>
-<td style="text-align: right;">42.51</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Low</td>
-<td style="text-align: left;">Abandoned</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">0.426</td>
-<td style="text-align: right;">0.213</td>
-<td style="text-align: right;">8.51</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Low</td>
-<td style="text-align: left;">Hatched</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0.426</td>
-<td style="text-align: right;">0.787</td>
-<td style="text-align: right;">31.49</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>We meet the assumptions</p>
-</section><section class="slide level2"><h2>Abandonment: <span class="math inline">\(\chi^2\)</span> <img data-src="images/clipboard-1972228280.png" width="62">
+<p>What if we don’t meet assumptions?</p>
+<ul>
+<li><p>You can still use CIs</p></li>
+<li><p>You can choose a different test (e.g.&nbsp;Fisher’s test)</p></li>
+<li><p>Run simulations</p></li>
+</ul></section><section class="slide level2"><h2>Abandonment: <span class="math inline">\(\chi^2\)</span> <img data-src="images/clipboard-1972228280.png" width="62">
 </h2>
 <p>Remember: <span class="math inline">\(\chi^2\)</span> is the sum of the squared deviations from expected counts divided by expected counts.</p>
 <p><span class="math display">\[\sum \frac{(\text{Observed}-\text{Expected})^2}{\text{Expected}}\]</span></p>
-<p><span class="math display">\[\frac{( 1-11.5)^2}{11.5} +  \frac{( 53-42.5)^2}{42.5} + \frac{( 19-8.5)^2}{8.5} +  \frac{( 21-31.5)^2}{31.5}\]</span></p>
-<p>So <span class="math inline">\(\chi^2 = 28.59\)</span>(without rounding anywhere)</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>chi2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((((obs <span class="sc">-</span> exp)<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>exp))</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="co"># df: (c-1)(r-1)=1</span></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="fu">pchisq</span>(chi2, <span class="at">df =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> F)</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="do">## [1] 7.712433e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>So <span class="math inline">\(\chi^2 = 28.88\)</span></p>
 <p><span class="math display">\[df =  (n_\text{columns} - 1) \times    (n_\text{rows} - 1)\]</span></p>
 <p><span class="math display">\[df =  (2 - 1) \times    (2 - 1) = 1\]</span></p>
 </section><section class="slide level2"><h2>Abandonment: Critical &amp; P-values</h2>
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">rbind</span>(<span class="fu">qchisq</span>(<span class="at">p =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">1</span><span class="sc">:-</span><span class="dv">8</span>), <span class="at">df =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="fu">qchisq</span>(<span class="at">p =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">1</span><span class="sc">:-</span><span class="dv">8</span>),</span>
+<span id="cb7-2"><a aria-label="2"></a>    <span class="at">df =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)))</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="fu">colnames</span>(x) <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">1</span><span class="sc">:-</span><span class="dv">8</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">rownames</span>(x) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"df = 1"</span>, <span class="st">"df = 2"</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a></span>
+<span id="cb7-6"><a aria-label="6"></a></span>
+<span id="cb7-7"><a aria-label="7"></a><span class="fu">kable</span>(x, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">caption =</span> <span class="st">"Critical value at for df in rows and alpha level in columns"</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">escape =</span> F) <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="fu">kable_styling</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
 <table class="table caption-top" style="margin-left: auto; margin-right: auto;">
 <caption>Critical value at for df in rows and alpha level in columns</caption>
 <thead><tr class="header">
@@ -1150,10 +1401,12 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 </div>
 <p>We’re significant at the <span class="math inline">\(1e-7\)</span> level</p>
 <p>We reject the <span class="math inline">\(H_0\)</span> and conclude that bird abandon eggs in bad environemnts.</p>
-<p>In R: <code>pchisq(q = birds.chi, df = 1, lower.tail = FALSE)</code><br><code>= 8.96e-08</code></p>
+<p>In R: <code>pchisq(q = chi2, df = 1, lower.tail = FALSE)</code><br><code>= 8.96e-08</code></p>
 </section><section class="slide level2"><h2>One tailed test?</h2>
-<p>Note that we only looked at one tail of the <span class="math inline">\(\chi^2\)</span> distribution.</p>
-<p>This <font color="black">does not mean that we only notice an association</font> in one direction.</p>
+<ul>
+<li><p>Note that we only looked at one tail of the <span class="math inline">\(\chi^2\)</span> distribution.</p></li>
+<li><p>This <font color="black">does not mean that we only notice an association</font> in one direction.</p></li>
+</ul>
 <p>Both ways to be exceptional (an association between abandonment and poor environments OR an association between abandonment and good environments) yield a strong discrepancy between observations and expectations, and can generate a significant association.</p>
 </section><section class="slide level2"><h2>Always quantify effect size, direction, and uncertainty</h2>
 <p>Bird abandonment with OR and CI</p>
@@ -1182,387 +1435,51 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
 </div>
 <p><span class="math inline">\(OR=(1*21)/(53*19)=0.0209\)</span></p>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># OR in this function is calculated a bit differently, hence the difference.</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">fisher.test</span>(tab2)</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="do">## </span></span>
-<span id="cb6-4"><a aria-label="4"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="do">## </span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="do">## data:  tab2</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="do">## p-value = 5e-08</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
-<span id="cb6-9"><a aria-label="9"></a><span class="do">## 95 percent confidence interval:</span></span>
-<span id="cb6-10"><a aria-label="10"></a><span class="do">##  0.000499 0.153059</span></span>
-<span id="cb6-11"><a aria-label="11"></a><span class="do">## sample estimates:</span></span>
-<span id="cb6-12"><a aria-label="12"></a><span class="do">## odds ratio </span></span>
-<span id="cb6-13"><a aria-label="13"></a><span class="do">##     0.0217</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># OR in this function is calculated a bit differently, hence the difference.</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="fu">fisher.test</span>(obs)</span>
+<span id="cb8-3"><a aria-label="3"></a><span class="do">## </span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="do">## </span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="do">## data:  obs</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="do">## p-value = 5.349e-08</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
+<span id="cb8-9"><a aria-label="9"></a><span class="do">## 95 percent confidence interval:</span></span>
+<span id="cb8-10"><a aria-label="10"></a><span class="do">##  0.0004985753 0.1530585196</span></span>
+<span id="cb8-11"><a aria-label="11"></a><span class="do">## sample estimates:</span></span>
+<span id="cb8-12"><a aria-label="12"></a><span class="do">## odds ratio </span></span>
+<span id="cb8-13"><a aria-label="13"></a><span class="do">## 0.02172661</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>OR 95% CI: <span class="math inline">\(0.0005 &lt;OR &lt; 0.153\)</span>, reject the null.</p>
-</section><section class="slide level2"><h2>What if we don’t meet <span class="math inline">\(\chi^2\)</span> requirements? {. .center}</h2>
-</section><section class="slide level2"><h2>Example: Nuptial Gifts</h2>
-<p>Sometimes, females of the Australian redback spider <font color="black">Latrodectus hasselti</font> eat there mates. Is there anything in it for the males?</p>
-<p>Maydianne Andrade tested the idea that eating a male might distract a female &amp; prevent her for remating with a <span class="math inline">\(2^\text{nd}\)</span> male.</p>
-<div style="float:left; position: relative; bottom: 0px;">
-<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Red_back_underside.jpg/240px-Red_back_underside.jpg"></p>
-</div>
-<p><br><br><br><br><br><br><br><br></p>
-
-<aside><div>
-<p>Example from: Andrade, M. (1996). Science 271: 70-72 <a href="http://science.sciencemag.org/content/271/5245/70">link</a></p>
-</div></aside></section><section class="slide level2"><h2>Nuptial Gift: Observed &amp; Expected</h2>
-<div class="columns">
-<div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;">Male_2</th>
-<th style="text-align: left;">Male_1</th>
-<th style="text-align: right;">observed</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">22</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div><div class="column">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="8.1.ContingencyAnalyses_files/figure-revealjs/unnamed-chunk-26-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section><section class="slide level2"><h2>Nuptial Gift: <span class="math inline">\(\chi^2\)</span> Assumptions?</h2>
-<ul>
-<li><p>No more than 20% of categories have Expected <span class="math inline">\(&lt; 5\)</span></p></li>
-<li><p>No category with Expected <span class="math inline">\(\leq 1\)</span></p></li>
-</ul>
-<p>We do not meet assumptions</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="font-size: 18px; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Male_2</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Male_1</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">observed</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">p.Male1</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">p.Male2</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">expected</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.78</td>
-<td style="text-align: right;">7.03</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">1.97</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">0.72</td>
-<td style="text-align: right;">0.78</td>
-<td style="text-align: right;">17.97</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.72</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">5.03</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>OR 95% CI: <span class="math inline">\(0.0005 &lt;OR &lt; 0.153\)</span>, we reject the null.</p>
 </section><section class="slide level2"><h2>Fisher’s Exact Test</h2>
 <ul>
 <li><p>Generates all possible permutations of your data.</p></li>
 <li><p>Asks what proportion of configurations result in associations as or more extreme than observed.</p></li>
 </ul>
 <p><span class="math inline">\(p-value =\)</span>(Sum of Probabilities of Tables at least as Extreme as Observed Table) / (Sum of Probabilities of All Possible Tables)</p>
-<p>The test statistic is calculated based on the hypergeometric distribution (which we won’t go into), which gives the <em>probability of observing the given contingency table under the assumption of independence</em>.</p>
-</section><section class="slide level2"><h2>Fisher’s test in R</h2>
-<div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">fisher.test</span>(spider.spread)</span>
-<span id="cb8-2"><a aria-label="2"></a><span class="do">## </span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="do">## </span></span>
-<span id="cb8-5"><a aria-label="5"></a><span class="do">## data:  spider.spread</span></span>
-<span id="cb8-6"><a aria-label="6"></a><span class="do">## p-value = 6e-04</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
-<span id="cb8-8"><a aria-label="8"></a><span class="do">## 95 percent confidence interval:</span></span>
-<span id="cb8-9"><a aria-label="9"></a><span class="do">##  0.000482 0.329721</span></span>
-<span id="cb8-10"><a aria-label="10"></a><span class="do">## sample estimates:</span></span>
-<span id="cb8-11"><a aria-label="11"></a><span class="do">## odds ratio </span></span>
-<span id="cb8-12"><a aria-label="12"></a><span class="do">##     0.0279</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="font-size: 18px; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">method</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">lower.95</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">upper.95</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">odds_ratio</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">p.value</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: left;">odds ratio</td>
-<td style="text-align: left;">Fisher's Exact Test for Count Data</td>
-<td style="text-align: left;">5e-04</td>
-<td style="text-align: left;">0.3297</td>
-<td style="text-align: left;">0.0279</td>
-<td style="text-align: left;">6e-04</td>
-</tr></tbody>
-</table>
-</div>
-</div>
-<p>We reject the null hypothesis.</p>
-</section><section class="slide level2"><h2>Doing our own permutations</h2>
-<p><span class="math inline">\(1^{st}\)</span> tidy data by going from this on left, to this on right</p>
-<div style="float:left; position: relative; bottom: 0px;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Male_2</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Male_1</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">observed</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">22</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Escaped</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<div style="float:right; position: relative; bottom: 0px;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:350px; overflow-x: scroll; width:350px; ">
-<table class="table caption-top" style="margin-left: auto; margin-right: auto;">
-<thead><tr class="header">
-<th data-quarto-table-cell-role="th" style="text-align: left; position: sticky; top: 0; background-color: #FFFFFF;">Male_2</th>
-<th data-quarto-table-cell-role="th" style="text-align: left; position: sticky; top: 0; background-color: #FFFFFF;">Male_1</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Eaten</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Accepted</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rejected</td>
-<td style="text-align: left;">Escaped</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-<p><br><br><br><br><br><br><br><br><br></p>
-<p>By doing this</p>
-<div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>disaggregated.spider <span class="ot">&lt;-</span> spider <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a aria-label="2"></a>    <span class="fu">uncount</span>(<span class="at">weights =</span> observed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section><section class="slide level2"><h2>Chi-squared vs Fisher’s exact test</h2>
 <ul>
-<li>Both have the same null hypothesis: the outcome is independent from the groups.</li>
-<li>Chi-square is generally best for larger samples and Fisher’s is better for smaller samples.</li>
-<li>Both can be extended to cases beyond 2x2 with 2 categorical variables, such as 3x2, 2x5, etc</li>
-<li>When to use Fisher’s exact test:</li>
-</ul>
-<ol type="a">
-<li><blockquote>
-<p>20% of categories with Expected values &lt; 5</p>
-</blockquote></li>
-<li>Any expected value &lt;1</li>
-<li>The column or row marginal values are extremely uneven.</li>
-</ol>
+<li><p>The test statistic is calculated based on the hypergeometric distribution (which we won’t go into), which gives the <em>probability of observing the given contingency table under the assumption of independence</em>.</p></li>
+<li><p>Is it <em>exact</em> because, as with the binomial test, the p-value) can be calculated exactly, rather than relying on an approximation.</p></li>
+</ul></section><section class="slide level2"><h2>
+<span class="math inline">\(\chi^2\)</span> vs.&nbsp;Fisher’s exact test</h2>
 <ul>
-<li>Note: Fisher’s ok for all sample sizes. But the # of possible tables grows at an exponential rate and soon becomes unwieldy. So mostly used for smaller sample sizes.</li>
+<li><p>Both have the same null hypothesis: the outcome is independent from the groups.</p></li>
+<li><p>Chi-square is generally best for larger samples and Fisher’s is better for smaller samples*.</p></li>
+<li><p>Both can be extended to cases beyond 2x2 with 2 categorical variables, such as 3x2, 2x5, etc</p></li>
+<li>
+<p>When to use Fisher’s exact test:</p>
+<blockquote>
+<p>20% of categories with Expected values &lt; 5 OR any expected value &lt;1; also good when the column or row marginal values are extremely uneven.</p>
+</blockquote>
+</li>
 </ul>
 
-
-</section></section>
+<aside><div>
+<p>*Note: Fisher’s ok for all sample sizes. But the # of possible tables grows at an exponential rate and soon becomes unwieldy. So mostly used for smaller sample sizes.</p>
+</div></aside></section></section><section id="footnotes" class="footnotes footnotes-end-of-document smaller scrollable" role="doc-endnotes"><h2>Footnotes</h2>
+<ol>
+<li id="fn1"><p>https://datadryad.org/resource/doi:10.5061/dryad.6k417tm</p></li>
+</ol></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -1680,7 +1597,7 @@ Figure&nbsp;1: Contingency table summarizing the relationship between alcohol dr
         // Number of milliseconds between automatically proceeding to the
         // next slide, disabled when set to 0, this value can be overwritten
         // by using a data-autoslide attribute on your slides
-        autoSlide: 133000,
+        autoSlide: 120000,
 
         // Stop auto-sliding after user input
         autoSlideStoppable: true,
