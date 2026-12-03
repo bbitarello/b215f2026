@@ -121,6 +121,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -216,8 +217,17 @@ Bárbara D. Bitarello
 
   <p class="date">2026-12-02</p>
 </section><section class="slide level2"><h2>Key Learning Goals</h2>
-<p>Recognize that the normal distribution is common in nature (and why). Know how to parameterize a normal distribution. Know how to use the standard normal table &amp; conduct a Z-transformation. Find the probability that a sample mean is within a given range. Explain the central limit theorem and its significance. - Describe the difference between the standard normal distribution - Z -, and the t-distribution. - Use the t-distribution to find the 95% confidence interval for a sample from the normal distribution. - Test the null hypothesis that a sample mean comes from a population with some parameter value using a one-sample t-test - Know how to carry out a one-sample t-test and when it is indicated.</p>
-</section><section class="slide level2" data-visibility="uncounted"><h2>Outline</h2>
+<ul>
+<li><p>Recognize that the normal distribution is common in nature (and why).</p></li>
+<li><p>Know how to parameterize a normal distribution.</p></li>
+<li><p>Know how to use the standard normal table &amp; conduct a <span class="math inline">\(Z\)</span>-transformation.</p></li>
+<li><p>Find the probability that a sample mean is within a given range.</p></li>
+<li><p>Explain the central limit theorem and its significance.</p></li>
+<li><p>Describe the difference between the standard normal distribution - <span class="math inline">\(Z\)</span> -, and the <span class="math inline">\(t\)</span>-distribution.</p></li>
+<li><p>Use the <span class="math inline">\(t\)</span>-distribution to find the 95% confidence interval for a sample from the normal distribution.</p></li>
+<li><p>Test the null hypothesis that a sample mean comes from a population with some parameter value using a one-sample <span class="math inline">\(t\)</span>-test</p></li>
+<li><p>Know how to carry out a one-sample <span class="math inline">\(t\)</span>-test and when it is indicated.</p></li>
+</ul></section><section class="slide level2" data-visibility="uncounted"><h2>Outline</h2>
 <p>Part 1:</p>
 <ul>
 <li>The Normal distribution in nature</li>
@@ -236,7 +246,7 @@ Bárbara D. Bitarello
 <ul>
 <li>Human height is realized as the addition of lot of genetic effects and a lot of environmental factors.</li>
 <li>The distance a seed moves is the sum of a lot of wind currents.</li>
-</ul></section><section class="slide level2"><h2>But WHY???</h2>
+</ul></section><section class="slide level2 scrollable"><h2>But WHY???</h2>
 <p>Why that distribution? Why is it special? Why not some other distribution? Are there other statistical distributions where this happens?</p>
 <p>Teaser: yes, there are other distributions that are special in the same way as the Normal distribution. The Normal distribution is still the most special because:</p>
 <ol type="1">
@@ -261,26 +271,39 @@ Bárbara D. Bitarello
 </div>
 </div>
 </div>
-<aside></aside></section><section class="slide level2"><h2>Human body temperature^[Data: Shoemaker (1996). “What’s</h2>
-<p>Normal? – Temperature, Gender, and Heart Rate” <a href="http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html" class="uri">http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html</a>]</p>
+<aside></aside></section><section class="slide level2"><h2>Human body temperature<a href="#/footnotes" class="footnote-ref" id="fnref2" role="doc-noteref" data-footnote-href="#/fn2" onclick=""><sup>2</sup></a>
+</h2>
 <ul>
 <li>Body temp is (roughly) normally distributed</li>
 </ul>
-
-<img data-src="9.1.Normal_files/figure-revealjs/temp-1.png" width="960" class="r-stretch"></section><section class="slide level2"><h2>Drosophila egg number^[Paaby et al (2014) “A highly pleiotropic amino acid polymorphism in the <em>Drosophila</em>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><img data-src="9.1.Normal_files/figure-revealjs/temp-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside></aside></section><section class="slide level2"><h2>Drosophila egg number<a href="#/footnotes" class="footnote-ref" id="fnref3" role="doc-noteref" data-footnote-href="#/fn3" onclick=""><sup>3</sup></a>
 </h2>
-<p>insulin receptor contributes to life-history adaptation” <a href="http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22" class="uri">http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22</a>]</p>
 <ul>
 <li>
 <em>Drosophila</em> egg number is (roughly) normally distributed</li>
 </ul>
-
-<img data-src="9.1.Normal_files/figure-revealjs/dros-1.png" width="960" class="r-stretch"></section><section class="slide level2 center" data-visibility="uncounted"><h2>The Normal Distribution: Definitions &amp; Properties</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><img data-src="9.1.Normal_files/figure-revealjs/dros-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside></aside></section><section class="slide level2 center" data-visibility="uncounted"><h2>The Normal Distribution: Definitions &amp; Properties</h2>
 </section><section class="slide level2"><h2>Continuous probability distributions</h2>
 <ul>
 <li><p>The probability of any one outcome from a <strong>continuous distribution</strong>, like the <strong>normal distribution</strong>, is <em>infinitesimally small</em> because there are infinite numbers in any range.</p></li>
 <li><p>We therefore describe continuous distributions with <strong>probability densities</strong>.</p></li>
-<li><p>Probability densities <strong>integrate to one:</strong> <span class="math display">\[\int p_{x}=1\]</span></p></li>
+<li><p>Probability densities <strong>integrate to one:</strong> <span class="math inline">\(\int p_{x}=1\)</span></p></li>
 <li><p>The probability density of each value <span class="math inline">\(x\)</span> from a normal distribution with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span> is:</p></li>
 </ul>
 <p><span class="math display">\[f[x]=\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\]</span></p>
@@ -305,7 +328,20 @@ Bárbara D. Bitarello
 </div>
 </div></div>
 </section><section class="slide level2"><h2>A Normal Distribution is symmetric around its mean</h2>
-
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>my.mean <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb1-2"><a aria-label="2"></a>my.sd <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">6</span>, <span class="at">length =</span> <span class="dv">1000</span>), <span class="at">prob_density =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> my.mean, <span class="at">sd =</span> my.sd)) <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a aria-label="4"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> prob_density)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">fill =</span> <span class="st">"#046C9A"</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="at">label =</span> <span class="st">"Probability</span><span class="sc">\n</span><span class="st">density"</span>) <span class="sc">+</span></span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="fu">theme_tufte</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> my.mean,</span>
+<span id="cb1-7"><a aria-label="7"></a>    <span class="at">color =</span> <span class="st">"#C27D38"</span>) <span class="sc">+</span> <span class="fu">geom_segment</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> my.mean,</span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="at">sd =</span> my.sd)), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">xend =</span> <span class="dv">1</span>, <span class="at">y =</span> y, <span class="at">yend =</span> y), <span class="at">size =</span> <span class="dv">1</span>, <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.2</span>,</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="st">"inches"</span>), <span class="at">ends =</span> <span class="st">"both"</span>)) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">geom_segment</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>),</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> my.mean, <span class="at">sd =</span> my.sd)), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">xend =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">y =</span> y,</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">yend =</span> <span class="dv">0</span>), <span class="at">size =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <img data-src="9.1.Normal_files/figure-revealjs/dens3-1.png" width="768" class="r-stretch"></section><section class="slide level2"><h2>Properties of the normal</h2>
 <ul>
 <li>The normal is symmetric around its mean</li>
@@ -318,41 +354,76 @@ Bárbara D. Bitarello
 </ul>
 <p><span class="math display">\[P[a&lt;X&lt;b]=\int_{a}^{b}\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}dx\]</span></p>
 <p>Ouch…</p>
-</section><section class="slide level2"><h2>Probability that <span class="math inline">\(X\)</span> falls in a given range (2/2)</h2>
-<ul>
-<li>Some helpful (approximate) ranges:</li>
-</ul>
-
-<img data-src="9.1.Normal_files/figure-revealjs/probx-1.png" width="576" class="r-stretch"><ul>
-<li>These are approximations! Actually, it’s: <code>R</code> <code>1-2*pnorm(q=2,mean = 0, sd = 1, lower.tail = F)</code>
-</li>
-</ul></section></section><section><section class="slide level2 center"><h2>The standard normal distribution</h2>
-<div class="r-fit-text">
-<p>A normal with <span class="math inline">\(\mu=0\)</span> and <span class="math inline">\(\sigma=1\)</span></p>
+</section><section class="slide level2"><h2>Some helpful (approximate) ranges</h2>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="fl">0.001</span>), <span class="st">`</span><span class="at">66% within 1 sd of mean</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dnorm</span>(<span class="at">x =</span> x), <span class="st">`</span><span class="at">95% within 2 sd of mean</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">dnorm</span>(<span class="at">x =</span> x)) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>    <span class="fu">gather</span>(<span class="at">key =</span> dist, <span class="at">value =</span> prob_density, <span class="sc">-</span>x) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">z =</span> <span class="fu">ifelse</span>(dist <span class="sc">==</span> <span class="st">"68% within 1 sd of mean"</span> <span class="sc">&amp;</span> x <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">&amp;</span> x <span class="sc">&lt;</span> <span class="dv">1</span>, <span class="st">"c"</span>, <span class="fu">ifelse</span>(dist <span class="sc">==</span></span>
+<span id="cb2-4"><a aria-label="4"></a>        <span class="st">"95% within 2 sd of mean"</span> <span class="sc">&amp;</span> x <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">&amp;</span> x <span class="sc">&lt;</span> <span class="dv">2</span>, <span class="st">"b"</span>, <span class="st">"a"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> prob_density, <span class="at">fill =</span> z)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">stat =</span> <span class="st">"identity"</span>,</span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="fl">0.45</span>)) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="at">label =</span> <span class="st">"probability</span><span class="sc">\n</span><span class="st"> density"</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>dist) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>,</span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="dv">4</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="fu">expression</span>(<span class="sc">-</span><span class="dv">4</span> <span class="sc">~</span> sigma), <span class="fu">expression</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">~</span> sigma), <span class="fu">expression</span>(mu),</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="fu">expression</span>(<span class="dv">2</span> <span class="sc">~</span> sigma), <span class="fu">expression</span>(<span class="dv">4</span> <span class="sc">~</span> sigma))) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"white"</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="st">"lightblue"</span>, <span class="st">"lightblue"</span>)) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.line =</span> <span class="fu">element_line</span>(),</span>
+<span id="cb2-11"><a aria-label="11"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">14</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+<img data-src="9.1.Normal_files/figure-revealjs/probx-1.png" width="576" class="r-stretch"><ul>
+<li>These are approximations! Actually, it’s:</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># |code-fold: false</span></span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="co"># 1sd from the mean</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="dv">1</span> <span class="sc">-</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">1</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> F))  <span class="co"># ~ 0.6826</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="do">## [1] 0.683</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co"># 2 SD from the mean</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="dv">1</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> F)  <span class="co"># ~ 0.9545</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="do">## [1] 0.954</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section></section><section><section class="title-slide slide level1" data-visibility="uncounted"><h1>Nerd humor<a href="#/footnotes" class="footnote-ref" id="fnref4" role="doc-noteref" data-footnote-href="#/fn4" onclick=""><sup>4</sup></a>
+</h1>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="https://imgs.xkcd.com/comics/normal_distribution.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside></aside></section><section class="slide level2 center"><h2>The standard normal distribution (Z)</h2>
+<p>A normal with <span class="math inline">\(\mu=0\)</span> and <span class="math inline">\(\sigma=1\)</span></p>
 </section><section class="slide level2"><h2>One Normal Distribution to Rule Them</h2>
-
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>expr1 <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$N(0,1)$"</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(x1, <span class="fu">aes</span>(<span class="at">x =</span> v1)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)), <span class="at">colour =</span> <span class="st">"black"</span>,</span>
+<span id="cb4-3"><a aria-label="3"></a>    <span class="at">fill =</span> <span class="st">"#046C9A"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Probability density"</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="at">x =</span> <span class="st">"X"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Standard Normal distribution"</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="at">x =</span> <span class="fl">2.8</span>, <span class="at">y =</span> <span class="fl">0.35</span>, <span class="at">label =</span> expr1, <span class="at">parse =</span> T, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">col =</span> <span class="st">"#046C9A"</span>) <span class="sc">+</span> <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="fl">2.8</span>, <span class="at">y =</span> <span class="fl">0.32</span>, <span class="at">label =</span> <span class="fu">expression</span>(mu <span class="sc">~</span> <span class="st">"=0"</span>), <span class="at">parse =</span> T, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">col =</span> <span class="st">"#046C9A"</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">2.8</span>, <span class="at">y =</span> <span class="fl">0.29</span>, <span class="at">label =</span> <span class="fu">expression</span>(sigma <span class="sc">~</span> <span class="st">"=1"</span>),</span>
+<span id="cb4-8"><a aria-label="8"></a>        <span class="at">parse =</span> T, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">col =</span> <span class="st">"#046C9A"</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a>p1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <img data-src="9.1.Normal_files/figure-revealjs/lot2-1.png" width="960" class="r-stretch quarto-figure-center"><p class="caption">We use the symbol Z to indicate a variable that has a standard normal distribution. We can use Z-transformation to convert any normal distribution to the standard normal distribution.</p></section><section class="slide level2"><h2>The <span class="math inline">\(Z\)</span>-distribution</h2>
 <blockquote>
 <p>The <span class="math inline">\(Z\)</span>-distribution describes the probability that a random draw from the standard normal is greater than a given value.</p>
 </blockquote>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="fl">0.001</span>), <span class="at">prob_density =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
-<span id="cb2-2"><a aria-label="2"></a>    <span class="at">gr1.5 =</span> x <span class="sc">&gt;</span> <span class="fl">1.5</span>), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> prob_density, <span class="at">fill =</span> gr1<span class="fl">.5</span>)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">stat =</span> <span class="st">"identity"</span>,</span>
-<span id="cb2-3"><a aria-label="3"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
-<span id="cb2-4"><a aria-label="4"></a>    <span class="fl">0.45</span>)) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="at">label =</span> <span class="st">"Probability </span><span class="sc">\n</span><span class="st">density"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="at">label =</span> <span class="st">"The standard normal distribution"</span>,</span>
-<span id="cb2-5"><a aria-label="5"></a>    <span class="at">subtitle =</span> <span class="fu">expression</span>(<span class="fu">paste</span>(<span class="sc">~</span>mu, <span class="st">" = "</span>, <span class="dv">0</span>, <span class="st">", "</span>, <span class="sc">~</span>sigma, <span class="st">" = "</span>, <span class="dv">1</span>))) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"lightgrey"</span>,</span>
-<span id="cb2-6"><a aria-label="6"></a>    <span class="st">"#365C8DFF"</span>)) <span class="sc">+</span> <span class="fu">theme_tufte</span>() <span class="sc">+</span> <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1.5</span>, <span class="at">y =</span> <span class="fl">0.08</span>, <span class="at">label =</span> <span class="st">"P[X&gt;1.5] = 0.067"</span>,</span>
-<span id="cb2-7"><a aria-label="7"></a>    <span class="at">color =</span> <span class="st">"#046C9A"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="fl">0.001</span>), <span class="at">prob_density =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
+<span id="cb5-2"><a aria-label="2"></a>    <span class="at">gr1.5 =</span> x <span class="sc">&gt;</span> <span class="fl">1.5</span>), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> prob_density, <span class="at">fill =</span> gr1<span class="fl">.5</span>)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">stat =</span> <span class="st">"identity"</span>,</span>
+<span id="cb5-3"><a aria-label="3"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
+<span id="cb5-4"><a aria-label="4"></a>    <span class="fl">0.45</span>)) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="at">label =</span> <span class="st">"Probability </span><span class="sc">\n</span><span class="st">density"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="at">label =</span> <span class="st">"The standard normal distribution"</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="at">subtitle =</span> <span class="fu">expression</span>(<span class="fu">paste</span>(<span class="sc">~</span>mu, <span class="st">" = "</span>, <span class="dv">0</span>, <span class="st">", "</span>, <span class="sc">~</span>sigma, <span class="st">" = "</span>, <span class="dv">1</span>))) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"lightgrey"</span>,</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="st">"#365C8DFF"</span>)) <span class="sc">+</span> <span class="fu">theme_tufte</span>() <span class="sc">+</span> <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1.5</span>, <span class="at">y =</span> <span class="fl">0.08</span>, <span class="at">label =</span> <span class="st">"P[X&gt;1.5] = 0.067"</span>,</span>
+<span id="cb5-7"><a aria-label="7"></a>    <span class="at">color =</span> <span class="st">"#046C9A"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<img data-src="9.1.Normal_files/figure-revealjs/zdistr-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>In <code>R</code> <code>pnorm(x = 1.5, lower.tail = FALSE) =</code> 0.067</p>
-</section><section class="slide level2"><h2>The Standard Normal Table (1/)</h2>
-<ul>
-<li>The standard normal table: gives the probability of getting a random draw from a standard normal distribution greater than a given value</li>
-</ul>
-
-<img data-src="images/normalZ.png" style="width:45.0%" class="r-stretch quarto-figure-center"><p class="caption">Figure 10.3-2 from textbook</p></section><section class="slide level2"><h2>The Standard Normal Table (2/)</h2>
+<img data-src="9.1.Normal_files/figure-revealjs/zdistr-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>In <code>R</code> <code>pnorm(q = 1.5, lower.tail = FALSE) =</code> 0.067</p>
+</section><section class="slide level2"><h2>The Standard Normal Table</h2>
 <ul>
 <li>Rows contain the 1st two digits of Z</li>
 <li>Columns contain the 3rd digit</li>
@@ -360,14 +431,14 @@ Bárbara D. Bitarello
 </li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>), <span class="cf">function</span>(X) {</span>
-<span id="cb3-2"><a aria-label="2"></a>    <span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="fu">seq</span>(X, (X <span class="sc">+</span> <span class="fl">0.09</span>), <span class="fl">0.01</span>), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>}))</span>
-<span id="cb3-4"><a aria-label="4"></a><span class="fu">rownames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a><span class="fu">colnames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="fl">0.01</span>)</span>
-<span id="cb3-6"><a aria-label="6"></a>tmp <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a aria-label="7"></a>    <span class="fu">kable</span>() <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a aria-label="8"></a>    <span class="fu">kable_styling</span>(<span class="at">font_size =</span> <span class="dv">14</span>, <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="fl">1.3</span>, <span class="fl">1.5</span>, <span class="fl">0.1</span>), <span class="cf">function</span>(X) {</span>
+<span id="cb6-2"><a aria-label="2"></a>    <span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="fu">seq</span>(X, (X <span class="sc">+</span> <span class="fl">0.09</span>), <span class="fl">0.01</span>), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>}))</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">rownames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">1.3</span>, <span class="fl">1.5</span>, <span class="fl">0.1</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="fu">colnames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="fl">0.01</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a>tmp <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="fu">kable</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="fu">kable_styling</span>(<span class="at">font_size =</span> <span class="dv">14</span>, <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="table caption-top" style="font-size: 14px; width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
@@ -385,43 +456,43 @@ Bárbara D. Bitarello
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">0.3</td>
-<td style="text-align: right;">0.382</td>
-<td style="text-align: right;">0.378</td>
-<td style="text-align: right;">0.374</td>
-<td style="text-align: right;">0.371</td>
-<td style="text-align: right;">0.367</td>
-<td style="text-align: right;">0.363</td>
-<td style="text-align: right;">0.359</td>
-<td style="text-align: right;">0.356</td>
-<td style="text-align: right;">0.352</td>
-<td style="text-align: right;">0.348</td>
+<td style="text-align: left;">1.3</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">0.095</td>
+<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.089</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.082</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">0.4</td>
-<td style="text-align: right;">0.345</td>
-<td style="text-align: right;">0.341</td>
-<td style="text-align: right;">0.337</td>
-<td style="text-align: right;">0.334</td>
-<td style="text-align: right;">0.330</td>
-<td style="text-align: right;">0.326</td>
-<td style="text-align: right;">0.323</td>
-<td style="text-align: right;">0.319</td>
-<td style="text-align: right;">0.316</td>
-<td style="text-align: right;">0.312</td>
+<td style="text-align: left;">1.4</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.074</td>
+<td style="text-align: right;">0.072</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">0.068</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">0.5</td>
-<td style="text-align: right;">0.309</td>
-<td style="text-align: right;">0.305</td>
-<td style="text-align: right;">0.302</td>
-<td style="text-align: right;">0.298</td>
-<td style="text-align: right;">0.295</td>
-<td style="text-align: right;">0.291</td>
-<td style="text-align: right;">0.288</td>
-<td style="text-align: right;">0.284</td>
-<td style="text-align: right;">0.281</td>
-<td style="text-align: right;">0.278</td>
+<td style="text-align: left;">1.5</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.056</td>
 </tr>
 </tbody>
 </table>
@@ -435,17 +506,21 @@ Bárbara D. Bitarello
 <ul>
 <li>Any normal distribution can be <strong>converted</strong> to the standard normal distribution by subtracting the population mean <span class="math inline">\(\mu\)</span> from each value and dividing by the population standard deviation <span class="math inline">\(\sigma\)</span>:</li>
 </ul>
-<p><span class="math display">\[Z=\frac{X-\mu}{\sigma}\]</span> * E.g., by a <span class="math inline">\(Z\)</span> transform, a value of <span class="math inline">\(X=0.4\)</span> from a normal distribution with <span class="math inline">\(\mu=0.5\)</span> and <span class="math inline">\(\sigma=0.1\)</span> will be <span class="math inline">\(\frac{0.4-0.5}{0.1}=\frac{-0.1}{0.1}=-1\)</span></p>
+<p><span class="math display">\[Z=\frac{X-\mu}{\sigma}\]</span></p>
+<ul>
+<li>E.g., by a <span class="math inline">\(Z\)</span> transform, a value of <span class="math inline">\(X=0.4\)</span> from a normal distribution with <span class="math inline">\(\mu=0.5\)</span> and <span class="math inline">\(\sigma=0.1\)</span> will be <span class="math inline">\(\frac{0.4-0.5}{0.1}=\frac{-0.1}{0.1}=-1\)</span>
+</li>
+</ul>
+
+<aside><div>
+<p>Z is called a “standard normal deviate”</p>
+</div></aside></section><section class="slide level2"><h2>Why use the Z transform?</h2>
 <ul>
 <li><p>The <span class="math inline">\(Z\)</span> transform is useful because we can then have a simple way to talk about results on a <strong>common scale</strong>.</p></li>
 <li><p>I think of a <span class="math inline">\(Z\)</span> value as the number of standard deviations between an observation and the population mean.</p></li>
 <li><p>The benefits are similar to using the CV to compare standard deviations across different scales</p></li>
 <li><p>The other advantage: the standard Normal table</p></li>
-</ul>
-
-<aside><div>
-<p>Z is called a “standard normal deviate”</p>
-</div></aside></section></section><section><section class="title-slide slide level1 center"><h1>Example: British spies</h1>
+</ul></section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Example: British spies</h1>
 
 </section><section class="slide level2"><h2>British spies (1/)</h2>
 <ul>
@@ -465,8 +540,30 @@ Bárbara D. Bitarello
 <p>What are we looking for? <span class="math inline">\(P[\text{height}&gt;180.3|\mu=177,\sigma=7.1]=?\)</span></p>
 <p>Make a rough sketch:</p>
 </section><section class="slide level2"><h2>British spies (3/)</h2>
+<p>I did a pretty plot instead, sorry!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>expr2 <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$Pr[ </span><span class="sc">\\</span><span class="st">geq 180.3]$"</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="fu">set.seed</span>(<span class="dv">1985</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co"># make a tibble for plotting</span></span>
+<span id="cb7-4"><a aria-label="4"></a>p2 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">140</span>, <span class="dv">210</span>), <span class="at">prob_density =</span> <span class="fu">dnorm</span>(<span class="at">x =</span> x, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="co"># gather(key = dist, value = prob_density,-x) |&gt;</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="fu">mutate</span>(<span class="at">z =</span> <span class="fu">ifelse</span>(x <span class="sc">&gt;=</span> <span class="fl">180.3</span>, <span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> prob_density, <span class="at">fill =</span> z)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">stat =</span> <span class="st">"identity"</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">show.legend =</span> F) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Probability</span><span class="sc">\n</span><span class="st">density"</span>) <span class="sc">+</span> <span class="fu">scale_fill_continuous</span>(<span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#046C9A"</span>,</span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="st">"lightgray"</span>)) <span class="sc">+</span> <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">180.3</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"Height (in cm)"</span>) <span class="sc">+</span></span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="fu">annotate</span>(<span class="at">geom =</span> <span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">186</span>, <span class="at">y =</span> <span class="fl">0.05</span>, <span class="at">label =</span> expr2, <span class="at">parse =</span> T, <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb7-11"><a aria-label="11"></a>        <span class="at">color =</span> <span class="st">"#365C8DFF"</span>)</span>
+<span id="cb7-12"><a aria-label="12"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 
-<img data-src="9.1.Normal_files/figure-revealjs/spies-1.png" width="960" class="r-stretch"></section><section class="slide level2"><h2>British spies (4/)</h2>
+</section><section id="" class="slide level2 output-location-slide"><h2>British spies (3/)</h2><div class="cell output-location-slide">
+<div class="cell-output-display">
+<div>
+<figure><p><img data-src="9.1.Normal_files/figure-revealjs/spies-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></section><section class="slide level2 scrollable"><h2>British spies (4/)</h2>
 <p><span class="math display">\[P[Z&gt;180.3|\mu=177,\sigma=7.1]=?\]</span></p>
 <ol type="1">
 <li>
@@ -475,14 +572,14 @@ Bárbara D. Bitarello
 <li>Look this up in the standard normal table:</li>
 </ol>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>), <span class="cf">function</span>(X) {</span>
-<span id="cb4-2"><a aria-label="2"></a>    <span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="fu">seq</span>(X, (X <span class="sc">+</span> <span class="fl">0.09</span>), <span class="fl">0.01</span>), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>}))</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="fu">rownames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">colnames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="fl">0.01</span>)</span>
-<span id="cb4-6"><a aria-label="6"></a>tmp <span class="sc">|&gt;</span></span>
-<span id="cb4-7"><a aria-label="7"></a>    <span class="fu">kable</span>() <span class="sc">|&gt;</span></span>
-<span id="cb4-8"><a aria-label="8"></a>    <span class="fu">kable_styling</span>(<span class="at">font_size =</span> <span class="dv">14</span>, <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>), <span class="cf">function</span>(X) {</span>
+<span id="cb8-2"><a aria-label="2"></a>    <span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="fu">seq</span>(X, (X <span class="sc">+</span> <span class="fl">0.09</span>), <span class="fl">0.01</span>), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a>}))</span>
+<span id="cb8-4"><a aria-label="4"></a><span class="fu">rownames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="fu">colnames</span>(tmp) <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="fl">0.01</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>tmp <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="fu">kable</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="fu">kable_styling</span>(<span class="at">font_size =</span> <span class="dv">14</span>, <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="table caption-top" style="font-size: 14px; width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
@@ -543,287 +640,41 @@ Bárbara D. Bitarello
 </div>
 </div>
 <p>Conclude that <span class="math inline">\(\sim 32.3\%\)</span> of British men are too tall to be a spy.</p>
-</section><section class="slide level2"><h2>British spies (4/)</h2>
+</section><section class="slide level2"><h2>British spies (5/)</h2>
 <div class="columns">
-<div class="column">
+<div class="column" style="width:40%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="9.1.Normal_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+<figure><p><img data-src="9.1.Normal_files/figure-revealjs/unnamed-chunk-3-1.png" width="960"></p>
 <figcaption>Area under the curve</figcaption></figure>
 </div>
 </div>
 </div>
+</div><div class="column" style="width:60%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Probability of a random man in the UK being &gt;= 180.3 cm tall.</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a><span class="do">## [1] 0.321</span></span>
+<span id="cb9-4"><a aria-label="4"></a></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="co"># probability of being &lt;= 180.3 cm tall</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-7"><a aria-label="7"></a><span class="do">## [1] 0.679</span></span>
+<span id="cb9-8"><a aria-label="8"></a></span>
+<span id="cb9-9"><a aria-label="9"></a><span class="co"># or 1- P(&gt;180.3)</span></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-11"><a aria-label="11"></a><span class="do">## [1] 0.679</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div></div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># Probability of a random man in the UK being &gt;= 180.3 cm tall.</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="do">## [1] 0.321</span></span>
-<span id="cb6-4"><a aria-label="4"></a></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co"># probability of being &lt;= 180.3 cm tall</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-7"><a aria-label="7"></a><span class="do">## [1] 0.679</span></span>
-<span id="cb6-8"><a aria-label="8"></a></span>
-<span id="cb6-9"><a aria-label="9"></a><span class="co"># or 1- P(&gt;180.3)</span></span>
-<span id="cb6-10"><a aria-label="10"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="fl">180.3</span>, <span class="at">mean =</span> <span class="dv">177</span>, <span class="at">sd =</span> <span class="fl">7.1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-11"><a aria-label="11"></a><span class="do">## [1] 0.679</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section><section class="slide level2 center"><h2>The sampling distribution of means from samples taken from a normal distribution</h2>
-</section><section class="slide level2"><h2>Sample Means From a Normal</h2>
-<ul>
-<li>The mean of the sample means equals μ. The standard deviation of the sample means is the standard error, and equals <span class="math inline">\(\frac{\sigma}{\sqrt{n}}\)</span>
-</li>
-</ul></section><section class="slide level2"><h2>The Sampling Distribution of Samples from a Normal Distribution</h2>
-<div class="goal">
-<p>Means of normally distributed variables are normally distributed</p>
-</div>
-<ul>
-<li><p>The mean of the sample means is <span class="math inline">\(\mu\)</span></p></li>
-<li><p>The standard deviation of the sample means is the <font color="black">standard error,</font> and equals <span class="math inline">\(\sigma_{\bar{Y}}}=\frac{\sigma }{\sqrt{n}}\)</span></p></li>
-</ul>
-<p><span class="math display">\[\mu=\bar Y, \sigma_{\bar{Y}}=\frac{\sigma}{\sqrt{n}}\]</span></p>
-</section><section class="slide level2"><h2>Law of Large Numbers</h2>
-<p>Larger samples make for tighter distributions &amp; smaller standard errors</p>
-<div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>s <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">60</span>, <span class="fl">0.25</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>this.mu <span class="ot">&lt;-</span> <span class="dv">33</span></span>
-<span id="cb7-3"><a aria-label="3"></a>this.sd <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb7-4"><a aria-label="4"></a>sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">1000</span>), <span class="cf">function</span>(n) {</span>
-<span id="cb7-5"><a aria-label="5"></a>    vals <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n <span class="sc">*</span> <span class="dv">1000</span>, this.mu, this.sd), <span class="at">ncol =</span> n)</span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="fu">factor</span>(<span class="fu">paste</span>(<span class="st">"n = "</span>, n), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"n =  10"</span>, <span class="st">"n =  50"</span>, <span class="st">"n =  100"</span>,</span>
-<span id="cb7-7"><a aria-label="7"></a>        <span class="st">"n =  1000"</span>)), <span class="at">means =</span> <span class="fu">rowMeans</span>(vals))</span>
-<span id="cb7-8"><a aria-label="8"></a>})))</span>
-<span id="cb7-9"><a aria-label="9"></a><span class="fu">ggplot</span>(<span class="at">data =</span> sim, <span class="fu">aes</span>(<span class="at">x =</span> means, <span class="at">fill =</span> n)) <span class="sc">+</span> <span class="fu">facet_grid</span>(<span class="sc">~</span>n) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">asteroidcity1</span>()) <span class="sc">+</span></span>
-<span id="cb7-10"><a aria-label="10"></a>    <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.2</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">theme_tufte</span>() <span class="sc">+</span> <span class="fu">bb_theme</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<img data-src="9.1.Normal_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"></section></section><section><section class="title-slide slide level1 center"><h1>Central limit theorem (CLT)</h1>
-<blockquote>
-<p>The sum or mean of a large number of measurements randomly sampled from <strong>ANY</strong> population is approximately normally distributed.</p>
-</blockquote>
-</section><section class="slide level2"><h2>This is amazing!</h2>
-<ul>
-<li>The Central Limit Theorem explains why so much in the world is normally distributed!!!</li>
-<li>It also means that (with large n) many statistical tests that assume data are normal still work ok, if data are not totally normal.</li>
-<li>Finally, we can use the CLT to speed up tedious calculations for large samples from non-normal distributions.</li>
-</ul></section><section class="slide level2"><h2>Example: Button pushing (1/)</h2>
-<p>Imagine 20,000 people are asked to press a button. Time is measured in seconds.</p>
-<ul>
-<li>Half are anxious &amp; do this quickly <span class="math inline">\(\mathcal{N}(10,1)\)</span>
-</li>
-<li>Half are not &amp; do this slowly <span class="math inline">\(\mathcal{N}(70,15)\)</span>
-</li>
-</ul>
-<p>Imagine that 20000 people are asked to press a button.</p>
-
-<img data-src="https://media.giphy.com/media/l2JdSlA1a1zKVAyze/giphy.gif" class="r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (2/)</h2>
-<h3>This is <strong>NOT</strong> normally distributed</h3>
-
-<img data-src="9.1.Normal_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (3/)</h2>
-<ul>
-<li>The sampling distribution becomes normal as <span class="math inline">\(n\)</span> gets <strong>BIG</strong>.</li>
-<li>20,000 replicates used in each plot.</li>
-</ul>
-
-<img data-src="9.1.Normal_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"></section><section class="slide level2" data-visibility="uncounted"><h2>PS: Web Apps</h2>
-<p>Seriously it’s the best way to grasp this: do it yourself. All of these will REALLY help you when studying this content</p>
-<p>CLT: <a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CLT.htm">https://www.zoology.ubc.ca/~whitlock/Kingfisher/CLT.htm</a></p>
-<p>Sampling from the Normal: <a href="https://brandvain.shinyapps.io/standardnormal/">https://brandvain.shinyapps.io/standardnormal/</a></p>
-<p>Sample means with a normal distribution: <a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/SamplingNormal.htm">https://www.zoology.ubc.ca/~whitlock/Kingfisher/SamplingNormal.htm</a></p>
-<p>CLT: <a href="https://shiny.maths.nottingham.ac.uk/pmzdjc/YujingCLTApp/?showcase=0">https://shiny.maths.nottingham.ac.uk/pmzdjc/YujingCLTApp/?showcase=0</a></p>
-<p>Another one from CLT: <a href="https://shiny.maths.nottingham.ac.uk/pmzdjc/YujingCLTApp/?showcase=0">https://shiny.maths.nottingham.ac.uk/pmzdjc/YujingCLTApp/?showcase=0</a></p>
-</section><section class="slide level2"><h2>Student’s <span class="math inline">\(t\)</span> distribution (1/)</h2>
-<ul>
-<li>The sampling distribution for the sample mean is a normal distribution if the variable is itself normally distributed. As a result, we could use the to calculate probabilities for under the normal curve:</li>
-</ul>
-<p><span class="math display">\[Z=\frac{\bar{Y}-\mu}{\sigma_{\bar{Y}}}\]</span> where <span class="math inline">\(\sigma_{\bar{Y}}\)</span> is the standard error of the mean, aka, the standard deviation of the sampling distribution.</p>
-<ul>
-<li>But…in most cases, we don’t know the real population distribution, so we don’t know <span class="math inline">\(\sigma\)</span>. We only have a sample</li>
-</ul></section><section class="slide level2"><h2>Student’s t distribution (2/)</h2>
-<ul>
-<li><p>We do know <span class="math inline">\(s\)</span>, the standard deviation of our sample. We can use that as an estimate of <span class="math inline">\(\sigma\)</span></p></li>
-<li><p>A good approximation to the standard normal, Z, is, then:</p></li>
-</ul>
-<p><span class="math display">\[t=\frac{\bar Y - \mu}{SEM_{\bar Y}}=\frac{\bar Y-\mu}{s/\sqrt{n}}\]</span> - Because of this, the standard normal distribution (aka the Z distribution) is not quite right (although it is almost right), because it does not incorporate uncertainty in our estimate of the standard deviation.</p>
-<ul>
-<li><strong>We can use the <span class="math inline">\(t\)</span> distribution instead!</strong></li>
-</ul></section><section class="slide level2"><h2>The solution: the T distribution</h2>
-<ul>
-<li><p>A sampling distribution that <strong>includes uncertainty</strong> in our estimate of the standard deviation.</p></li>
-<li><p>There are <strong>many <span class="math inline">\(t\)</span>-distributions</strong> – each associated with some numbers of degrees of freedom</p></li>
-<li><p>The <span class="math inline">\(t\)</span>-distribution assumes that</p></li>
-<li><p>Data are collected without bias</p></li>
-<li><p>Data are independent</p></li>
-<li><p>The mean is a meaningful summary of the data</p></li>
-<li><p>The variable of interest is normally distributed in the population</p></li>
-</ul></section><section class="slide level2"><h2>T is a common statistic (1/2)</h2>
-<ul>
-<li>Most sampling distributions are normal</li>
-<li>We almost never know the true population standard deviation</li>
-<li>So we deal with t-values a lot in statistics</li>
-<li>Every time we see a t-value, t is the <strong>number of standard errors away our estimate is from its hypothesized parameter value under the null hypothesis.</strong>
-</li>
-</ul></section><section class="slide level2"><h2>T is a common statistic (2/2)</h2>
-<ul>
-<li>Like the <span class="math inline">\(Z\)</span> distribution for a sample mean, the <span class="math inline">\(t\)</span>-value describes the number of standard errors between our sample mean and the population parameter.</li>
-</ul>
-<p><span class="math display">\[t=\frac{\bar X-\mu_{0}}{SEM_{\bar X}}=\frac{\bar X- \mu_{0}}{s/\sqrt{n}}\]</span></p>
-<p><span class="math inline">\(\mu_{0}\)</span> is the hypothesized population parameter.</p>
-<p><span class="math inline">\(df=n-1\)</span>, where <span class="math inline">\(n\)</span> is the sample size.</p>
-</section><section class="slide level2"><h2>Calculating the degrees of freedom</h2>
-<p>The number of degrees of freedom describes how many individual values we need to know after building our model of interest, before we know every data point.</p>
-<p>For example, if you have a sample of size:</p>
-<ul>
-<li><p><span class="math inline">\(n = 1\)</span>, and I tell you the sample mean, you know every data point, and there are zero degrees of freedom.<br></p></li>
-<li><p><span class="math inline">\(n = 2\)</span>, and I tell you the sample mean, you need one more data point to fill in the rest, and there is one degree of freedom.<br></p></li>
-<li><p><span class="math inline">\(n = 3\)</span>, and I tell you the sample mean, you need two more data points to fill in the rest, and there are two degrees of freedom.</p></li>
-<li><p>So, when we are estimating a sample mean <span class="math inline">\(\bar{X}\)</span> , the degrees of freedom equals the sample size minus one: <span class="math inline">\(df = n-1\)</span></p></li>
-</ul></section><section class="slide level2"><h2>Comparing T and Z distributions (1/)</h2>
-<ul>
-<li>A <span class="math inline">\(t\)</span>-distribution <strong>looks a lot like the standard normal</strong> distribution</li>
-</ul>
-
-<img data-src="https://bookdown.org/ybrandvain/Applied-Biostats/images/tvz.gif" class="r-stretch quarto-figure-center"><p class="caption">From: bookdown.org/ybrandvain/Applied-Biostats/images/tvz.gif</p></section><section class="slide level2"><h2>Comparing T and Z distributions (2/)</h2>
-<ul>
-<li>
-<span class="math inline">\(Z=\frac{\bar Y-\mu}{\sigma_{\bar Y}}\)</span>; <span class="math inline">\(t=\frac{\bar Y-\mu}{SEM_{\bar Y}}\)</span>; using <span class="math inline">\(SEM_{\bar Y}\)</span> instead of <span class="math inline">\({\sigma_{\bar Y}}\)</span> introduces sampling error.</li>
-<li>As a result, the sampling distribution for <span class="math inline">\(t\)</span> is wider (“fatter”) on the tails than the one for <span class="math inline">\(Z\)</span> (the standard normal)</li>
-<li>I.e., the tails of the t-distribution have more probability than those of the Z-distribution.</li>
-<li>Why? <span class="math inline">\(t\)</span> models the possibility that our estimate <span class="math inline">\(s\)</span> is an underestimation of <span class="math inline">\(\sigma\)</span>.</li>
-<li>As our sample (and therefore our degrees of freedom) gets larger, the <span class="math inline">\(t\)</span> distribution gets <strong>closer and closer to the standard normal</strong> distribution because our confidence in the estimate of the standard deviation increases.</li>
-</ul>
-<p>This difference in the tails is <em><em>CRUCIAL</em></em>! The tails matter most when calculating confidence intervals and testing hypotheses.</p>
-</section><section class="slide level2"><h2>What do we use the t-distribution for?</h2>
-<ol type="1">
-<li>Confidence intervals</li>
-<li>Hypothesis testing</li>
-</ol></section><section class="slide level2"><h2>Exact CI</h2>
-<ul>
-<li>We find the <span class="math inline">\(1-\alpha\)</span> confidence interval for the estimated mean of a sample from a normal distribution.<br>
-</li>
-<li>To estimate the upper (or lower) <span class="math inline">\(1-\alpha\)</span> confidence intervals:</li>
-</ul>
-<p><span class="math display">\[(1-\alpha)\%\text{ CI } = \bar{X} \pm t_{\alpha(2)} \times SEM_{\bar X}\]</span></p>
-<p><span class="math display">\[ =  \bar{X} \pm t_{\alpha(2)} \times s / \sqrt{n}\]</span></p>
-<p>, where <span class="math inline">\(t_{\alpha(2)}\)</span> is the critical two-tailed t value for a specified <span class="math inline">\(\alpha\)</span> value.</p>
-<p>This makes sense because this should contain 95% of sample means estimated from a population.</p>
-</section><section class="slide level2"><h2>CI example: Elephant gestational period (1/)</h2>
-<ul>
-<li>A sample of 5 pregnant elephants</li>
-<li>Five elephants that gave birth after 547, 551, 571, 567, 580 days pregnant.</li>
-<li>How confident are we about our mean estimate here? Let’s find the 95% CI.</li>
-</ul>
-<p><span class="math inline">\(df=5-1=4\)</span></p>
-<p><span class="math inline">\(t_{0.05(2),4}\)</span></p>
-<p><span class="math inline">\(\bar{Y}=563.2\)</span></p>
-<p><span class="math inline">\(s=13.864\)</span></p>
-<p><span class="math inline">\(SEM_{\bar{Y}}=\frac{s}{\sqrt{n}}=\frac{13.864}{2.2361}\approx6.2\)</span></p>
-</section><section class="slide level2"><h2>CI example: Elephant gestational period (2/)</h2>
-<p><span class="math display">\[(1-\alpha)\%\text{ CI } = \bar{Y} \pm t_{\alpha(2), df} \times SEM_{\bar Y}\]</span></p>
-<p><span class="math display">\[95\%\text{ CI } = 563.2 \pm (t_{\alpha(2),4} \times 6.2)\]</span></p>
-<ul>
-<li>What is <span class="math inline">\(t_{.05/2,df = 4}\)</span>? Let’s find out!</li>
-</ul></section><section class="slide level2"><h2>CI example: Elephant gestational period (3/)</h2>
-
-<img data-src="9.1.Normal_files/figure-revealjs/t9-1.png" width="576" class="r-stretch"></section><section class="slide level2"><h2>CI example: Elephant gestational period (4/)</h2>
-<p>In R:</p>
-<ul>
-<li>We find <span class="math inline">\(t_{\alpha/2}\)</span> in R with the <code><a href="https://rdrr.io/r/stats/TDist.html">qt()</a></code> function: <span class="math inline">\(t_{\alpha/2}\)</span> = <code>qt(p = alpha/2, df = 4)</code>. <strong>Remember</strong> that we divide <span class="math inline">\(\alpha\)</span> by two in this calculation to include both sides of the sampling distribution.</li>
-</ul>
-<div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># lower bound</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.025</span>, <span class="at">df =</span> <span class="dv">4</span>, <span class="at">lower.tail =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co"># [1] -2.776445 and the upper bound</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">4</span>, <span class="at">lower.tail =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb8-5"><a aria-label="5"></a><span class="co"># [1] 2.776445 or qt(p=0.025, df=4, lower.tail=F)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section><section class="slide level2"><h2>Elephant gestational period (5/)</h2>
-<p>Lower 95% CI with 4 df</p>
-<p><span class="math display">\[95\%\text{ CI } = 563.2 \pm (t_{\alpha(2),4} \times 6.2)\]</span></p>
-<ul>
-<li>
-<span class="math inline">\(t_{0.05(2),4}\)</span> indicates the 5% critical t-value for <span class="math inline">\(df=4\)</span>. <br>
-</li>
-<li>
-<span class="math inline">\(\alpha\)</span>: the fraction of the area under the curve lying in the tails of the distribution.</li>
-<li>
-<br> “(2)”: indicates that the 5% area is divided between the two tails of the —that is, 2.5% of the area under the curve lies above and 2.5% lies below</li>
-</ul></section><section class="slide level2"><h2>Elephant gestational period (6/)</h2>
-
-<img data-src="images/tdistrib.png" width="1027" class="r-stretch"></section><section class="slide level2"><h2>Elephant gestational period (7/)</h2>
-<p><span class="math inline">\(95\%\text{ CI } = 563.2 \pm (t_{\alpha(2),4} \times 6.2)\)</span></p>
-<p><span class="math display">\[ = 563.2 + (2.776445 \times 6.2)=580.41\]</span> <span class="math display">\[ = 563.2 - (2.776445 \times 6.2)=545.986\]</span> <span class="math display">\[545.99&lt;\mu&lt;580.41\]</span></p>
-<aside class="notes"><ul>
-<li>
-<span class="math inline">\(Z\)</span> and <span class="math inline">\(t\)</span> distributions are not the same</li>
-<li>As sample size increases, <span class="math inline">\(t\)</span> becomes more similar to <span class="math inline">\(Z\)</span>
-</li>
-</ul><style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section class="slide level2"><h2>One sample t-test</h2>
-<p>The one-sample t-test compares the mean of a random sample from a normal population with the population mean proposed in a null hypothesis.</p>
-<p>Test statistic for one-sample t-test:</p>
-<p><span class="math display">\[t=\frac{\bar{Y}-\mu_{0}}{s/\sqrt{n}}\]</span></p>
-<p><span class="math inline">\(\mu_{0}\)</span> os the hypothesized population parameter (aka the mean value stated in the <span class="math inline">\(H_{0}\)</span>).</p>
-</section><section class="slide level2"><h2>Back to the elephants (1/)</h2>
-<div class="goal">
-<p>Assume we know that elephant gestational period is normally distributed with <span class="math inline">\(\mu=525\)</span> days. We already know that our 95% CI (last lecture) does not include that value, suggesting we will reject the null here through formal testing, but let’s do it anyway.</p>
-</div>
-<p><span class="math inline">\(H_{0}\)</span>: This sample of elephants came from a population with <span class="math inline">\(\mu=525\)</span> days of gestation.</p>
-<p><span class="math inline">\(H_{A}\)</span>: This sample of elephants did NOT come from a population with <span class="math inline">\(\mu=525\)</span> days of gestation.</p>
-</section><section class="slide level2"><h2>Back to the elephants (2/)</h2>
-<p>Recall: <span class="math inline">\(n=5, \mu_{0}=525, \bar{Y}=562.2, s=13.86\)</span></p>
-<p><span class="math inline">\(t=\frac{\bar{Y}-\mu_{0}}{s/\sqrt{n}}=\frac{563.2-525}{13.86/\sqrt{5}}=6.16\)</span></p>
-
-<img data-src="images/tdistrib.png" width="1027" class="r-stretch"><p><span class="math inline">\(t_{0.05(2),4}=2.78\)</span>: <span class="math inline">\(0.01&lt;p&lt;0.001\)</span></p>
-<p>Conclusion: we reject that null hypothesis that the population mean is <span class="math inline">\(525\)</span> days.</p>
-</section><section class="slide level2"><h2>In R</h2>
-<div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>elephants <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">547</span>, <span class="dv">551</span>, <span class="dv">571</span>, <span class="dv">567</span>, <span class="dv">580</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="fu">c</span>(<span class="fu">mean</span>(elephants), <span class="fu">sd</span>(elephants))</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="do">## [1] 563.2  13.9</span></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="fu">t.test</span>(elephants, <span class="at">alternative =</span> <span class="st">"two.sided"</span>, <span class="at">mu =</span> <span class="dv">525</span>)</span>
-<span id="cb9-5"><a aria-label="5"></a><span class="do">## </span></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="do">##  One Sample t-test</span></span>
-<span id="cb9-7"><a aria-label="7"></a><span class="do">## </span></span>
-<span id="cb9-8"><a aria-label="8"></a><span class="do">## data:  elephants</span></span>
-<span id="cb9-9"><a aria-label="9"></a><span class="do">## t = 6, df = 4, p-value = 0.004</span></span>
-<span id="cb9-10"><a aria-label="10"></a><span class="do">## alternative hypothesis: true mean is not equal to 525</span></span>
-<span id="cb9-11"><a aria-label="11"></a><span class="do">## 95 percent confidence interval:</span></span>
-<span id="cb9-12"><a aria-label="12"></a><span class="do">##  546 580</span></span>
-<span id="cb9-13"><a aria-label="13"></a><span class="do">## sample estimates:</span></span>
-<span id="cb9-14"><a aria-label="14"></a><span class="do">## mean of x </span></span>
-<span id="cb9-15"><a aria-label="15"></a><span class="do">##       563</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section><section class="slide level2"><h2>Assumptions of the One-sample t-test</h2>
-<ul>
-<li>Random samples</li>
-<li>Independent Samples</li>
-<li>Normally distributed <em>sampling distributions</em>
-</li>
-</ul></section><section class="slide level2"><h2>Alternatives to the one-sample t-test</h2>
-<ul>
-<li>Permutations (for hypothesis testing)</li>
-<li>Bootstrap (for estimating uncertainty)</li>
-<li>Non-parametric tests. E.g. sign test – i.e.&nbsp;a binomial test asking if the proportion of observations &gt; μ0 differs from ½.</li>
-</ul>
+</section></section><section class="title-slide slide level1 center"><h1>To be continued</h1>
 
 
-</section></section><section id="footnotes" class="footnotes footnotes-end-of-document smaller scrollable" role="doc-endnotes"><h2>Footnotes</h2>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document smaller scrollable" role="doc-endnotes"><h2>Footnotes</h2>
 <ol>
 <li id="fn1"><p>Data:Pethybridge et al.&nbsp;(1974). “Some features of the distribution of birthweight of human infants”. <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC478809/pdf/brjprevsmed00013-0013.pdf" class="uri">http://www.ncbi.nlm.nih.gov/pmc/articles/PMC478809/pdf/brjprevsmed00013-0013.pdf</a></p></li>
-<li id="fn2"><p>https://imgs.xkcd.com/comics/normal_distribution.png</p></li>
+<li id="fn2"><p>Data: Shoemaker (1996). “What’s Normal? – Temperature, Gender, and Heart Rate” <a href="http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html" class="uri">http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html</a></p></li>
+<li id="fn3"><p>Paaby et al (2014). “A highly pleiotropic amino acid polymorphism in the <em>Drosophila</em> insulin receptor contributes to life-history adaptation”. <a href="http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22" class="uri">http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22</a></p></li>
+<li id="fn4"><p>https://imgs.xkcd.com/comics/normal_distribution.png</p></li>
 </ol></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -866,7 +717,7 @@ Bárbara D. Bitarello
         progress: true,
 
         // Display the page number of the current slide
-        slideNumber: 'c/t',
+        slideNumber: 'c',
 
         // 'all', 'print', or 'speaker'
         showSlideNumber: 'all',
@@ -942,7 +793,7 @@ Bárbara D. Bitarello
         // Number of milliseconds between automatically proceeding to the
         // next slide, disabled when set to 0, this value can be overwritten
         // by using a data-autoslide attribute on your slides
-        autoSlide: 120000,
+        autoSlide: 100000,
 
         // Stop auto-sliding after user input
         autoSlideStoppable: true,

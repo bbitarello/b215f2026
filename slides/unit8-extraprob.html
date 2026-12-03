@@ -10,9 +10,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="author" content="Bárbara D. Bitarello">
-<meta name="dcterms.date" content="2026-11-29">
-<meta name="keywords" content="Goodness-of-fit tests">
-<title>BIOL B215: Biostatistics with R – quarto-inputf020e1408e64477c</title>
+<meta name="dcterms.date" content="2026-12-02">
+<meta name="keywords" content="Module 3; Unit 8">
+<title>BIOL B215: Biostatistics with R – OR and RR (demo)</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -121,6 +121,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -203,8 +204,8 @@
   <div class="reveal">
     <div class="slides">
 
-<section class="quarto-title-block"><h1 class="title"><div class="line-block">&nbsp;OR and RR</div></h1>
-  <p class="subtitle">ABD 3e Ch.8.4</p>
+<section class="quarto-title-block"><h1 class="title">OR and RR (demo)</h1>
+  <p class="subtitle">ABD 3e Ch.9</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -214,7 +215,7 @@ Bárbara D. Bitarello
 </div>
 </div>
 
-  <p class="date">2026-11-29</p>
+  <p class="date">2026-12-02</p>
 </section><section><section class="title-slide slide level1"><h1>In-class example</h1>
 
 </section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks</h2>
@@ -234,8 +235,15 @@ Bárbara D. Bitarello
 <li><p>The control group were also consisted 185 people (95 men and 90 women), residents of the same region, in same age group. They had no clinical signs or symptoms of <em>Toxoplasma</em> infection.</p></li>
 <li><p>All subjects were tested for <em>Toxoplasma</em> during a 6 month period.</p></li>
 </ul></section><section class="slide level2"><h2>Results</h2>
+<p>Should we use <span class="math inline">\(RR\)</span> or <span class="math inline">\(OR\)</span>?</p>
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># |code-fold: false |echo: false</span></span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a>or <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Treatment =</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"c"</span>), <span class="at">Control =</span> <span class="fu">c</span>(<span class="st">"b"</span>, <span class="st">"d"</span>), <span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"Success (focal outcome)"</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>    <span class="st">"Failure (alternative outcome)"</span>))</span>
+<span id="cb1-5"><a aria-label="5"></a><span class="fu">kable</span>(or) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
 <table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th"></th>
@@ -257,9 +265,16 @@ Bárbara D. Bitarello
 </table>
 </div>
 </div>
-<p>Should we use <span class="math inline">\(RR\)</span> or <span class="math inline">\(OR\)</span>?</p>
+<div class="columns">
+<div class="column">
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Example car accidents and Toxoplasma [crazy cat people]</span></span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>drivers <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">infected =</span> <span class="fu">c</span>(<span class="dv">61</span>, <span class="dv">16</span>), <span class="at">uninfected =</span> <span class="fu">c</span>(<span class="dv">124</span>, <span class="dv">169</span>), <span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"In accident"</span>,</span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="st">"Not in accident"</span>))</span>
+<span id="cb2-5"><a aria-label="5"></a><span class="fu">kable</span>(drivers) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
 <table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th"></th>
@@ -281,8 +296,32 @@ Bárbara D. Bitarello
 </table>
 </div>
 </div>
+</div><div class="column">
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">ggplot</span>(<span class="at">data =</span> drivers <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">wreck =</span> <span class="fu">rownames</span>(drivers)) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="fu">gather</span>(<span class="at">key =</span> toxoplasma, <span class="at">value =</span> n, <span class="sc">-</span>wreck)) <span class="sc">+</span> <span class="fu">geom_mosaic</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">product</span>(toxoplasma),</span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="at">weight =</span> n, <span class="at">fill =</span> wreck), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"gold"</span>,</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="st">"firebrick"</span>)) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"Toxoplasma infection status"</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="at">label =</span> <span class="st">"More wrecks in toxoplasma cases"</span>) <span class="sc">+</span> <span class="fu">theme_tufte</span>() <span class="sc">+</span> <span class="fu">bb_theme</span>() <span class="sc">+</span></span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="fu">theme</span>(<span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(), <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>)) <span class="sc">+</span> <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_legend</span>(<span class="at">reverse =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">title =</span> <span class="st">""</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.35</span>, <span class="fl">0.95</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"In accident"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="st">"Not in accident"</span>), <span class="at">position =</span> <span class="st">"right"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-11"><a aria-label="11"></a>    <span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="sc">-</span><span class="dv">90</span>, <span class="at">size =</span> <span class="dv">16</span>, <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"gold"</span>, <span class="st">"firebrick"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="unit8-extraprob_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
 </section><section class="slide level2"><h2>OR!</h2>
 <p>Why?</p>
+<blockquote>
+<p>The odds ratio is the odds of success (car crash) in one group (infected) divided by the odds of success in a second group (uninfected).</p>
+</blockquote>
 <ul>
 <li><p>The study design was case-control. They sought out cases based on the <em>outcome</em> of interest (car accident)</p></li>
 <li><p>Once they had their cases, they found matching controls (no car accident)</p></li>
@@ -311,8 +350,11 @@ Bárbara D. Bitarello
 </table>
 </div>
 </div>
-<p><span class="math display">\[\widehat{OR} = \frac{\widehat{O_\text{inf}}}{\widehat{O_\text{uninf}}} = \frac{a/c}{b/d} = \frac{ad}{bc}  = ??? \]</span></p>
-<p><span class="math display">\[\widehat{OR} = \frac{\widehat{O_\text{infected}}}{\widehat{O_\text{uninfected}}}  = \frac{a/c}{b/d} = \frac{ad}{bc} =\frac{61 \times 169}{124 \times 16} = 5.2\]</span></p>
+<p>We want <span class="math inline">\(OR_{\text{crash}}\)</span>. <span class="math inline">\(\widehat{O}_{1}=\frac{Pr[\text{crash}|\text{inf}]}{1-Pr[\text{crash}|\text{inf}]}\\=\frac{\frac{Pr[\text{crash}|\text{inf}]}{Pr[\text{inf}]}}{1-\frac{Pr[\text{crash}|\text{inf}]}{Pr[\text{inf}]}}=\frac{61/77}{1-(61/77)}=\frac{0.7922078}{0.2077922}=3.8125\)</span></p>
+<p><span class="math inline">\(\widehat{O}_{2}=\frac{Pr[\text{crash}|\text{uninf}]}{1-Pr[\text{crash}|\text{uninf}]}\\=\frac{\frac{Pr[\text{crash}|\text{uninf}]}{Pr[\text{uninf}]}}{1-\frac{Pr[\text{crash}|\text{uninf}]}{Pr[\text{uninf}]}}=\frac{124/293}{1-(124/293)}=\frac{0.4232082}{ 0.5767918}=0.7337278\)</span></p>
+<p><span class="math inline">\(\widehat{OR}=\frac{O_{1}}{O_{2}}=\frac{3.8125}{0.7337278}=5.196069\)</span></p>
+<p>Or, using the shortcut:</p>
+<p><span class="math inline">\(\widehat{OR}=\frac{ad}{bc}=\frac{61\times169}{16\times 124}=5.196069\)</span></p>
 <ul>
 <li>Odds of getting into an accident are <span class="math inline">\(\sim 5x\)</span> higher people infected with <em>Toxoplasma</em> than in people not infected.</li>
 </ul></section><section class="slide level2"><h2>What about RR?</h2>
@@ -320,9 +362,7 @@ Bárbara D. Bitarello
 <li><p>For RR, we focus on the group of interest, so it would be probability of car crash among people with <em>Toxoplasma</em> (<span class="math inline">\(p_1\)</span>) divided by probability of car crash among uninfected people (<span class="math inline">\(p_2\)</span>).</p></li>
 <li><p>Without knowing the <span class="math inline">\(P(wreck | infected)\)</span> and <span class="math inline">\(P(wreck | uninfected)\)</span> we can’t estimate <span class="math inline">\(RR\)</span>.</p></li>
 <li><p>Still, we learned that the odds of being in a car wreck is <font color="black">five times higher</font> if you have <em>Toxoplasma</em> than if you do not!</p></li>
-</ul>
-
-<img data-src="unit8-extraprob_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="432"></section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks – Uncertainty</h2>
+</ul></section><section class="slide level2"><h2>Toxoplasma &amp; Car Wrecks – Uncertainty</h2>
 <ul>
 <li><p>Our OR was <span class="math inline">\(OR ~ 5.2\)</span>. We know that estimates are associated with uncertainty.</p></li>
 <li><p>We can quantify this!</p></li>
@@ -331,64 +371,143 @@ Bárbara D. Bitarello
 <p><span class="math inline">\(H_0:\)</span> <span class="math inline">\(OR=1\)</span>; <span class="math inline">\(H_a:OR\neq 1\)</span></p>
 </section><section class="slide level2"><h2>In R</h2>
 <div class="cell" data-layout-align="center" data-output-position="column">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>toxoplasma <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">61</span>, <span class="dv">16</span>, <span class="dv">124</span>, <span class="dv">169</span>), <span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a><span class="fu">colnames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"inf"</span>, <span class="st">"not-inf"</span>)</span>
-<span id="cb1-3"><a aria-label="3"></a><span class="fu">rownames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"crash"</span>, <span class="st">"no_crash"</span>)</span>
-<span id="cb1-4"><a aria-label="4"></a></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="fu">fisher.test</span>(toxoplasma, <span class="at">conf.int =</span> T)</span>
-<span id="cb1-6"><a aria-label="6"></a><span class="do">## </span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="do">## </span></span>
-<span id="cb1-9"><a aria-label="9"></a><span class="do">## data:  toxoplasma</span></span>
-<span id="cb1-10"><a aria-label="10"></a><span class="do">## p-value = 7.855e-09</span></span>
-<span id="cb1-11"><a aria-label="11"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
-<span id="cb1-12"><a aria-label="12"></a><span class="do">## 95 percent confidence interval:</span></span>
-<span id="cb1-13"><a aria-label="13"></a><span class="do">##   2.785938 10.093091</span></span>
-<span id="cb1-14"><a aria-label="14"></a><span class="do">## sample estimates:</span></span>
-<span id="cb1-15"><a aria-label="15"></a><span class="do">## odds ratio </span></span>
-<span id="cb1-16"><a aria-label="16"></a><span class="do">##   5.173281</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>toxoplasma <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">61</span>, <span class="dv">16</span>, <span class="dv">124</span>, <span class="dv">169</span>), <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">colnames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"inf"</span>, <span class="st">"not-inf"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">rownames</span>(toxoplasma) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"crash"</span>, <span class="st">"no_crash"</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="fu">fisher.test</span>(toxoplasma, <span class="at">conf.int =</span> T)</span>
+<span id="cb4-6"><a aria-label="6"></a><span class="do">## </span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="do">##  Fisher's Exact Test for Count Data</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="do">## </span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="do">## data:  toxoplasma</span></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="do">## p-value = 7.855e-09</span></span>
+<span id="cb4-11"><a aria-label="11"></a><span class="do">## alternative hypothesis: true odds ratio is not equal to 1</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="do">## 95 percent confidence interval:</span></span>
+<span id="cb4-13"><a aria-label="13"></a><span class="do">##   2.785938 10.093091</span></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="do">## sample estimates:</span></span>
+<span id="cb4-15"><a aria-label="15"></a><span class="do">## odds ratio </span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="do">##   5.173281</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <ul>
 <li><p>This gives us <span class="math inline">\(2.786&lt;OR&lt;10.093\)</span>. This does not overlap <span class="math inline">\(OR=1\)</span>, rejecting</p></li>
 <li><p>This also runs Fisher’s test for count data, which uses the OR to assess significance, and we get <span class="math inline">\(P=7.8\times 10^{-9}\)</span> – a very low <span class="math inline">\(P-value\)</span>.</p></li>
 </ul></section><section class="slide level2"><h2>What about chi-squared?</h2>
+<div class="columns">
+<div class="column">
 <div class="cell" data-layout-align="center">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">kable</span>(<span class="fu">addmargins</span>(toxoplasma, <span class="at">margin =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">FUN =</span> sum, <span class="at">quiet =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a aria-label="2"></a>    <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead><tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+inf
+</th>
+<th style="text-align:right;">
+not-inf
+</th>
+<th style="text-align:right;">
+sum
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+crash
+</td>
+<td style="text-align:right;">
+61
+</td>
+<td style="text-align:right;">
+124
+</td>
+<td style="text-align:right;">
+185
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+no_crash
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+169
+</td>
+<td style="text-align:right;">
+185
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+sum
+</td>
+<td style="text-align:right;">
+77
+</td>
+<td style="text-align:right;">
+293
+</td>
+<td style="text-align:right;">
+370
+</td>
+</tr>
+</tbody>
+</table>
+<p>observed</p>
+</div>
+</div>
+</div><div class="column">
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>p_inf <span class="ot">&lt;-</span> <span class="dv">77</span><span class="sc">/</span><span class="dv">370</span></span>
+<span id="cb6-2"><a aria-label="2"></a>p_notinf <span class="ot">&lt;-</span> <span class="dv">293</span><span class="sc">/</span><span class="dv">370</span></span>
+<span id="cb6-3"><a aria-label="3"></a>p_crash <span class="ot">&lt;-</span> <span class="dv">185</span><span class="sc">/</span><span class="dv">370</span></span>
+<span id="cb6-4"><a aria-label="4"></a>p_nocrash <span class="ot">&lt;-</span> <span class="dv">185</span><span class="sc">/</span><span class="dv">370</span></span>
+<span id="cb6-5"><a aria-label="5"></a>exp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(p_inf <span class="sc">*</span> p_crash, p_inf <span class="sc">*</span> p_nocrash, p_notinf <span class="sc">*</span> p_crash, p_inf <span class="sc">*</span> p_nocrash),</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a><span class="fu">colnames</span>(exp) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"inf"</span>, <span class="st">"not-inf"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a><span class="fu">rownames</span>(exp) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"crash"</span>, <span class="st">"no_crash"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a></span>
+<span id="cb6-10"><a aria-label="10"></a><span class="fu">kable</span>(exp) <span class="sc">|&gt;</span></span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
 <table class="table caption-top" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead><tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th"></th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">inf</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">not-inf</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">sum</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">crash</td>
-<td style="text-align: right;">61</td>
-<td style="text-align: right;">124</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: right;">0.1040541</td>
+<td style="text-align: right;">0.3959459</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no_crash</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">169</td>
-<td style="text-align: right;">185</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">sum</td>
-<td style="text-align: right;">77</td>
-<td style="text-align: right;">293</td>
-<td style="text-align: right;">370</td>
+<td style="text-align: right;">0.1040541</td>
+<td style="text-align: right;">0.1040541</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>#| label: expected p_inf&lt;-77/370 p_notinf&lt;-293/370 p_crash&lt;-185/370 p_nocrash&lt;-185/370 exp&lt;-matrix(c(p_inf<em>p_crash, p_inf</em>p_nocrash,p_notinf<em>p_crash, p_inf</em>p_nocrash), nrow=2) colnames(exp)&lt;-c(“inf”, “not-inf”) rownames(exp)&lt;-c(“crash”, “no_crash”)</p>
-<p>kable(exp) |&gt; kable_styling(full_width = FALSE)</p>
+<section class="slide level2"><h2>Find chi-squared and P-value</h2>
+<p><span class="math inline">\(df=(2-1)(2-1)=1; \alpha=0.01\)</span></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>chi2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((((toxoplasma <span class="sc">-</span> exp)<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>exp))</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="fu">pchisq</span>(<span class="at">q =</span> chi2, <span class="at">df =</span> <span class="dv">1</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="do">## [1] 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 
 
+</section>
+</div></div>
 </section></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">

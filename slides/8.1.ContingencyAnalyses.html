@@ -10,6 +10,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="author" content="Bárbara D. Bitarello">
+<meta name="dcterms.date" content="2026-11-27">
 <meta name="keywords" content="Module 3; Unit 8">
 <title>BIOL B215: Biostatistics with R – 8.1.Contingency Analyses</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -213,6 +214,7 @@ Bárbara D. Bitarello
 </div>
 </div>
 
+  <p class="date">2026-11-27</p>
 </section><section class="slide level2" data-visibility="uncounted"><h2>Acknowledgments</h2>
 <p>Materials from the following sources were used for some of the slides and examples:</p>
 <ul>
@@ -277,23 +279,23 @@ If no → <strong>independence</strong></p>
 <div class="cell" data-layout-align="center">
 <div id="fig-contingency-table" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-contingency-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="rgxprgxjbf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rgxprgxjbf table {
+<div id="atifwbegkx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#atifwbegkx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rgxprgxjbf thead, #rgxprgxjbf tbody, #rgxprgxjbf tfoot, #rgxprgxjbf tr, #rgxprgxjbf td, #rgxprgxjbf th {
+#atifwbegkx thead, #atifwbegkx tbody, #atifwbegkx tfoot, #atifwbegkx tr, #atifwbegkx td, #atifwbegkx th {
   border-style: none;
 }
 
-#rgxprgxjbf p {
+#atifwbegkx p {
   margin: 0;
   padding: 0;
 }
 
-#rgxprgxjbf .gt_table {
+#atifwbegkx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -319,12 +321,12 @@ If no → <strong>independence</strong></p>
   border-left-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_caption {
+#atifwbegkx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rgxprgxjbf .gt_title {
+#atifwbegkx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -336,7 +338,7 @@ If no → <strong>independence</strong></p>
   border-bottom-width: 0;
 }
 
-#rgxprgxjbf .gt_subtitle {
+#atifwbegkx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -348,7 +350,7 @@ If no → <strong>independence</strong></p>
   border-top-width: 0;
 }
 
-#rgxprgxjbf .gt_heading {
+#atifwbegkx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -360,13 +362,13 @@ If no → <strong>independence</strong></p>
   border-right-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_bottom_border {
+#atifwbegkx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_col_headings {
+#atifwbegkx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -381,7 +383,7 @@ If no → <strong>independence</strong></p>
   border-right-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_col_heading {
+#atifwbegkx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -401,7 +403,7 @@ If no → <strong>independence</strong></p>
   overflow-x: hidden;
 }
 
-#rgxprgxjbf .gt_column_spanner_outer {
+#atifwbegkx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -413,15 +415,15 @@ If no → <strong>independence</strong></p>
   padding-right: 4px;
 }
 
-#rgxprgxjbf .gt_column_spanner_outer:first-child {
+#atifwbegkx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rgxprgxjbf .gt_column_spanner_outer:last-child {
+#atifwbegkx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rgxprgxjbf .gt_column_spanner {
+#atifwbegkx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -433,11 +435,11 @@ If no → <strong>independence</strong></p>
   width: 100%;
 }
 
-#rgxprgxjbf .gt_spanner_row {
+#atifwbegkx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rgxprgxjbf .gt_group_heading {
+#atifwbegkx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -463,7 +465,7 @@ If no → <strong>independence</strong></p>
   text-align: left;
 }
 
-#rgxprgxjbf .gt_empty_group_heading {
+#atifwbegkx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -478,15 +480,15 @@ If no → <strong>independence</strong></p>
   vertical-align: middle;
 }
 
-#rgxprgxjbf .gt_from_md > :first-child {
+#atifwbegkx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rgxprgxjbf .gt_from_md > :last-child {
+#atifwbegkx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rgxprgxjbf .gt_row {
+#atifwbegkx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -505,7 +507,7 @@ If no → <strong>independence</strong></p>
   overflow-x: hidden;
 }
 
-#rgxprgxjbf .gt_stub {
+#atifwbegkx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -518,7 +520,7 @@ If no → <strong>independence</strong></p>
   padding-right: 5px;
 }
 
-#rgxprgxjbf .gt_stub_row_group {
+#atifwbegkx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -532,15 +534,15 @@ If no → <strong>independence</strong></p>
   vertical-align: top;
 }
 
-#rgxprgxjbf .gt_row_group_first td {
+#atifwbegkx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rgxprgxjbf .gt_row_group_first th {
+#atifwbegkx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rgxprgxjbf .gt_summary_row {
+#atifwbegkx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -550,16 +552,16 @@ If no → <strong>independence</strong></p>
   padding-right: 5px;
 }
 
-#rgxprgxjbf .gt_first_summary_row {
+#atifwbegkx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_first_summary_row.thick {
+#atifwbegkx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rgxprgxjbf .gt_last_summary_row {
+#atifwbegkx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -569,7 +571,7 @@ If no → <strong>independence</strong></p>
   border-bottom-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_grand_summary_row {
+#atifwbegkx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -579,7 +581,7 @@ If no → <strong>independence</strong></p>
   padding-right: 5px;
 }
 
-#rgxprgxjbf .gt_first_grand_summary_row {
+#atifwbegkx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -589,7 +591,7 @@ If no → <strong>independence</strong></p>
   border-top-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_last_grand_summary_row_top {
+#atifwbegkx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -599,11 +601,11 @@ If no → <strong>independence</strong></p>
   border-bottom-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_striped {
+#atifwbegkx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rgxprgxjbf .gt_table_body {
+#atifwbegkx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -612,7 +614,7 @@ If no → <strong>independence</strong></p>
   border-bottom-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_footnotes {
+#atifwbegkx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -626,7 +628,7 @@ If no → <strong>independence</strong></p>
   border-right-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_footnote {
+#atifwbegkx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -635,7 +637,7 @@ If no → <strong>independence</strong></p>
   padding-right: 5px;
 }
 
-#rgxprgxjbf .gt_sourcenotes {
+#atifwbegkx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -649,7 +651,7 @@ If no → <strong>independence</strong></p>
   border-right-color: #D3D3D3;
 }
 
-#rgxprgxjbf .gt_sourcenote {
+#atifwbegkx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -657,72 +659,72 @@ If no → <strong>independence</strong></p>
   padding-right: 5px;
 }
 
-#rgxprgxjbf .gt_left {
+#atifwbegkx .gt_left {
   text-align: left;
 }
 
-#rgxprgxjbf .gt_center {
+#atifwbegkx .gt_center {
   text-align: center;
 }
 
-#rgxprgxjbf .gt_right {
+#atifwbegkx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rgxprgxjbf .gt_font_normal {
+#atifwbegkx .gt_font_normal {
   font-weight: normal;
 }
 
-#rgxprgxjbf .gt_font_bold {
+#atifwbegkx .gt_font_bold {
   font-weight: bold;
 }
 
-#rgxprgxjbf .gt_font_italic {
+#atifwbegkx .gt_font_italic {
   font-style: italic;
 }
 
-#rgxprgxjbf .gt_super {
+#atifwbegkx .gt_super {
   font-size: 65%;
 }
 
-#rgxprgxjbf .gt_footnote_marks {
+#atifwbegkx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rgxprgxjbf .gt_asterisk {
+#atifwbegkx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rgxprgxjbf .gt_indent_1 {
+#atifwbegkx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rgxprgxjbf .gt_indent_2 {
+#atifwbegkx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rgxprgxjbf .gt_indent_3 {
+#atifwbegkx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rgxprgxjbf .gt_indent_4 {
+#atifwbegkx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rgxprgxjbf .gt_indent_5 {
+#atifwbegkx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rgxprgxjbf .katex-display {
+#atifwbegkx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rgxprgxjbf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#atifwbegkx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

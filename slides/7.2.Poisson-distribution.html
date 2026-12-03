@@ -11,7 +11,7 @@
 <meta name="generator" content="quarto-1.10.18">
 <meta name="dcterms.date" content="2026-11-22">
 <meta name="keywords" content="Goodness-of-fit tests">
-<title>BIOL B215: Biostatistics with R – quarto-input8b187da566b8236a</title>
+<title>BIOL B215: Biostatistics with R – 7.2. Using the Poisson Distribution to Test Randomness in Count Data</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -203,7 +203,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section class="quarto-title-block"><h1 class="title"><div class="line-block">7.2. Using the Poisson Distribution to Test Randomness in Count Data</div></h1>
+<section class="quarto-title-block"><h1 class="title">7.2. Using the Poisson Distribution to Test Randomness in Count Data</h1>
   <p class="subtitle">ABD 3e Ch.8.4</p>
 
 <div class="quarto-title-authors">
@@ -299,7 +299,7 @@
 </div>
 </div></div>
 
-<img data-src="7.2.Poisson-distribution_files/figure-revealjs/pois-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1440"></section><section class="slide level2"><h2>Clumped and dispersed patterns violate Poisson assumptions</h2>
+<img data-src="7.2.Poisson-distribution_files/figure-html/pois-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1440"></section><section class="slide level2"><h2>Clumped and dispersed patterns violate Poisson assumptions</h2>
 <div style="font-size: 80%;">
 <ul>
 <li>The Poisson distribution represents a model of <strong>random spatial or temporal structure</strong>.</li>
@@ -314,7 +314,7 @@
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="7.2.Poisson-distribution_files/figure-revealjs/dispersed-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+<figure><p><img data-src="7.2.Poisson-distribution_files/figure-html/dispersed-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -326,7 +326,7 @@
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img data-src="7.2.Poisson-distribution_files/figure-revealjs/clumped-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
+<figure><p><img data-src="7.2.Poisson-distribution_files/figure-html/clumped-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -368,7 +368,7 @@
 <div class="cell-output-display">
 <div id="fig-poisson-pmf2" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center" alt="Plot of three Poisson probability mass functions with large colored points connected by lines. Lambda equals 1 is concentrated near zero, lambda equals 4 peaks around four, and lambda equals 10 peaks around ten and appears more symmetric.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-poisson-pmf2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="7.2.Poisson-distribution_files/figure-revealjs/fig-poisson-pmf2-1.png" class="quarto-figure quarto-figure-center" alt="Plot of three Poisson probability mass functions with large colored points connected by lines. Lambda equals 1 is concentrated near zero, lambda equals 4 peaks around four, and lambda equals 10 peaks around ten and appears more symmetric." width="960">
+<img data-src="7.2.Poisson-distribution_files/figure-html/fig-poisson-pmf2-1.png" class="quarto-figure quarto-figure-center" alt="Plot of three Poisson probability mass functions with large colored points connected by lines. Lambda equals 1 is concentrated near zero, lambda equals 4 peaks around four, and lambda equals 10 peaks around ten and appears more symmetric." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poisson-pmf2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Poisson probability distribution for λ = 1, 4, and 10. Points show <span class="math inline">\(\operatorname{Pr}[X = k]\)</span> for integer values of <span class="math inline">\(k\)</span>, connected by lines to highlight distribution shape. As <span class="math inline">\(\lambda\)</span> increases, the distribution shifts right and becomes more symmetric.
@@ -1440,6 +1440,15 @@ Now we use the Poisson distribution as a <strong>null hypothesis</strong>:</p>
 <li><p>At the end, count the number of parasites in each fish</p></li>
 <li><p>Repeat this many, many times</p></li>
 </ol></section><section class="slide level2"><h2>A Lousy Simulation (2/) 🐟</h2>
+<div class="cell" data-layout-align="center">
+<pre><code>## `summarise()` has regrouped the output.
+## `summarise()` has regrouped the output.
+## ℹ Summaries were computed grouped by replicate and x.
+## ℹ Output is grouped by replicate.
+## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+## ℹ Use `summarise(.by = c(replicate, x))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
 </section><section class="slide level2"><h2>Option 2: Derived by formula 🐟</h2>
 <p><span class="math display">\[
 \operatorname{Pr}[X \text{ successes}] = \frac{e^{-\mu}\mu^{X}}{X!}
@@ -1454,12 +1463,12 @@ Now we use the Poisson distribution as a <strong>null hypothesis</strong>:</p>
 <p>Repeat for each row…</p>
 </section><section class="slide level2"><h2>Option 2: Derived by formula 🐟</h2>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># |output-position: column</span></span>
-<span id="cb1-2"><a aria-label="2"></a>tab <span class="ot">&lt;-</span> lousy.fish <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">expect =</span> <span class="dv">238</span> <span class="sc">*</span> <span class="fu">dpois</span>(<span class="at">x =</span> num_parasites, <span class="at">lambda =</span> <span class="dv">225</span><span class="sc">/</span><span class="dv">238</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-4"><a aria-label="4"></a>    <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a aria-label="5"></a>    <span class="fu">tab_options</span>(<span class="at">column_labels.background.color =</span> <span class="st">"#365C8DFF"</span>)</span>
-<span id="cb1-6"><a aria-label="6"></a>tab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># |output-position: column</span></span>
+<span id="cb2-2"><a aria-label="2"></a>tab <span class="ot">&lt;-</span> lousy.fish <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">expect =</span> <span class="dv">238</span> <span class="sc">*</span> <span class="fu">dpois</span>(<span class="at">x =</span> num_parasites, <span class="at">lambda =</span> <span class="dv">225</span><span class="sc">/</span><span class="dv">238</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="fu">tab_options</span>(<span class="at">column_labels.background.color =</span> <span class="st">"#365C8DFF"</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>tab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="byjdpdkzef" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>#byjdpdkzef table {
@@ -2995,12 +3004,12 @@ df = # categories - 1 - # params estimated</li>
 </section><section class="slide level2"><h2>Hypothesis test</h2>
 <p>df = # categories - 1 - # params estimated = 5 - 1 - 1 = 3</p>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>new.expect <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a aria-label="2"></a>    <span class="fu">summarise</span>(<span class="at">chi2 =</span> <span class="fu">sum</span>(sq_dev), <span class="at">p_value =</span> <span class="fu">pchisq</span>(<span class="at">q =</span> chi2, <span class="at">df =</span> <span class="dv">3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="do">## # A tibble: 1 × 2</span></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="do">##    chi2   p_value</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="do">##   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="do">## 1  4.56 0.2070005</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>new.expect <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a>    <span class="fu">summarise</span>(<span class="at">chi2 =</span> <span class="fu">sum</span>(sq_dev), <span class="at">p_value =</span> <span class="fu">pchisq</span>(<span class="at">q =</span> chi2, <span class="at">df =</span> <span class="dv">3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="do">## # A tibble: 1 × 2</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="do">##    chi2   p_value</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="do">##   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="do">## 1  4.56 0.2070005</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><h2>Old fashioned moment</h2>
@@ -3067,10 +3076,10 @@ df = # categories - 1 - # params estimated</li>
 <li><p>This provides a quick check before formal testing.</p></li>
 </ul>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>varToMean <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">rep</span>(expecting.fish<span class="sc">$</span>num_parasites, expecting.fish<span class="sc">$</span>num_fish))<span class="sc">/</span><span class="fu">mean</span>(<span class="fu">rep</span>(expecting.fish<span class="sc">$</span>num_parasites,</span>
-<span id="cb3-2"><a aria-label="2"></a>    expecting.fish<span class="sc">$</span>num_fish))</span>
-<span id="cb3-3"><a aria-label="3"></a>varToMean  <span class="co"># ~ 1.206</span></span>
-<span id="cb3-4"><a aria-label="4"></a><span class="do">## [1] 1.206357</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>varToMean <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">rep</span>(expecting.fish<span class="sc">$</span>num_parasites, expecting.fish<span class="sc">$</span>num_fish))<span class="sc">/</span><span class="fu">mean</span>(<span class="fu">rep</span>(expecting.fish<span class="sc">$</span>num_parasites,</span>
+<span id="cb4-2"><a aria-label="2"></a>    expecting.fish<span class="sc">$</span>num_fish))</span>
+<span id="cb4-3"><a aria-label="3"></a>varToMean  <span class="co"># ~ 1.206</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="do">## [1] 1.206357</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><h2>Where the Poisson Fits in Our Probability Toolkit</h2>
@@ -3303,41 +3312,6 @@ df = # categories - 1 - # params estimated</li>
           RevealZoom
         ]
       });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
