@@ -515,12 +515,26 @@ Bárbara D. Bitarello
 <aside><div>
 <p>Z is called a “standard normal deviate”</p>
 </div></aside></section><section class="slide level2"><h2>Why use the Z transform?</h2>
+<div class="columns">
+<div class="column">
+<p>Technical:</p>
+<p>In many (most?) kinds of modeling, raw values of predictor variables should be converted to 𝑍 scores.</p>
+<p>Two reasons:</p>
 <ul>
-<li><p>The <span class="math inline">\(Z\)</span> transform is useful because we can then have a simple way to talk about results on a <strong>common scale</strong>.</p></li>
+<li><p>Effects size of variables can be compared directly (e.g.&nbsp;when doing multiple regression)</p></li>
+<li><p>Facilitates model convergence (computers have an easier time optimizing likelihoods to estimate model parameters).</p></li>
+</ul>
+</div><div class="column">
+<p>In terms that matter to you:</p>
+<ul>
+<li><p>the computer goes faster and is less likely to throw an error.</p></li>
+<li><p>we can then have a simple way to talk about results on a <strong>common scale</strong>.</p></li>
 <li><p>I think of a <span class="math inline">\(Z\)</span> value as the number of standard deviations between an observation and the population mean.</p></li>
 <li><p>The benefits are similar to using the CV to compare standard deviations across different scales</p></li>
-<li><p>The other advantage: the standard Normal table</p></li>
-</ul></section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Example: British spies</h1>
+<li><p>Allows us to use the standard Normal (<span class="math inline">\(Z\)</span>) table</p></li>
+</ul>
+</div></div>
+</section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Example: British spies</h1>
 
 </section><section class="slide level2"><h2>British spies (1/)</h2>
 <ul>
@@ -666,6 +680,28 @@ Bárbara D. Bitarello
 <span id="cb9-11"><a aria-label="11"></a><span class="do">## [1] 0.679</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
+</section><section class="slide level2"><h2>One example in R</h2>
+<div class="goals">
+<p>Consider a population of 800 values that are normally distributed with a mean of 80 and standard deviation of 5. To the nearest integer, how many values are greater than 72?</p>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># |code-fold: false</span></span>
+<span id="cb10-2"><a aria-label="2"></a></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="co"># Option 1: find Z deviate:</span></span>
+<span id="cb10-4"><a aria-label="4"></a>x <span class="ot">&lt;-</span> <span class="dv">72</span></span>
+<span id="cb10-5"><a aria-label="5"></a>mu <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb10-6"><a aria-label="6"></a>s <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb10-7"><a aria-label="7"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu)<span class="sc">/</span>s</span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co"># find Pr[&gt;72]. We can omit args mean and sd b/c they are 0 and 1 by default.</span></span>
+<span id="cb10-9"><a aria-label="9"></a><span class="co"># Multiply by the number of values in the population.</span></span>
+<span id="cb10-10"><a aria-label="10"></a><span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="at">q =</span> z, <span class="at">lower.tail =</span> F) <span class="sc">*</span> <span class="dv">800</span>)</span>
+<span id="cb10-11"><a aria-label="11"></a><span class="do">## [1] 756</span></span>
+<span id="cb10-12"><a aria-label="12"></a></span>
+<span id="cb10-13"><a aria-label="13"></a><span class="co"># Option 2: let pnorm handle the original values (no Z deviate)</span></span>
+<span id="cb10-14"><a aria-label="14"></a>(<span class="fu">pnorm</span>(<span class="at">q =</span> x, <span class="at">mean =</span> mu, <span class="at">sd =</span> s, <span class="at">lower.tail =</span> F) <span class="sc">*</span> <span class="dv">800</span>)</span>
+<span id="cb10-15"><a aria-label="15"></a><span class="do">## [1] 756</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </section></section><section class="title-slide slide level1 center"><h1>To be continued</h1>
 
 
@@ -674,7 +710,7 @@ Bárbara D. Bitarello
 <li id="fn1"><p>Data:Pethybridge et al.&nbsp;(1974). “Some features of the distribution of birthweight of human infants”. <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC478809/pdf/brjprevsmed00013-0013.pdf" class="uri">http://www.ncbi.nlm.nih.gov/pmc/articles/PMC478809/pdf/brjprevsmed00013-0013.pdf</a></p></li>
 <li id="fn2"><p>Data: Shoemaker (1996). “What’s Normal? – Temperature, Gender, and Heart Rate” <a href="http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html" class="uri">http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html</a></p></li>
 <li id="fn3"><p>Paaby et al (2014). “A highly pleiotropic amino acid polymorphism in the <em>Drosophila</em> insulin receptor contributes to life-history adaptation”. <a href="http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22" class="uri">http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22</a></p></li>
-<li id="fn4"><p>https://imgs.xkcd.com/comics/normal_distribution.png</p></li>
+<li id="fn4"><p><a href="https://imgs.xkcd.com/comics/normal_distribution.png" class="uri">https://imgs.xkcd.com/comics/normal_distribution.png</a></p></li>
 </ol></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
