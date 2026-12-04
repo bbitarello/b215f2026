@@ -408,9 +408,9 @@ Bárbara D. Bitarello
 <span id="cb4-9"><a aria-label="9"></a>p1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<img data-src="9.1.Normal_files/figure-revealjs/lot2-1.png" width="960" class="r-stretch quarto-figure-center"><p class="caption">We use the symbol Z to indicate a variable that has a standard normal distribution. We can use Z-transformation to convert any normal distribution to the standard normal distribution.</p></section><section class="slide level2"><h2>The <span class="math inline">\(Z\)</span>-distribution</h2>
+<img data-src="9.1.Normal_files/figure-revealjs/lot2-1.png" width="960" class="r-stretch quarto-figure-center"><p class="caption">We use the symbol Z to indicate a variable that has a standard normal distribution. We can use Z-transformation to convert any normal distribution to the standard normal distribution.</p></section><section class="slide level2"><h2>The standard normal distribution</h2>
 <blockquote>
-<p>The <span class="math inline">\(Z\)</span>-distribution describes the probability that a random draw from the standard normal is greater than a given value.</p>
+<p>It describes the probability that a random draw from the standard normal is greater than a given value.</p>
 </blockquote>
 <div class="cell" data-layout-align="center">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="fl">0.001</span>), <span class="at">prob_density =</span> <span class="fu">dnorm</span>(x, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
@@ -508,16 +508,13 @@ Bárbara D. Bitarello
 </ul>
 <p><span class="math display">\[Z=\frac{X-\mu}{\sigma}\]</span></p>
 <ul>
-<li>E.g., by a <span class="math inline">\(Z\)</span> transform, a value of <span class="math inline">\(X=0.4\)</span> from a normal distribution with <span class="math inline">\(\mu=0.5\)</span> and <span class="math inline">\(\sigma=0.1\)</span> will be <span class="math inline">\(\frac{0.4-0.5}{0.1}=\frac{-0.1}{0.1}=-1\)</span>
-</li>
-</ul>
-
-<aside><div>
-<p>Z is called a “standard normal deviate”</p>
-</div></aside></section><section class="slide level2"><h2>Why use the Z transform?</h2>
+<li><p>E.g., by a <span class="math inline">\(Z\)</span> transform, a value of <span class="math inline">\(X=0.4\)</span> from a normal distribution with <span class="math inline">\(\mu=0.5\)</span> and <span class="math inline">\(\sigma=0.1\)</span> will be <span class="math inline">\(\frac{0.4-0.5}{0.1}=\frac{-0.1}{0.1}=-1\)</span></p></li>
+<li><p><span class="math inline">\(Z\)</span> is called a “standard normal deviate” or “<span class="math inline">\(Z\)</span>-score”.</p></li>
+</ul></section><section class="slide level2"><h2>Why use the Z transform?<a href="#/footnotes" class="footnote-ref" id="fnref5" role="doc-noteref" data-footnote-href="#/fn5" onclick=""><sup>5</sup></a>
+</h2>
 <div class="columns">
 <div class="column">
-<p>Technical:</p>
+<p><u>Technical:</u></p>
 <p>In many (most?) kinds of modeling, raw values of predictor variables should be converted to 𝑍 scores.</p>
 <p>Two reasons:</p>
 <ul>
@@ -525,16 +522,16 @@ Bárbara D. Bitarello
 <li><p>Facilitates model convergence (computers have an easier time optimizing likelihoods to estimate model parameters).</p></li>
 </ul>
 </div><div class="column">
-<p>In terms that matter to you:</p>
+<p><u>In terms that matter to you:</u></p>
 <ul>
 <li><p>the computer goes faster and is less likely to throw an error.</p></li>
 <li><p>we can then have a simple way to talk about results on a <strong>common scale</strong>.</p></li>
-<li><p>I think of a <span class="math inline">\(Z\)</span> value as the number of standard deviations between an observation and the population mean.</p></li>
+<li><p>The <span class="math inline">\(Z\)</span> value is the number of standard deviations between an observation and the population mean.</p></li>
 <li><p>The benefits are similar to using the CV to compare standard deviations across different scales</p></li>
 <li><p>Allows us to use the standard Normal (<span class="math inline">\(Z\)</span>) table</p></li>
 </ul>
 </div></div>
-</section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Example: British spies</h1>
+<aside></aside></section></section><section><section class="title-slide slide level1 center" data-visibility="uncounted"><h1>Example: British spies</h1>
 
 </section><section class="slide level2"><h2>British spies (1/)</h2>
 <ul>
@@ -711,6 +708,7 @@ Bárbara D. Bitarello
 <li id="fn2"><p>Data: Shoemaker (1996). “What’s Normal? – Temperature, Gender, and Heart Rate” <a href="http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html" class="uri">http://www.amstat.org/publications/jse/v4n2/datasets.shoemaker.html</a></p></li>
 <li id="fn3"><p>Paaby et al (2014). “A highly pleiotropic amino acid polymorphism in the <em>Drosophila</em> insulin receptor contributes to life-history adaptation”. <a href="http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22" class="uri">http://onlinelibrary.wiley.com/doi/10.1111/evo.12546/abstract%22</a></p></li>
 <li id="fn4"><p><a href="https://imgs.xkcd.com/comics/normal_distribution.png" class="uri">https://imgs.xkcd.com/comics/normal_distribution.png</a></p></li>
+<li id="fn5"><p>Credit: <a href="https://chrismerkord.github.io/biol-275/lectures/slides/lecture-13-normal-distribution" class="uri">https://chrismerkord.github.io/biol-275/lectures/slides/lecture-13-normal-distribution</a></p></li>
 </ol></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
