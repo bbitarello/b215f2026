@@ -245,7 +245,7 @@ Bárbara D. Bitarello
 <li>As sample size <span class="math inline">\(n\)</span> increases,<span class="math inline">\(\sigma_{\bar{Y}}\)</span> decreases</li>
 </ul>
 
-<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-1-1.png" width="960" class="r-stretch"></section><section class="slide level2"><h2>Calculating probabilities of sample means</h2>
+<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Calculating probabilities of sample means</h2>
 <ul>
 <li>
 <p>You can calculate the probability of obtaining a sample with a mean in a given range:</p>
@@ -277,13 +277,13 @@ Bárbara D. Bitarello
 <img data-src="https://media.giphy.com/media/l2JdSlA1a1zKVAyze/giphy.gif" class="r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (2/)</h2>
 <h3>This is <strong>NOT</strong> normally distributed</h3>
 
-<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (3/)</h2>
+<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Example: Button pushing (3/)</h2>
 <ul>
 <li>The sampling distribution becomes normal as <span class="math inline">\(n\)</span> gets <strong>BIG</strong>.</li>
 <li>20,000 replicates used in each plot.</li>
 </ul>
 
-<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-3-1.png" width="960" class="r-stretch"></section><section class="slide level2" data-visibility="uncounted"><h2>PS: Web Apps</h2>
+<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-3-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2" data-visibility="uncounted"><h2>PS: Web Apps</h2>
 <p>Seriously it’s the best way to grasp this: do it yourself. All of these will REALLY help you when studying this content</p>
 <p>CLT: <a href="https://www.zoology.ubc.ca/~whitlock/Kingfisher/CLT.htm" class="uri">https://www.zoology.ubc.ca/~whitlock/Kingfisher/CLT.htm</a></p>
 <p>Sampling from the Normal: <a href="https://brandvain.shinyapps.io/standardnormal/" class="uri">https://brandvain.shinyapps.io/standardnormal/</a></p>
@@ -293,16 +293,14 @@ Bárbara D. Bitarello
 </section><section class="slide level2"><h2>When the Population SD Is Unknown</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3>
-<strong>Population</strong> standard error</h3>
+<p><strong>Population</strong> standard error</p>
 <ul>
 <li><p>The SEM describes the expected variability of sample means around the population mean.</p></li>
 <li><p>If the SD is known, the population SEM is calculated using <span class="math inline">\(\sigma\)</span>.</p></li>
 <li><p>This formula describes the theoretical variability of the sample mean when the population variability is known.</p></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3>
-<strong>Estimated</strong> standard error</h3>
+<p><strong>Estimated</strong> standard error</p>
 <ul>
 <li><p>In practice, the population standard deviation <span class="math inline">\(\sigma\)</span> is almost never known.</p></li>
 <li><p>Instead, we estimate variability using the sample standard deviation <span class="math inline">\(s\)</span> calculated from the observed data.</p></li>
@@ -319,51 +317,47 @@ SEM = \frac{\sigma}{\sqrt{n}}
 SEM = \frac{s}{\sqrt{n}}
 \]</span></p>
 </div></div>
-</section><section class="slide level2"><h2>Standardizing the Mean (Review: Z statistic)</h2>
+</section><section class="slide level2"><h2>Standardizing the Mean</h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <ul>
 <li>
 <p>In statistics, we often want to test:</p>
 <blockquote>
-<p>Does a sample provide evidence that a population mean differs from a hypothesized value.</p>
+<p>Does a sample provide evidence that a population mean differs from a hypothesized value?</p>
 </blockquote>
 </li>
 <li><p>To evaluate how unusual a sample mean is, we measure its distance from the pop. mean <strong>in units of standard error</strong>.</p></li>
 <li><p>If the population standard deviation <span class="math inline">\(\sigma\)</span> were known, we could use the <strong>Z statistic</strong>.</p></li>
-</ul>
-<p><span class="math display">\[
-Z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}
-\]</span></p>
-<ul>
-<li>The Z statistic measures how many standard errors the sample mean is from the population mean.</li>
+<li><p>The <span class="keyword">Z statistic</span> measures how many standard errors the sample mean is from the population mean.</p></li>
 </ul>
 </div><div class="column" style="width:40%;">
 <p>The Z distribution</p>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
-<figure><p><img data-src="9.2.Normal_files/figure-revealjs/zme-1.png" width="960"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="9.2.Normal_files/figure-revealjs/zme-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
 </figure>
 </div>
 </div>
 </div>
+<p><span class="math display">\[
+Z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}
+\]</span></p>
 </div></div>
-</section><section class="slide level2"><h2>Z Scores vs Z Statistics</h2>
+</section><section class="slide level2"><h2>Z Scores vs.&nbsp;Z Statistics</h2>
 <ul>
-<li><p>The previous equation may look unfamiliar.</p></li>
-<li><p>In earlier lectures, we standardized <strong>individual observations</strong> using the population standard deviation <span class="math inline">\(\sigma\)</span>.</p></li>
-<li><p>When working with <strong>sample means</strong>, we instead standardize using the <strong>standard error of the mean</strong>.</p></li>
-<li><p>Sample means vary less than individual observations because they are averages of multiple values.</p></li>
-<li><p>The variability of sample means decreases as sample size increases, which is why the denominator includes <span class="math inline">\(\sqrt{n}\)</span>.</p></li>
+<li><p>Previously, we standardized <strong>individual observations</strong> using the population standard deviation <span class="math inline">\(\sigma\)</span>.</p></li>
+<li><p>When working with <strong>sample means</strong>, we instead standardize using the <strong>standard error of the mean</strong> <span class="math inline">\(\sigma_{\bar{x}}\)</span></p></li>
+<li><p>Sample means vary less than individual observations because they are averages of multiple values. The variability of sample means decreases as sample size increases, which is why the denominator includes <span class="math inline">\(\sqrt{n}\)</span>.</p></li>
 </ul>
 <div style="margin: 1em 2em;">
 <table class="caption-top">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 24%">
-<col style="width: 24%">
-<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 20%">
+<col style="width: 35%">
 </colgroup>
 <thead><tr class="header">
 <th>Situation</th>
@@ -407,7 +401,7 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 <ul>
 <li>As a result, the statistic follows a <strong>t distribution</strong> rather than the normal distribution.</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img data-src="9.2.Normal_files/figure-revealjs/tme-1.png" width="960"></p>
@@ -435,22 +429,33 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 <li>For a sample mean the degrees of freedom are <span class="math inline">\(df=n−1\)</span>.</li>
 <li>Larger degrees of freedom produce a distribution closer to normal.</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div>
-<figure><p><img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" width="960"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
-</section><section class="slide level2 scrollable"><h2>Comparing T and Z distributions</h2>
+<aside class="notes"><p>The degrees of freedom characterize the shape of the t-distribution. The larger the degrees of freedom, the more closely the distribution approximates the normal model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2 scrollable"><h2>Comparing T and Z distributions</h2>
 <ul>
 <li>A <span class="math inline">\(t\)</span>-distribution <strong>looks a lot like the standard normal</strong> distribution</li>
 <li>But.. <span class="math inline">\(t\)</span> models the possibility that our estimate <span class="math inline">\(s\)</span> is an underestimation of <span class="math inline">\(\sigma\)</span>.</li>
 <li>This difference in the tails is CRUCIAL, especially for small sample sizes.</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img data-src="https://bookdown.org/ybrandvain/Applied-Biostats/images/tvz.gif"></p>
@@ -465,15 +470,15 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 </ol></section><section class="slide level2"><h2>Exact CI for the mean</h2>
 <div class="columns">
 <div class="column">
-<p><span class="math display">\[ =  \bar{x} \pm t_{\alpha/2,df} \times SEM_{\bar{x}}\\=\bar{x} \pm t_{\alpha/2, df} \times \frac{s}{\sqrt{n}}\]</span></p>
+<p><span class="math display">\[ =  \bar{x} \pm t_{\alpha(2),df} \times SEM_{\bar{x}}\\=\bar{x} \pm t_{\alpha(2), df} \times \frac{s}{\sqrt{n}}\]</span></p>
 <ul>
 <li>
 <span class="math inline">\(\bar{x}\)</span>: sample mean</li>
 <li>
-<span class="math inline">\(t_{\alpha/2,df}\)</span>: critical t-value</li>
+<span class="math inline">\(t_{\alpha(2),df}\)</span>: critical t-value</li>
 <li>
 <span class="math inline">\(SEM\)</span>: standard error of the mean</li>
-<li>the product <span class="math inline">\(t_{\alpha/2,df}\cdot SEM\)</span>: margin of error</li>
+<li>the product <span class="math inline">\(t_{\alpha(2),df}\cdot SEM\)</span>: margin of error</li>
 </ul>
 </div><div class="column">
 <p>E.g. for <span class="math inline">\(\alpha=0.05\)</span>, we find the <span class="math inline">\(1-\alpha\)</span> confidence interval (i.e., the 95% CI) for the estimated mean of a sample from a normal distribution.</p>
@@ -496,7 +501,7 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 <p><span class="math inline">\(SEM_{\bar{y}}=\frac{s}{\sqrt{n}}\\=\frac{13.864}{2.2361}\approx6.2\)</span></p>
 </div><div class="column">
 <p>Visualizing</p>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>df <span class="ot">&lt;-</span> <span class="dv">4</span></span>
 <span id="cb1-2"><a aria-label="2"></a>plot_t <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="fl">0.001</span>), <span class="at">y =</span> <span class="fu">dt</span>(<span class="at">x =</span> x, <span class="at">df =</span> df)) <span class="sc">|&gt;</span></span>
 <span id="cb1-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">l =</span> <span class="fu">case_when</span>(x <span class="sc">&gt;</span> <span class="fu">abs</span>(<span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.025</span>, <span class="at">df =</span> df)) <span class="sc">~</span> <span class="st">"f1"</span>, x <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">*</span> <span class="fu">abs</span>(<span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.025</span>,</span>
@@ -509,8 +514,8 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 <span id="cb1-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="fl">0.05</span>, <span class="at">geom =</span> <span class="st">"text"</span>) <span class="sc">+</span> <span class="fu">bb_theme</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
 <span id="cb1-11"><a aria-label="11"></a>plot_t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure><p><img data-src="9.2.Normal_files/figure-revealjs/t9-1.png" width="576"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img data-src="9.2.Normal_files/figure-revealjs/t9-1.png" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -522,9 +527,9 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 <div class="column" style="width:40%;">
 <p>In R</p>
 <ul>
-<li>We find <span class="math inline">\(t_{\alpha/2}\)</span> in R with the <code><a href="https://rdrr.io/r/stats/TDist.html">qt()</a></code> function: <span class="math inline">\(t_{\alpha/2}\)</span> = <code>qt(p = alpha/2, df = 4)</code>.</li>
+<li>We find <span class="math inline">\(t_{\alpha(2)}\)</span> in R with the <code><a href="https://rdrr.io/r/stats/TDist.html">qt()</a></code> function: <span class="math inline">\(t_{\alpha(2)}\)</span> = <code>qt(p = alpha/2, df = 4)</code>.</li>
 </ul>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># lower bound</span></span>
 <span id="cb2-2"><a aria-label="2"></a><span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.025</span>, <span class="at">df =</span> <span class="dv">4</span>, <span class="at">lower.tail =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb2-3"><a aria-label="3"></a><span class="co"># [1] -2.776445 and the upper bound</span></span>
@@ -559,7 +564,7 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 t = \frac{\bar{x}-\mu_0}{SE}
 \]</span></p>
 </div><div class="column" style="width:50%;">
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
@@ -603,10 +608,10 @@ t = \frac{\bar{x}-\mu_0}{SE}
 <p>Recall: <span class="math inline">\(n=5, \mu_{0}=525, \bar{Y}=562.2, s=13.86\)</span></p>
 <p><span class="math inline">\(t=\frac{\bar{Y}-\mu_{0}}{s/\sqrt{n}}=\frac{563.2-525}{13.86/\sqrt{5}}=6.16\)</span></p>
 
-<img data-src="images/tdistrib.png" width="1027" class="r-stretch"><p><span class="math inline">\(t_{0.05(2),4}=2.78\)</span>: <span class="math inline">\(0.01&lt;p&lt;0.001\)</span></p>
+<img data-src="images/tdistrib.png" class="quarto-figure quarto-figure-center r-stretch" width="1027"><p><span class="math inline">\(t_{0.05(2),4}=2.78\)</span>: <span class="math inline">\(0.01&lt;p&lt;0.001\)</span></p>
 <p>Conclusion: we reject that null hypothesis that the population mean is <span class="math inline">\(525\)</span> days.</p>
 </section><section class="slide level2"><h2>In R</h2>
-<div class="cell">
+<div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>elephants <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">547</span>, <span class="dv">551</span>, <span class="dv">571</span>, <span class="dv">567</span>, <span class="dv">580</span>)</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="fu">c</span>(<span class="fu">mean</span>(elephants), <span class="fu">sd</span>(elephants))</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="do">## [1] 563.200  13.864</span></span>
