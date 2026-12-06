@@ -10,9 +10,9 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="author" content="Bárbara D. Bitarello">
-<meta name="dcterms.date" content="2026-12-03">
+<meta name="dcterms.date" content="2026-12-04">
 <meta name="keywords" content="CLT, t-distribution, Confidence Intervals and t-Tests">
-<title>BIOL B215: Biostatistics with R – 9.2. Inference for Population Means: Confidence Intervals and t-Tests</title>
+<title>BIOL B215: Biostatistics with R – 9.2. Inference for Population Means</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -203,7 +203,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section class="quarto-title-block"><h1 class="title">9.2. Inference for Population Means: Confidence Intervals and t-Tests</h1>
+<section class="quarto-title-block"><h1 class="title">9.2. Inference for Population Means</h1>
   <p class="subtitle">ABD 3e Chapters 10 &amp; 11.1-11.3</p>
 
 <div class="quarto-title-authors">
@@ -214,13 +214,13 @@ Bárbara D. Bitarello
 </div>
 </div>
 
-  <p class="date">2026-12-03</p>
+  <p class="date">2026-12-04</p>
 </section><section class="slide level2" data-visibility="uncounted"><h2>Acknowledgments</h2>
 <p>Materials from the following sources were used for some of the slides and examples:</p>
 <ul>
-<li><p>Yaniv Brandvain’s course materials on github</p></li>
 <li><p>Chris Merkord’s course materials: <a href="https://chrismerkord.github.io/biol-275/" class="uri">https://chrismerkord.github.io/biol-275/</a></p></li>
-<li><p>Some examples from ABD WS 3rd edition</p></li>
+<li><p>Yaniv Brandvain’s course materials on github</p></li>
+<li><p>Examples from ABD WS 3rd edition</p></li>
 </ul>
 <p><font size="14">Thank you!</font></p>
 </section><section class="slide level2"><h2>Learning Goals</h2>
@@ -230,7 +230,19 @@ Bárbara D. Bitarello
 <li>Construct and interpret a confidence interval for a population mean</li>
 <li>State null and alternative hypotheses for a one-sample <span class="math inline">\(t\)</span>-test</li>
 <li>Interpret the results of a t-test using <span class="math inline">\(t\)</span>, degrees of freedom, <span class="math inline">\(P\)</span>-value, and confidence interval</li>
-</ul></section><section class="slide level2"><h2>The normal distribution of sample means</h2>
+</ul></section><section class="slide level2"><h2>Calculating probabilities of sample means</h2>
+<ul>
+<li>
+<p>You can calculate the probability of obtaining a sample with a mean in a given range:</p>
+<ul>
+<li><p>To do this, calculate the 𝑍 score for a given sample mean <span class="math inline">\(\bar{Y}\)</span></p></li>
+<li><p>Then calculate the 𝑍 score for another sample mean <span class="math inline">\(\bar{Y}\)</span></p></li>
+<li><p>Subtract one 𝑍 score from the other to get the AUC between the two 𝑍 scores</p></li>
+</ul>
+</li>
+</ul>
+
+<img data-src="images/clipboard-614800001.jpeg" class="r-stretch"></section><section class="slide level2"><h2>The normal distribution of sample means</h2>
 <blockquote>
 <p>If a variable <span class="math inline">\(Y\)</span> has a normal distribution in a population, then the distribution of sample means is also normal</p>
 </blockquote>
@@ -245,17 +257,7 @@ Bárbara D. Bitarello
 <li>As sample size <span class="math inline">\(n\)</span> increases,<span class="math inline">\(\sigma_{\bar{Y}}\)</span> decreases</li>
 </ul>
 
-<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Calculating probabilities of sample means</h2>
-<ul>
-<li>
-<p>You can calculate the probability of obtaining a sample with a mean in a given range:</p>
-<ul>
-<li><p>To do this, calculate the 𝑍 score for a given sample mean <span class="math inline">\(\bar{Y}\)</span></p></li>
-<li><p>Then calculate the 𝑍 score for another sample mean <span class="math inline">\(\bar{Y}\)</span></p></li>
-<li><p>Subtract one 𝑍 score from the other to get the AUC between the two 𝑍 scores</p></li>
-</ul>
-</li>
-</ul></section><section><section class="title-slide slide level1 center"><h1>Central limit theorem (CLT)</h1>
+<img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section><section class="title-slide slide level1 center"><h1>Central limit theorem (CLT)</h1>
 <blockquote>
 <p>The sum or mean of a large number of measurements randomly sampled from <strong>ANY</strong> population is approximately normally distributed.</p>
 </blockquote>
@@ -267,14 +269,14 @@ Bárbara D. Bitarello
 </ul></section><section class="slide level2"><h2>Example: Button pushing (1/)</h2>
 <p>Imagine 20,000 people are asked to press a button. Time is measured in seconds.</p>
 <ul>
-<li>Half are anxious &amp; do this quickly <span class="math inline">\(\mathcal{N}(10,1)\)</span>
+<li>Half are anxious &amp; do this quickly <span class="math inline">\(N(10,1)\)</span>
 </li>
-<li>Half are not &amp; do this slowly <span class="math inline">\(\mathcal{N}(70,15)\)</span>
+<li>Half are not &amp; do this slowly <span class="math inline">\(N(70,15)\)</span>
 </li>
 </ul>
 <p>Imagine that 20000 people are asked to press a button.</p>
 
-<img data-src="https://media.giphy.com/media/l2JdSlA1a1zKVAyze/giphy.gif" class="r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (2/)</h2>
+<img data-src="https://media.giphy.com/media/l2JdSlA1a1zKVAyze/giphy.gif" class="quarto-figure quarto-figure-center r-stretch"></section><section class="slide level2"><h2>Example: Button pushing (2/)</h2>
 <h3>This is <strong>NOT</strong> normally distributed</h3>
 
 <img data-src="9.2.Normal_files/figure-revealjs/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section><section class="slide level2"><h2>Example: Button pushing (3/)</h2>
@@ -352,12 +354,12 @@ Z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}
 <li><p>Sample means vary less than individual observations because they are averages of multiple values. The variability of sample means decreases as sample size increases, which is why the denominator includes <span class="math inline">\(\sqrt{n}\)</span>.</p></li>
 </ul>
 <div style="margin: 1em 2em;">
-<table class="caption-top">
+<table class="caption-top" style="width:100%;">
 <colgroup>
-<col style="width: 21%">
-<col style="width: 21%">
-<col style="width: 20%">
-<col style="width: 35%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
 </colgroup>
 <thead><tr class="header">
 <th>Situation</th>
@@ -410,7 +412,7 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 </div>
 </div>
 </div></div>
-</section><section class="slide level2"><h2>The T distribution</h2>
+</section><section class="slide level2"><h2>The t distribution</h2>
 <div class="columns">
 <div class="column">
 <ul>
