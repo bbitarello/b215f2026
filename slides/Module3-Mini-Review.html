@@ -4570,8 +4570,8 @@ window.Quarto = {
 </ol>
 <p>If these conditions hold, then:</p>
 <p><span class="math display">\[ X \sim \text{Binomial}(n, p) \]</span></p>
-<p>The <span class="keyword">Binomial Probability Formula</span></p>
-<p>For a binomial random variable:</p>
+<section id="the-binomial-probability-formula" class="level3">
+<h3 class="anchored" data-anchor-id="the-binomial-probability-formula">The <span class="keyword">Binomial Probability Formula</span></h3>
 <p><span class="math display">\[
 \operatorname{Pr}[X = x] =
 \binom{n}{x}
@@ -4579,24 +4579,41 @@ p^{x}
 (1 - p)^{n - x}
 \]</span></p>
 <ul>
-<li><span class="math inline">\(\binom{n}{x}\)</span> = number of ways to have <span class="math inline">\(x\)</span> successes out of <span class="math inline">\(n\)</span> trials, read as “n choose x”
+<li><span class="math inline">\(\binom{n}{x}=\frac{n!}{x!\times (n-x)!}\)</span>
 <ul>
-<li>E.g. There are two ways to have one head when you flip a coin twice: a head then a tail, or a tail then a head</li>
-<li>Calculated as <span class="math inline">\(\frac{n!}{x!\times (n-x)!}\)</span></li>
-<li>where <span class="math inline">\(n!=n \times (n-1) \times (n-2) \times \dots \times 2 \times 1\)</span></li>
+<li>number of ways to have <span class="math inline">\(x\)</span> successes out of <span class="math inline">\(n\)</span> trials, read as “n choose x”</li>
+<li>e.g. There are two ways to have one head when you flip a coin twice: a head then a tail, or a tail then a head</li>
 </ul></li>
 <li><span class="math inline">\(p^{x}(1 - p)^{n - x}\)</span> = probability of any one specific arrangement</li>
 </ul>
 </section>
+</section>
 <section id="poisson" class="level2">
 <h2 class="anchored" data-anchor-id="poisson">Poisson</h2>
+<p>If these assumptions hold, event counts follow a Poisson distribution:</p>
+<ul>
+<li>events occur <strong>independently</strong> of one another</li>
+<li>events occur at a constant average rate</li>
+<li>events are <strong>equally likely at any instant in time or point in space</strong></li>
+</ul>
 </section>
 <section id="binomial-vs.-poisson-help" class="level2">
 <h2 class="anchored" data-anchor-id="binomial-vs.-poisson-help">Binomial vs. Poisson: help!</h2>
-<p>They both deal with probabilities of “successes”, but have important differences</p>
+<p>They both deal with probabilities of “successes”, but have important differences.</p>
+<p>Ask yourself:</p>
 <blockquote class="blockquote">
-<p>The Golden Question: “Am I counting successes in a fixed group of trials, or events over a continuous interval?”</p>
+<p>“Am I counting successes in a fixed group of trials, or events over a continuous interval?”</p>
 </blockquote>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>If the total number of ‘people/objects’ involved in the study can be counted, use Binomial. If counting ‘events per time/space’ without a fixed cap on the population size, use Poisson.</p>
+</div>
+</div>
+</div>
 <p>The Decision Table:</p>
 <table class="caption-top table">
 <colgroup>
@@ -4634,16 +4651,6 @@ p^{x}
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-simple callout-none no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>If the total number of ‘people/objects’ involved in the study can be counted, use Binomial. If counting ‘events per time/space’ without a fixed cap on the population size, use Poisson.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="z-versus-t-help" class="level2">
 <h2 class="anchored" data-anchor-id="z-versus-t-help">Z versus t: help!</h2>
