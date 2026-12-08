@@ -3993,6 +3993,230 @@ vertical-align: -.125em;
     "search-label": "Search"
   }
 }</script>
+<script>$(document).ready(function(){
+    if (typeof $('[data-toggle="tooltip"]').tooltip === 'function') {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+    if ($('[data-toggle="popover"]').popover === 'function') {
+        $('[data-toggle="popover"]').popover();
+    }
+});
+</script>
+<style type="text/css">
+.lightable-minimal {
+border-collapse: separate;
+border-spacing: 16px 1px;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-minimal td {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal th {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal thead tr:last-child th {
+border-bottom: 2px solid #00000050;
+empty-cells: hide;
+}
+.lightable-minimal tbody tr:first-child td {
+padding-top: 0.5em;
+}
+.lightable-minimal.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic {
+border-top: 0.16em solid #111111;
+border-bottom: 0.16em solid #111111;
+width: 100%;
+margin-bottom: 10px;
+margin: 10px 5px;
+}
+.lightable-classic tfoot tr td {
+border: 0;
+}
+.lightable-classic tfoot tr:first-child td {
+border-top: 0.14em solid #111111;
+}
+.lightable-classic caption {
+color: #222222;
+}
+.lightable-classic td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic thead tr:last-child th {
+border-bottom: 0.10em solid #111111;
+}
+.lightable-classic.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic-2 {
+border-top: 3px double #111111;
+border-bottom: 3px double #111111;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-classic-2 tfoot tr td {
+border: 0;
+}
+.lightable-classic-2 tfoot tr:first-child td {
+border-top: 3px double #111111;
+}
+.lightable-classic-2 caption {
+color: #222222;
+}
+.lightable-classic-2 td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic-2 th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic-2 tbody tr:last-child td {
+border-bottom: 3px double #111111;
+}
+.lightable-classic-2 thead tr:last-child th {
+border-bottom: 1px solid #111111;
+}
+.lightable-classic-2.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #EEE;
+border-collapse: collapse;
+margin-bottom: 10px;
+}
+.lightable-material tfoot tr td {
+border: 0;
+}
+.lightable-material tfoot tr:first-child td {
+border-top: 1px solid #EEE;
+}
+.lightable-material th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+}
+.lightable-material td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+border-top: 1px solid #eeeeee;
+}
+.lightable-material.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #ddd;
+}
+.lightable-material-dark {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #FFFFFF12;
+border-collapse: collapse;
+margin-bottom: 10px;
+background-color: #363640;
+}
+.lightable-material-dark tfoot tr td {
+border: 0;
+}
+.lightable-material-dark tfoot tr:first-child td {
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF60;
+}
+.lightable-material-dark td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF;
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark.lightable-hover tbody tr:hover {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #FFFFFF12;
+}
+.lightable-paper {
+width: 100%;
+margin-bottom: 10px;
+color: #444;
+}
+.lightable-paper tfoot tr td {
+border: 0;
+}
+.lightable-paper tfoot tr:first-child td {
+border-top: 1px solid #00000020;
+}
+.lightable-paper thead tr:last-child th {
+color: #666;
+vertical-align: bottom;
+border-bottom: 1px solid #00000020;
+line-height: 1.15em;
+padding: 10px 5px;
+}
+.lightable-paper td {
+vertical-align: middle;
+border-bottom: 1px solid #00000010;
+line-height: 1.15em;
+padding: 7px 5px;
+}
+.lightable-paper.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+background-color: #00000008;
+}
+.lightable-paper.lightable-striped tbody td {
+border: 0;
+}
+</style>
 
   <script>/*
  * Polyfill service v3.111.0
@@ -4274,33 +4498,99 @@ window.Quarto = {
 <h1>What we covered</h1>
 <p>From ABD<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <ul>
-<li>Unit 6:
+<li><p>Unit 5: Hypothesis Testing</p>
+<ul>
+<li>ABD chapter 6, Interleaf 8, 10, extra readings</li>
+<li>topics: null hypothesis testing (NLHT), multiple testing, pseudoreplication, false discovery rate, NLHT vs. CI</li>
+</ul></li>
+<li><p>Unit 6:</p>
 <ul>
 <li>ABD Chapter 7</li>
 <li>Topics: proportions, CI of proportions, binomial distribution, binomial test</li>
 </ul></li>
-<li>Unit 7:
+<li><p>Unit 7:</p>
 <ul>
 <li>ABD Chapter 8: chi-squared goodness of fit test;</li>
 <li>topics: introduced the propoertional model and the Poisson model/distribution</li>
 </ul></li>
-<li>Unit 8:
+<li><p>Unit 8:</p>
 <ul>
 <li>ABD Chapter 9</li>
 <li>topics: contingency analyses; RR, OR, and their CIs; chi-squared independence test; fisher’s test.</li>
 </ul></li>
-<li>Unit 9: normal distribution
+<li><p>Unit 9: normal distribution</p>
 <ul>
 <li>ABD Chapters 10 and 11.1-11.3</li>
 <li>topics: the normal distribution; introduced CLT and the standard normal distribution (Z); the t-distribution; one-sample t-test and CI using t.</li>
 </ul></li>
 </ul>
 </section>
+<section id="two-different-goals-estimation-vs-hypothesis-testing" class="level1">
+<h1>Two different goals: estimation vs hypothesis testing</h1>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="keyword">Estimation</span></p>
+<ul>
+<li><p>What is the value of a population parameter?</p></li>
+<li><p>How uncertain is that estimate?</p></li>
+<li><p>How large is the effect?</p></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="keyword">Hypothesis testing</span></p>
+<ul>
+<li><p>Is the population parameter consistent with a specific value?</p></li>
+<li><p>Is the observed effect plausibly due to random variation alone?</p></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Estimation emphasizes magnitude and uncertainty; hypothesis testing emphasizes compatibility with a specific model.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="models-and-distributions" class="level1">
 <h1>Models and distributions</h1>
 <ul>
-<li>Distributions we covered: binomial, poisson, chi-squared, standard normal (<span class="math inline">\(Z\)</span>), student’s t (<span class="math inline">\(t\)</span>).</li>
+<li>We covered: binomial, poisson, chi-squared, standard normal (<span class="math inline">\(Z\)</span>), student’s t (<span class="math inline">\(t\)</span>).</li>
 </ul>
+<section id="binomial" class="level2">
+<h2 class="anchored" data-anchor-id="binomial">Binomial</h2>
+<p>A dataset follows a binomial model if:</p>
+<ol type="1">
+<li>There is a fixed number of trials ( <span class="math inline">\(n\)</span> )</li>
+<li>Each trial has two possible outcomes</li>
+<li>Trials are independent</li>
+<li>The probability of success ( <span class="math inline">\(p\)</span> ) is constant</li>
+</ol>
+<p>If these conditions hold, then:</p>
+<p><span class="math display">\[ X \sim \text{Binomial}(n, p) \]</span></p>
+<p>The <span class="keyword">Binomial Probability Formula</span></p>
+<p>For a binomial random variable:</p>
+<p><span class="math display">\[
+\operatorname{Pr}[X = x] =
+\binom{n}{x}
+p^{x}
+(1 - p)^{n - x}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\binom{n}{x}\)</span> = number of ways to have <span class="math inline">\(x\)</span> successes out of <span class="math inline">\(n\)</span> trials, read as “n choose x”
+<ul>
+<li>E.g. There are two ways to have one head when you flip a coin twice: a head then a tail, or a tail then a head</li>
+<li>Calculated as <span class="math inline">\(\frac{n!}{x!\times (n-x)!}\)</span></li>
+<li>where <span class="math inline">\(n!=n \times (n-1) \times (n-2) \times \dots \times 2 \times 1\)</span></li>
+</ul></li>
+<li><span class="math inline">\(p^{x}(1 - p)^{n - x}\)</span> = probability of any one specific arrangement</li>
+</ul>
+</section>
+<section id="poisson" class="level2">
+<h2 class="anchored" data-anchor-id="poisson">Poisson</h2>
+</section>
 <section id="binomial-vs.-poisson-help" class="level2">
 <h2 class="anchored" data-anchor-id="binomial-vs.-poisson-help">Binomial vs. Poisson: help!</h2>
 <p>They both deal with probabilities of “successes”, but have important differences</p>
@@ -4335,7 +4625,7 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;"><strong>Probability (<span class="math inline">\(p\)</span>)</strong></td>
 <td style="text-align: left;">Is there a specific probability of success for <em>each</em> trial?</td>
-<td style="text-align: left;">The rate ($\lambda$) is constant per unit time/space.</td>
+<td style="text-align: left;">The rate (<span class="math inline">\(\lambda\)</span> or <span class="math inline">\(\mu\)</span>) is constant per unit time/space.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Independence</strong></td>
@@ -4364,9 +4654,9 @@ window.Quarto = {
 </blockquote>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 28%">
+<col style="width: 26%">
+<col style="width: 45%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4377,14 +4667,14 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Standard normal (Z-distribution)</td>
-<td style="text-align: left;">You know $\sigma (true pop. mean)</td>
+<td style="text-align: left;">Standard normal (<span class="math inline">\(Z\)</span>-distribution)</td>
+<td style="text-align: left;">You know <span class="math inline">\(\sigma\)</span> (population mean)</td>
 <td style="text-align: left;"><em>Rare</em> in real-world research. Used mostly for textbook problems or quality control where historical data is known.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Student’s t-distribution</td>
-<td style="text-align: left;">You estimate$\sigma$ using $s$ (the sample SD).</td>
-<td style="text-align: left;">Almost always used in practice. When you take a sample and use the standard error formula (<span class="math inline">\(SEM = s/\sqrt{n}\)</span>), you are technically estimating <span class="math inline">\(\sigma\)</span>, so you must use the t-distribution.</td>
+<td style="text-align: left;">Student’s <span class="math inline">\(t\)</span>-distribution</td>
+<td style="text-align: left;">You estimate <span class="math inline">\(\sigma\)</span> using <span class="math inline">\(s\)</span> (the sample SD).</td>
+<td style="text-align: left;">Almost always used in practice. When you take a sample and use the standard error formula <span class="math inline">\(SEM = s/\sqrt{n}\)</span>, you are technically estimating <span class="math inline">\(\sigma\)</span>, so you must use the <span class="math inline">\(t\)</span>-distribution.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -4404,7 +4694,16 @@ window.Quarto = {
 </div>
 </div>
 <p>As sample sizes get large, the <span class="math inline">\(t\)</span> and <span class="math inline">\(z\)</span> distributions converge and so they will give essentially the same answer.</p>
-<p>For our purposes, if sample size <span class="math inline">\(n&gt;50\)</span>, using the z distribution is acceptable; otherwise, use <span class="math inline">\(t\)</span>.</p>
+<div class="callout callout-style-simple callout-none no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>For our purposes in the course, if sample size <span class="math inline">\(n&gt;50\)</span>, using the z distribution is acceptable; otherwise, use <span class="math inline">\(t\)</span>.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="which-testmethod-help" class="level1">
@@ -4442,6 +4741,96 @@ window.Quarto = {
 </section>
 <section id="two-variables" class="level1">
 <h1>Two variables</h1>
+<section id="contingency-analysis-relationships-between-categorical-variables" class="level2">
+<h2 class="anchored" data-anchor-id="contingency-analysis-relationships-between-categorical-variables">Contingency Analysis: Relationships Between Categorical Variables</h2>
+<ul>
+<li>We now move from <strong>one categorical variable</strong> to <strong>two categorical variables</strong></li>
+</ul>
+<p><strong>Core Question:</strong></p>
+<blockquote class="blockquote">
+<p>Does the distribution of one variable depend on the other? I.e, are two categorical variables independent?</p>
+</blockquote>
+<p>If yes → <strong>association</strong><br>
+If no → <strong>independence</strong></p>
+<section id="estimation" class="level3">
+<h3 class="anchored" data-anchor-id="estimation">1️⃣ Estimation</h3>
+<p>How strong is the relationship?</p>
+<ul>
+<li>Relative Risk (<span class="math inline">\(RR\)</span>)</li>
+<li>Odds Ratio (<span class="math inline">\(OR\)</span>)</li>
+</ul>
+<p>These quantify the <strong>magnitude</strong> of association.</p>
+<p>Primarily defined for 2×2 tables (binary exposure × binary outcome)</p>
+</section>
+<section id="hypothesis-testing" class="level3">
+<h3 class="anchored" data-anchor-id="hypothesis-testing">2️⃣ Hypothesis Testing</h3>
+<p>Is the relationship statistically detectable?</p>
+<ul>
+<li><p>Chi-square contingency test</p></li>
+<li><p>Fisher’s exact test (a permutation for small samples)</p></li>
+<li><p>G-test</p></li>
+</ul>
+<p>These evaluate <strong>evidence</strong> for association.</p>
+</section>
+</section>
+<section id="relative-risk" class="level2">
+<h2 class="anchored" data-anchor-id="relative-risk">Relative Risk</h2>
+<blockquote class="blockquote">
+<p>Relative risk is the probability of an undesired outcome in the treatment group divided by the probability of that outcome in the control group.</p>
+</blockquote>
+<p>Estimate: <font color="#C0532B"><span class="math inline">\(\hat {RR}=\frac{\hat{p_1}}{\hat{p_2}}\)</span></font></p>
+<p><span class="math inline">\(\hat{p_i}=\frac{n_{\text{bad outcomes in group i}}}{n_{\text{individuals in group i}}}\)</span></p>
+<p>Typically we put the group of interest in the numerator. “Group” refers to some value for an explanatory variable.</p>
+</section>
+<section id="odds-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="odds-ratio">Odds Ratio</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Success (focal outcome)</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Failure (alternative outcome)</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: left;">d</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>treatment group: odds of success/Odds of failure <span class="math inline">\(O_{1}=\frac{P(Success|\text{treatment group})}{1-P(Success|\text{treatment group})}\)</span></p>
+<p>control group: odds of success/Odds of failure <span class="math inline">\(O_{2}=\frac{P(Success|\text{control group})}{1-P(Success|\text{control group)}}\)</span></p>
+<p><span class="math display">\[OR=\frac{O_{1}}{O_{2}}\]</span></p>
+<p>Shortcut if table is laid out as above:</p>
+<p><span class="math display">\[\widehat{OR}=\frac{a/c}{b/d}=\frac{ad}{bc}\]</span></p>
+</section>
+<section id="chi2-independence-test" class="level2">
+<h2 class="anchored" data-anchor-id="chi2-independence-test"><span class="math inline">\(\chi^2\)</span> independence test</h2>
+<p>Assumptions:</p>
+<p><span class="math inline">\(df=(n_{columns}-1)\times(n_{rows}-1)\)</span></p>
+<ul>
+<li><p>No more than 20% of categories have Expected <span class="math inline">\(&lt; 5\)</span></p></li>
+<li><p>No category with Expected <span class="math inline">\(\leq 1\)</span></p></li>
+<li><p><u>We meet the assumptions</u></p></li>
+</ul>
+<p>What if we don’t meet assumptions?</p>
+<ul>
+<li><p>You can still use CIs</p></li>
+<li><p>You can choose a different test (e.g. Fisher’s test)</p></li>
+<li><p>Run simulations</p></li>
+</ul>
+</section>
 <section id="comparing-the-means-of-two-groups" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-the-means-of-two-groups">Comparing the means of two groups</h2>
 <p>(For reference; we won’t learn how to conduct these tests.)</p>

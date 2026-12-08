@@ -256,8 +256,11 @@
 </li>
 <li>CI: <a href="http://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm" class="uri">http://www.zoology.ubc.ca/~whitlock/Kingfisher/CIMean.htm</a> – Note: this uses the method involving the Normal distribution. If you click on calculations you will see it. We will learn that later.</li>
 </ul>
-<p>Other apps: - <a href="https://shiny.abdn.ac.uk/Stats/apps/app_sampling/" class="uri">https://shiny.abdn.ac.uk/Stats/apps/app_sampling/</a> This allows you to do something very similar as to what I did in the slides, step by step. - <a href="https://istats.shinyapps.io/SampDist_Prop/" class="uri">https://istats.shinyapps.io/SampDist_Prop/</a> This allows you to explore the standard distribution of a <em>proportion</em>.</p>
-</section><section id="cis-define-plausible-parameter-values" class="slide level2"><h2>CIs define “plausible” parameter values</h2>
+<p>Other apps:</p>
+<ul>
+<li><p><a href="https://shiny.abdn.ac.uk/Stats/apps/app_sampling/" class="uri">https://shiny.abdn.ac.uk/Stats/apps/app_sampling/</a> This allows you to do something very similar as to what I did in the slides, step by step.</p></li>
+<li><p><a href="https://istats.shinyapps.io/SampDist_Prop/" class="uri">https://istats.shinyapps.io/SampDist_Prop/</a> This allows you to explore the standard distribution of a <em>proportion</em>.</p></li>
+</ul></section><section id="cis-define-plausible-parameter-values" class="slide level2"><h2>CIs define “plausible” parameter values</h2>
 <blockquote>
 <p>A range of numbers, estimated from the data, that is is X% likely to contain the parameter value (unknown) within its range.</p>
 </blockquote>
@@ -525,41 +528,6 @@
           RevealZoom
         ]
       });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
